@@ -1,0 +1,6 @@
+\begin{tikzpicture}[font=\small]
+\node (a) at (150:.65) {1}; \node (b) at (30:.65) {4}; \node (c) at (270:.65) {3};
+\draw[direction,->] (b) to[bend right=35] (a);
+\draw[direction,->] (a) to[bend right=35] (c);
+\draw[direction,->] (c) to[bend right=35] (b);
+\end{tikzpicture}

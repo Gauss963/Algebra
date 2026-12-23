@@ -1,0 +1,7 @@
+\begin{tikzpicture}
+\matrix (m) [matrix of math nodes,left delimiter={[},right delimiter={]},column sep=3mm,row sep=4mm,
+  nodes={inner sep=2pt}]
+ {a_{11}&a_{12}&a_{13}&a_{11}&a_{12}&a_{13}\\a_{21}&a_{22}&a_{23}&a_{21}&a_{22}&a_{23}\\a_{31}&a_{32}&a_{33}&a_{31}&a_{32}&a_{33}\\};
+\foreach \a/\b/\c in {1/2/3,2/3/4,3/4/5}{\draw[profile,semithick] (m-1-\a)--(m-2-\b) (m-2-\b)--(m-3-\c);}
+\foreach \a/\b/\c in {6/5/4,5/4/3,4/3/2}{\draw[ForceRed,semithick] (m-1-\a)--(m-2-\b) (m-2-\b)--(m-3-\c);}
+\end{tikzpicture}

@@ -1,0 +1,9 @@
+\begin{tikzpicture}[scale=1.1,font=\small]
+\coordinate (O) at (0,0); \coordinate (a) at (2.4,.9); \coordinate (b) at (-.67,1.1); \coordinate (s) at (1.73,2);
+\draw[construction] (a)--(s) (b)--(s);
+\draw[load arrow] (O)--(s);
+\draw[direction] (O)--(a); \draw[direction] (O)--(b);
+\draw[direction] (O)--($(O)!.5!(a)$) node[below right=-1pt]{$w_1$};
+\draw[direction] (O)--($(O)!.63!(b)$) node[left=1pt]{$w_2$};
+\node[right] at (a) {$c_1w_1$}; \node[left] at (b) {$c_2w_2$}; \node[above] at (s) {$c_1w_1+c_2w_2$};
+\end{tikzpicture}

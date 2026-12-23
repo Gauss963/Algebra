@@ -1,0 +1,1008 @@
+\chapter{Matrices}
+% Source PDF 13
+\origpage{1}%
+\begin{flushright}
+{\large\frakfamily Erstlich wird alles: dasjenige eine Gr"osze genennt,\\
+welches: einer Vermehrung oder einer Verminderung f"ahig ist,\\
+oder wozu sich noch etwas: hinzusetzen oder davon wegnehmen l"aszt.}\par\medskip
+---Leonhard Euler\fn{This is the opening sentence of Euler's book \emph{Algebra}, which was published in St.\ Petersburg in 1770.}
+\end{flushright}
+\bigskip
+
+Matrices play a central role in this book. They form an important part of the theory, and many concrete examples are based on them. Therefore it is essential to develop facility in matrix manipulation. Since matrices pervade mathematics, the techniques you will need are sure to be useful elsewhere.
+
+\section{The Basic Operations}
+
+Let $m$ and $n$ be positive integers. An $m\x n$ \emph{matrix} is a collection of $mn$ numbers arranged in a rectangular array
+\[
+\begin{array}{@{}r@{\;}c@{}}
+ & n\text{ columns}\\[2pt]
+m\text{ rows} & \mat{a_{11}&\cdots&a_{1n}\\ \vdots&&\vdots\\ a_{m1}&\cdots&a_{mn}}
+\end{array}
+\tag{1.1.1}\]
+For example, $\smat{2&1&0\\1&3&5}$ is a $2\x3$ matrix (two rows and three columns). We usually introduce a symbol such as $A$ to denote a matrix.
+
+The numbers in a matrix are the \emph{matrix entries.} They may be denoted by $a_{ij}$, where $i$ and $j$ are indices (integers) with $1\le i\le m$ and $1\le j\le n$, the index $i$ is the \emph{row index}, and $j$ is the \emph{column index}. So $a_{ij}$ is the entry that appears in the $i$th row and $j$th column of the matrix:
+\[
+\begin{array}{@{}r@{\;}c@{}}
+ & j\\
+i & \mat{&\vdots&\\ \cdots&a_{ij}&\cdots\\ &\vdots&}
+\end{array}
+\]
+% Source PDF 14
+\origpage{2}%
+In the above example, $a_{11}=2$, $a_{13}=0$, and $a_{23}=5$. We sometimes denote the matrix whose entries are $a_{ij}$ by $(a_{ij})$.
+
+An $n\x n$ matrix is called a \emph{square} matrix. A $1\x1$ matrix $[a]$ contains a single number, and we do not distinguish such a matrix from its entry.
+
+A $1\x n$ matrix is an $n$-dimensional \emph{row vector}. We drop the index $i$ when $m=1$ and write a row vector as
+\[[a_1\cdots a_n],\quad\text{or as}\quad(a_1,\dots,a_n).\]
+Commas in such a row vector are optional. Similarly, an $m\x1$ matrix is an $m$-dimensional \emph{column vector}:
+\[\mat{b_1\\ \vdots\\ b_m}.\]
+In most of this book, we won't make a distinction between an $n$-dimensional column vector and the point of $n$-dimensional space with the same coordinates. In the few places where the distinction is useful, we will state this clearly.
+
+\emph{Addition} of matrices is defined in the same way as vector addition. Let $A=(a_{ij})$ and $B=(b_{ij})$ be two $m\x n$ matrices. Their sum $A+B$ is the $m\x n$ matrix $S=(s_{ij})$ defined by
+\[s_{ij}=a_{ij}+b_{ij}.\]
+Thus
+\[\mat{2&1&0\\1&3&5}+\mat{1&0&3\\4&-3&1}=\mat{3&1&3\\5&0&6}.\]
+Addition is defined only when the matrices to be added have the same shape -- when they are $m\x n$ matrices with the same $m$ and $n$.
+
+\emph{Scalar multiplication} of a matrix by a number is also defined as with vectors. The result of multiplying an $m\x n$ matrix $A$ by a number $c$ is another $m\x n$ matrix $B=(b_{ij})$, where $b_{ij}=ca_{ij}$ for all $i,j$. Thus
+\[2\mat{2&1&0\\1&3&5}=\mat{4&2&0\\2&6&10}.\]
+Numbers will also be referred to as \emph{scalars}. Let's assume for now that the scalars are real numbers. In later chapters other scalars will appear. Just keep in mind that, except for occasional reference to the geometry of real two- or three-dimensional space, everything in this chapter continues to hold when the scalars are complex numbers.
+
+The complicated operation is \emph{matrix multiplication}. The first case to learn is the product $AB$ of a row vector $A$ and a column vector $B$, which is defined when both are the same size,
+% Source PDF 15
+\origpage{3}%
+say $m$. If the entries of $A$ and $B$ are denoted by $a_i$ and $b_i$, respectively, the product $AB$ is the $1\x1$ matrix, or scalar,
+\[a_1b_1+a_2b_2+\cdots+a_mb_m.\tag{1.1.2}\]
+Thus
+\[\mat{1&3&5}\mat{1\\-1\\4}=1-3+20=18.\]
+The usefulness of this definition becomes apparent when we regard $A$ and $B$ as vectors that represent indexed quantities. For example, consider a candy bar containing $m$ ingredients. Let $a_i$ denote the number of grams of $(\textit{ingredient})_i$ per bar, and let $b_i$ denote the cost of $(\textit{ingredient})_i$ per gram. The matrix product $AB$ computes the cost per bar:
+\[(\text{grams/bar})\cdot(\text{cost/gram})=(\text{cost/bar}).\]
+
+In general, the product of two matrices $A=(a_{ij})$ and $B=(b_{ij})$ is defined when the number of columns of $A$ is equal to the number of rows of $B$. If $A$ is an $\ell\x m$ matrix and $B$ is an $m\x n$ matrix, then the product will be an $\ell\x n$ matrix. Symbolically,
+\[(\ell\x m)\cdot(m\x n)=(\ell\x n).\]
+The entries of the product matrix are computed by multiplying all rows of $A$ by all columns of $B$, using the rule (1.1.2). If we denote the product matrix $AB$ by $P=(p_{ij})$, then
+\[p_{ij}=a_{i1}b_{1j}+a_{i2}b_{2j}+\cdots+a_{im}b_{mj}.\tag{1.1.3}\]
+This is the product of the $i$th row of $A$ and the $j$th column of $B$.
+\begin{center}\input{figures/fig1_1_product}\end{center}
+For example,
+\[\mat{2&1&0\\1&3&5}\mat{1\\-1\\4}=\mat{1\\18}.\tag{1.1.4}\]
+% Source PDF 16
+\origpage{4}%
+
+This definition of matrix multiplication has turned out to provide a very convenient computational tool. Going back to our candy bar example, suppose that there are $\ell$ candy bars. We may form the $\ell\x m$ matrix $A$ whose $i$th row measures the ingredients of $(\textit{bar})_i$. If the cost is to be computed each year for $n$ years, we may form the $m\x n$ matrix $B$ whose $j$th column measures the cost of the ingredients in $(\textit{year})_j$. Again, the matrix product $AB=P$ computes cost per bar: $p_{ij}={}$cost of $(\textit{bar})_i$ in $(\textit{year})_j$.
+
+One reason for matrix notation is to provide a shorthand way of writing linear equations. The system of equations
+\[
+\begin{array}{c@{\;}c@{\;}c@{\;}c@{\;}c@{\;}c@{\;}c}
+a_{11}x_1&+&\cdots&+&a_{1n}x_n&=&b_1\\
+a_{21}x_1&+&\cdots&+&a_{2n}x_n&=&b_2\\
+\vdots&&&&\vdots&&\vdots\\
+a_{m1}x_1&+&\cdots&+&a_{mn}x_n&=&b_m
+\end{array}
+\]
+can be written in matrix notation as
+\[AX=B\tag{1.1.5}\]
+where $A$ denotes the matrix of coefficients, $X$ and $B$ are column vectors, and $AX$ is the matrix product:
+\begin{center}\input{figures/fig1_1_system}\end{center}
+We may refer to an equation of this form simply as an ``equation'' or as a ``system.''
+
+\noindent The matrix equation
+\[\mat{2&1&0\\1&3&5}\mat{x_1\\x_2\\x_3}=\mat{1\\18}\]
+represents the following system of two equations in three unknowns:
+\[\begin{array}{r@{\;}r@{\;}r@{\;}c@{\;}l}
+2x_1+&x_2&&=&1\\
+x_1+&3x_2&+\,5x_3&=&18.
+\end{array}\]
+Equation (1.1.4) exhibits one solution, $x_1=1$, $x_2=-1$, $x_3=4$. There are others.
+
+The sum (1.1.3) that defines the product matrix can also be written in summation or ``sigma'' notation as
+\[p_{ij}=\sum_{\nu=1}^m a_{i\nu}b_{\nu j}=\sum_\nu a_{i\nu}b_{\nu j}.\tag{1.1.6}\]
+% Source PDF 17
+\origpage{5}%
+
+Each of these expressions for $p_{ij}$ is a shorthand notation for the sum. The large sigma indicates that the terms with the indices $\nu=1,\dots,m$ are to be added up. The right-hand notation indicates that one should add the terms with all possible indices $\nu$. It is assumed that the reader will understand that, if $A$ is an $\ell\x m$ matrix and $B$ is an $m\x n$ matrix, the indices should run from 1 to $m$. We've used the greek letter ``nu,'' an uncommon symbol elsewhere, to distinguish the index of summation clearly.
+
+Our two most important notations for handling sets of numbers are the summation notation, as used above, and matrix notation. The summation notation is the more versatile of the two, but because matrices are more compact, we use them whenever possible. One of our tasks in later chapters will be to translate complicated mathematical structures into matrix notation in order to be able to work with them conveniently.
+
+Various \emph{identities} are satisfied by the matrix operations. The \emph{distributive laws}
+\[A(B+B')=AB+AB',\quad\text{and}\quad(A+A')B=AB+A'B\tag{1.1.7}\]
+and the \emph{associative law}
+\[(AB)C=A(BC)\tag{1.1.8}\]
+are among them. These laws hold whenever the matrices involved have suitable sizes, so that the operations are defined. For the associative law, the sizes should be $A=\ell\x m$, $B=m\x n$, and $C=n\x p$, for some $\ell,m,n,p$. Since the two products (1.1.8) are equal, parentheses are not necessary, and we will denote the triple product by $ABC$. It is an $\ell\x p$ matrix. For example, the two ways of computing the triple product
+\[ABC=\mat{1\\2}\mat{1&0&1}\mat{2&0\\1&1\\0&1}\]
+are
+\[(AB)C=\mat{1&0&1\\2&0&2}\mat{2&0\\1&1\\0&1}=\mat{2&1\\4&2}\quad\text{and}\quad A(BC)=\mat{1\\2}\mat{2&1}=\mat{2&1\\4&2}.\]
+
+Scalar multiplication is compatible with matrix multiplication in the obvious sense:
+\[c(AB)=(cA)B=A(cB).\tag{1.1.9}\]
+The proofs of these identities are straightforward and not very interesting.
+
+However, the \emph{commutative law} does not hold for matrix multiplication, that is,
+\[AB\ne BA,\text{ usually.}\tag{1.1.10}\]
+% Source PDF 18
+\origpage{6}%
+Even when both matrices are square, the two products tend to be different. For instance,
+\[\mat{1&1\\0&0}\mat{2&0\\1&1}=\mat{3&1\\0&0},\quad\text{while}\quad\mat{2&0\\1&1}\mat{1&1\\0&0}=\mat{2&2\\1&1}.\]
+If it happens that $AB=BA$, the two matrices are said to \emph{commute.}
+
+Since matrix multiplication isn't commutative, we must be careful when working with matrix equations. We can multiply both sides of an equation $B=C$ on the left by a matrix $A$, to conclude that $AB=AC$, provided that the products are defined. Similarly, if the products are defined, we can conclude that $BA=CA$. We cannot derive $AB=CA$ from $B=C$.
+
+A matrix all of whose entries are 0 is called a \emph{zero matrix}, and if there is no danger of confusion, it will be denoted simply by 0.
+
+The entries $a_{ii}$ of a matrix $A$ are its \emph{diagonal entries.} A matrix $A$ is a \emph{diagonal matrix} if its only nonzero entries are diagonal entries. (The word \emph{nonzero} simply means ``different from zero.'' It is ugly, but so convenient that we will use it frequently.)
+
+The diagonal $n\x n$ matrix all of whose diagonal entries are equal to 1 is called the $n\x n$ \emph{identity matrix}, and is denoted by $I_n$. It behaves like the number 1 in multiplication: If $A$ is an $m\x n$ matrix, then
+\[AI_n=A\quad\text{and}\quad I_mA=A.\tag{1.1.11}\]
+We usually omit the subscript and write $I$ for $I_n$.
+
+Here are some shorthand ways of depicting the identity matrix:
+\[I=\mat{1&&0\\&\ddots&\\0&&1}=\mat{1&&\\&\ddots&\\&&1}.\]
+We often indicate that a whole region in a matrix consists of zeros by leaving it blank or by putting in a single 0.
+
+We use $*$ to indicate an arbitrary undetermined entry of a matrix. Thus
+\[\mat{*&\cdots&*\\&\ddots&\vdots\\&&*}\]
+may denote a square matrix $A$ whose entries below the diagonal are 0, the other entries being undetermined. Such a matrix is called \emph{upper triangular.} The matrices that appear in (1.1.14) below are upper triangular.
+
+Let $A$ be a (square) $n\x n$ matrix. If there is a matrix $B$ such that
+\[AB=I_n\quad\text{and}\quad BA=I_n,\tag{1.1.12}\]
+% Source PDF 19
+\origpage{7}%
+then $B$ is called an \emph{inverse} of $A$ and is denoted by $A\inv$:
+\[A\inv A=I=AA\inv.\tag{1.1.13}\]
+A matrix $A$ that has an inverse is called an \emph{invertible} matrix.
+
+For example, the matrix $A=\smat{2&1\\5&3}$ is invertible. Its inverse is $A\inv=\smat{3&-1\\-5&2}$, as can be seen by computing the products $AA\inv$ and $A\inv A$. Two more examples:
+\[\mat{1&\\&2}\inv=\mat{1&\\&\frac12}\quad\text{and}\quad\mat{1&1\\&1}\inv=\mat{1&-1\\&1}.\tag{1.1.14}\]
+We will see later that a square matrix $A$ is invertible if there is a matrix $B$ such that either one of the two relations $AB=I_n$ or $BA=I_n$ holds, and that $B$ is then the inverse (see (1.2.20)). But since multiplication of matrices isn't commutative, this fact is not obvious. On the other hand, an inverse is unique if it exists. The next lemma shows that there can be only one inverse of a matrix $A$:
+
+\begin{lemma}{1.1.15}
+Let $A$ be a square matrix that has a \emph{right inverse}, a matrix $R$ such that $AR=I$ and also a \emph{left inverse}, a matrix $L$ such that $LA=I$. Then $R=L$. So $A$ is invertible and $R$ is its inverse.
+\end{lemma}
+
+\begin{proof}
+$R=IR=(LA)R=L(AR)=LI=L$.
+\end{proof}
+
+\begin{proposition}{1.1.16}
+Let $A$ and $B$ be invertible $n\x n$ matrices. The product $AB$ and the inverse $A\inv$ are invertible, $(AB)\inv=B\inv A\inv$ and $(A\inv)\inv=A$. If $A_1,\dots,A_m$ are invertible $n\x n$ matrices, the product $A_1\cdots A_m$ is invertible, and its inverse is $A_m\inv\cdots A_1\inv$.
+\end{proposition}
+
+\begin{proof}
+Assume that $A$ and $B$ are invertible. To show that the product $B\inv A\inv=Q$ is the inverse of $AB=P$, we simplify the products $PQ$ and $QP$, obtaining $I$ in both cases. The verification of the other assertions is similar.
+\end{proof}
+
+\noindent The inverse of
+\[\mat{1&\\&2}\mat{1&1\\&1}=\mat{1&1\\&2}\quad\text{is}\quad\mat{1&-1\\&1}\mat{1&\\&\frac12}=\mat{1&-\frac12\\&\frac12}.\]
+
+\bul It is worthwhile to memorize the inverse of a $2\x2$ matrix:
+\[\mat{a&b\\c&d}\inv=\frac1{ad-bc}\mat{d&-b\\-c&a}.\tag{1.1.17}\]
+The denominator $ad-bc$ is the \emph{determinant} of the matrix. If the determinant is zero, the matrix is not invertible. We discuss determinants in Section 1.4.
+% Source PDF 20
+\origpage{8}%
+
+Though this isn't clear from the definition of matrix multiplication, we will see that most square matrices are invertible, though finding the inverse explicitly is not a simple problem when the matrix is large. The set of all invertible $n\x n$ matrices is called the $n$-dimensional \emph{general linear group}. It will be one of our most important examples when we introduce the basic concept of a group in the next chapter.
+
+For future reference, we note the following lemma:
+
+\begin{lemma}{1.1.18}
+A square matrix that has either a row of zeros or a column of zeros is not invertible.
+\end{lemma}
+
+\begin{proof}
+If a row of an $n\x n$ matrix $A$ is zero and if $B$ is any other $n\x n$ matrix, then the corresponding row of the product $AB$ is zero too. So $AB$ is not the identity. Therefore $A$ has no right inverse. A similar argument shows that if a column of $A$ is zero, then $A$ has no left inverse.
+\end{proof}
+
+\subsection*{Block Multiplication}
+
+Various tricks simplify matrix multiplication in favorable cases; block multiplication is one of them. Let $M$ and $M'$ be $m\x n$ and $n\x p$ matrices, and let $r$ be an integer less than $n$. We may decompose the two matrices into blocks as follows:
+\[M=[A|B]\quad\text{and}\quad M'=\amat{c}{A'\\\hline B'},\]
+where $A$ has $r$ columns and $A'$ has $r$ rows. Then the matrix product can be computed as
+\[MM'=AA'+BB'.\tag{1.1.19}\]
+Notice that this formula is the same as the rule for multiplying a row vector and a column vector.
+
+We may also multiply matrices divided into four blocks. Suppose that we decompose an $m\x n$ matrix $M$ and an $n\x p$ matrix $M'$ into rectangular submatrices
+\[M=\amat{c|c}{A&B\\\hline C&D},\quad M'=\amat{c|c}{A'&B'\\\hline C'&D'},\]
+where the number of columns of $A$ and $C$ are equal to the number of rows of $A'$ and $B'$. In this case the rule for block multiplication is the same as for multiplication of $2\x2$ matrices:
+\[\amat{c|c}{A&B\\\hline C&D}\amat{c|c}{A'&B'\\\hline C'&D'}=\amat{c|c}{AA'+BC'&AB'+BD'\\\hline CA'+DC'&CB'+DD'}\tag{1.1.20}\]
+These rules can be verified directly from the definition of matrix multiplication.
+% Source PDF 21
+\origpage{9}%
+
+Please use block multiplication to verify the equation
+\[\amat{cc|c}{1&0&5\\\hline0&1&3}\amat{cc|cc}{2&3&1&1\\4&8&0&0\\\hline1&0&1&0}=\amat{cc|cc}{7&3&6&1\\\hline7&8&3&0}.\]
+
+Besides facilitating computations, block multiplication is a useful tool for proving facts about matrices by induction.
+
+\subsection*{Matrix Units}
+
+The matrix units are the simplest nonzero matrices. The $m\x n$ matrix unit $e_{ij}$ has a 1 in the $i,j$ position as its only nonzero entry:
+\[
+\begin{array}{@{}r@{\;}c@{}}
+ & j\\
+e_{ij}\;=\;\;i & \mat{&\vdots&\\ \cdots&1&\cdots\\ &\vdots&}
+\end{array}
+\tag{1.1.21}\]
+We usually denote matrices by uppercase (capital) letters, but the use of a lowercase letter for a matrix unit is traditional.
+
+\bul The set of matrix units is called a \emph{basis} for the space of all $m\x n$ matrices, because every $m\x n$ matrix $A=(a_{ij})$ is a \emph{linear combination} of the matrices $e_{ij}$:
+\[A=a_{11}e_{11}+a_{12}e_{12}+\cdots=\sum_{i,j}a_{ij}e_{ij}.\tag{1.1.22}\]
+The indices $i,j$ under the sigma mean that the sum is to be taken over all $i=1,\dots,m$ and all $j=1,\dots,n$. For instance,
+\[\mat{3&2\\1&4}=3\mat{1&\ \\&}+2\mat{\ &1\\&}+1\mat{&\ \\1&}+4\mat{\ &\\&1}=3e_{11}+2e_{12}+1e_{21}+4e_{22}.\]
+The product of an $m\x n$ matrix unit $e_{ij}$ and an $n\x p$ matrix unit $e_{j\ell}$ is given by the formulas
+\[e_{ij}e_{j\ell}=e_{i\ell}\quad\text{and}\quad e_{ij}e_{k\ell}=0\text{ if }j\ne k\tag{1.1.23}\]
+
+\bul The column vector $e_i$, which has a single nonzero entry 1 in the position $i$, is analogous to a matrix unit, and the set $\{e_1,\dots,e_n\}$ of these vectors forms what is called the \emph{standard basis} of the $n$-dimensional space $\R^n$ (see Chapter 3, (3.4.15)). If $X$ is a column vector with entries $(x_1,\dots,x_n)$, then
+\[X=x_1e_1+\cdots+x_ne_n=\sum_i x_ie_i.\tag{1.1.24}\]
+% Source PDF 22
+\origpage{10}%
+
+The formulas for multiplying matrix units and standard basis vectors are
+\[e_{ij}e_j=e_i,\quad\text{and}\quad e_{ij}e_k=0\text{ if }j\ne k.\tag{1.1.25}\]
+
+\section{Row Reduction}
+
+Left multiplication by an $n\x n$ matrix $A$ on $n\x p$ matrices, say
+\[AX=Y,\tag{1.2.1}\]
+can be computed by operating on the rows of $X$. If we let $X_i$ and $Y_i$ denote the $i$th rows of $X$ and $Y$, respectively, then in vector notation,
+\[Y_i=a_{i1}X_1+\cdots+a_{in}X_n,\tag{1.2.2}\]
+\begin{center}\input{figures/fig1_2_rows}\end{center}
+For instance, the bottom row of the product
+\[\mat{0&1\\-2&3}\mat{1&2&1\\1&3&0}=\mat{1&3&0\\1&5&-2}\]
+can be computed as $-2[1\ \ 2\ \ 1]+3[1\ \ 3\ \ 0]=[1\ \ 5\ \ {-2}]$.
+
+Left multiplication by an invertible matrix is called a \emph{row operation}. We discuss these row operations next. Some square matrices called \emph{elementary matrices} are used. There are three types of elementary $2\x2$ matrices:
+\[\text{(i)}\mat{1&a\\0&1}\text{or}\mat{1&0\\a&1},\quad\text{(ii)}\mat{0&1\\1&0},\quad\text{(iii)}\mat{c&\\&1}\text{or}\mat{1&\\&c},\tag{1.2.3}\]
+where $a$ can be any scalar and $c$ can be any nonzero scalar.
+
+There are also three types of elementary $n\x n$ matrices. They are obtained by splicing the elementary $2\x2$ matrices symmetrically into an identity matrix. They are shown below with a $5\x5$ matrix to save space, but the size is supposed to be arbitrary.
+% Source PDF 23
+\origpage{11}%
+\tagline{1.2.4}
+
+\noindent\emph{Type} (i):
+\begin{center}\input{figures/fig1_2_4_i}\end{center}
+One nonzero off-diagonal entry is added to the identity matrix.
+
+\noindent\emph{Type} (ii):
+\begin{center}\input{figures/fig1_2_4_ii}\end{center}
+The $i$th and $j$th diagonal entries of the identity matrix are replaced by zero, and 1's are added in the $(i,j)$ and $(j,i)$ positions.
+
+\noindent\emph{Type} (iii):
+\begin{center}\input{figures/fig1_2_4_iii}\end{center}
+One diagonal entry of the identity matrix is replaced by a nonzero scalar $c$.
+
+\bul The elementary matrices $E$ operate on a matrix $X$ this way: To get the matrix $EX$, you must:
+\[\begin{array}{r@{\ }l}
+\text{Type(i):}&\text{with $a$ in the $i,j$ position, ``add $a\cdot(\textit{row }j)$ of $X$ to $(\textit{row }i)$,''}\\[2pt]
+\text{Type(ii):}&\text{``interchange $(\textit{row }i)$ and $(\textit{row }j)$ of $X$,''}\\[2pt]
+\text{Type(iii):}&\text{``multiply $(\textit{row }i)$ of $X$ by a nonzero scalar $c$.''}
+\end{array}\tag{1.2.5}\]
+These are the \emph{elementary row operations}. Please verify the rules.
+
+\begin{lemma}{1.2.6}
+Elementary matrices are invertible, and their inverses are also elementary matrices.
+\end{lemma}
+
+\begin{proof}
+The inverse of an elementary matrix is the matrix corresponding to the inverse row operation: ``subtract $a\cdot(\textit{row }j)$ from $(\textit{row }i)$,'' ``interchange $(\textit{row }i)$ and $(\textit{row }j)$'' again, or ``multiply $(\textit{row }i)$ by $c\inv$.''
+\end{proof}
+% Source PDF 24
+\origpage{12}%
+
+We now perform elementary row operations (1.2.5) on a matrix $M$, with the aim of ending up with a simpler matrix:
+\[M\overset{\text{sequence of operations}}{\longrightarrow\ \longrightarrow\ \cdots\ \longrightarrow}M'.\]
+Since each elementary operation is obtained by multiplying by an elementary matrix, we can express the result of a sequence of such operations as multiplication by a sequence $E_1,\dots,E_k$ of elementary matrices:
+\[M'=E_k\cdots E_2E_1M.\tag{1.2.7}\]
+This procedure to simplify a matrix is called \emph{row reduction.}
+
+As an example, we use elementary operations to simplify a matrix by clearing out as many entries as possible, working from the left.
+\[\begin{gathered}
+M=\mat{1&1&2&1&5\\1&1&2&6&10\\1&2&5&2&7}\to\to\mat{1&1&2&1&5\\0&0&0&5&5\\0&1&3&1&2}\to\\
+\mat{1&1&2&1&5\\0&1&3&1&2\\0&0&0&5&5}\to\to\mat{1&0&-1&0&3\\0&1&3&1&2\\0&0&0&1&1}\to\mat{\mathbf1&0&-1&0&3\\0&\mathbf1&3&0&1\\0&0&0&\mathbf1&1}=M'.
+\end{gathered}\tag{1.2.8}\]
+The matrix $M'$ cannot be simplified further by row operations.
+
+Here is the way that row reduction is used to solve systems of linear equations. Suppose we are given a system of $m$ equations in $n$ unknowns, say $AX=B$, where $A$ is an $m\x n$ matrix, $B$ is a given column vector, and $X$ is an unknown column vector. To solve this system, we form the $m\x(n+1)$ block matrix, sometimes called the \emph{augmented matrix}
+\[M=[A|B]=\amat{ccc|c}{a_{11}&\cdots&a_{1n}&b_1\\\vdots&&\vdots&\vdots\\a_{m1}&\cdots&a_{mn}&b_n},\tag{1.2.9}\]
+and we perform row operations to simplify $M$. Note that $EM=[EA|EB]$. Let
+\[M'=[A'|B']\]
+be the result of a sequence of row operations. The key observation is this:
+
+\begin{proposition}{1.2.10}
+The systems $A'X=B'$ and $AX=B$ have the same solutions.
+\end{proposition}
+% Source PDF 25
+\origpage{13}%
+
+\begin{proof}
+Since $M'$ is obtained by a sequence of elementary row operations, there are elementary matrices $E_1,\dots,E_k$ such that, with $P=E_k\cdots E_1$,
+\[M'=E_k\cdots E_1M=PM.\]
+The matrix $P$ is invertible, and $M'=[A'|B']=[PA|PB]$. If $X$ is a solution of the original equation $AX=B$, we multiply by $P$ on the left: $PAX=PB$, which is to say, $A'X=B'$. So $X$ also solves the new equation. Conversely, if $A'X=B'$, then $P\inv A'X=P\inv B'$, that is, $AX=B$.
+\end{proof}
+
+For example, consider the system
+\[\begin{aligned}
+x_1+\phantom{2}x_2+2x_3+\phantom{2}x_4&=\phantom{1}5\\
+x_1+\phantom{2}x_2+2x_3+6x_4&=10\\
+x_1+2x_2+5x_3+2x_4&=\phantom{1}7.
+\end{aligned}\tag{1.2.11}\]
+Its augmented matrix is the matrix whose row reduction is shown above. The system of equations is equivalent to the one defined by the end result $M'$ of the reduction:
+\[\begin{array}{r@{\;}r@{\;}r@{\;}l}
+x_1&{}-\phantom{3}x_3&&=3\\
+&x_2+3x_3&&=1\\
+&&x_4&=1.
+\end{array}\]
+We can read off the solutions of this system easily: If we choose $x_3=c$ arbitrarily, we can solve for $x_1$, $x_2$, and $x_4$. The general solution of (1.2.11) can be written in the form
+\[x_3=c,\quad x_1=3+c,\quad x_2=1-3c,\quad x_4=1,\]
+where $c$ is arbitrary.
+
+We now go back to row reduction of an arbitrary matrix. It is not hard to see that, by a sequence of row operations, any matrix $M$ can be reduced to what is called a \emph{row echelon matrix.} The end result of our reduction of (1.2.8) is an example. Here is the definition: A \emph{row echelon matrix} is a matrix that has these properties:
+\tagline{1.2.12}
+\begin{parts}
+\item If $(\textit{row }i)$ of $M$ is zero, then $(\textit{row }j)$ is zero for all $j>i$.
+\item If $(\textit{row }i)$ isn't zero, its first nonzero entry is 1. This entry is called a \emph{pivot.}
+\item If $(\textit{row }(i+1))$ isn't zero, the pivot in $(\textit{row }(i+1))$ is to the right of the pivot in $(\textit{row }i)$.
+\item The entries above a pivot are zero. (The entries below a pivot are zero too, by \pt c.)
+\end{parts}
+The pivots in the matrix $M'$ of (1.2.8) and in the examples below are shown in boldface.
+
+To make a row reduction, find the first column that contains a nonzero entry, say $m$. (If there is none, then $M$ is zero, and is itself a row echelon matrix.) Interchange rows using an elementary operation of Type (ii) to move $m$ to the top row. Normalize $m$ to 1 using an operation of Type (iii). This entry becomes a pivot. Clear out the entries below
+% Source PDF 26
+\origpage{14}%
+this pivot by a sequence of operations of Type (i). The resulting matrix will have the block form
+\[\amat{c|c|ccc}{0\cdot\cdot0&1&*&\cdot\cdot&*\\\hline0\cdot\cdot0&0&*&\cdot\cdot&*\\\vdots&\vdots&\vdots&&\vdots\\0\cdot\cdot0&0&*&\cdot\cdot&*},\quad\text{which we write as}\quad\amat{c|c|c}{\ &1&B_1\\\hline&&D_1}=M_1.\]
+We now perform row operations to simplify the smaller matrix $D_1$. Because the blocks to the left of $D_1$ are zero, these operations will have no effect on the rest of the matrix $M_1$. By induction on the number of rows, we may assume that $D_1$ can be reduced to a row echelon matrix, say to $D_2$, and $M_1$ is thereby reduced to the matrix
+\[\amat{c|c|c}{\ &1&B_1\\\hline&&D_2}=M_2.\]
+This matrix satisfies the first three requirements for a row echelon matrix. The entries in $B_1$ above the pivots of $D_2$ can be cleared out at this time, to finish the reduction to row echelon form. \qed
+
+It can be shown that the row echelon matrix obtained from a matrix $M$ by row reduction doesn't depend on the particular sequence of operations used in the reduction. Since this point will not be important for us, we omit the proof.
+
+As we said before, row reduction is useful because one can solve a system of equations $A'X=B'$ easily when $A'$ is in row echelon form. Another example: Suppose that
+\[[A'|B']=\amat{cccc|c}{\mathbf1&6&0&1&1\\0&0&\mathbf1&2&3\\0&0&0&0&\mathbf1}.\]
+There is no solution to $A'X=B'$ because the third equation is $0=1$. On the other hand,
+\[[A'|B']=\amat{cccc|c}{\mathbf1&6&0&1&1\\0&0&\mathbf1&2&3\\0&0&0&0&0}\]
+has solutions. Choosing $x_2=c$ and $x_4=c'$ arbitrarily, we can solve the first equation for $x_1$ and the second for $x_3$. The general rule is this:
+
+\begin{proposition}{1.2.13}
+Let $M'=[A'|B']$ be a block row echelon matrix, where $B'$ is a column vector. The system of equations $A'X=B'$ has a solution if and only if there is no pivot in the last column $B'$. In that case, arbitrary values can be assigned to the unknown $x_i$, provided
+% Source PDF 27
+\origpage{15}%
+that $(\textit{column }i)$ does not contain a pivot. When these arbitrary values are assigned, the other unknowns are determined uniquely. \qed
+\end{proposition}
+
+Every \emph{homogeneous} linear equation $AX=0$ has the \emph{trivial} solution $X=0$. But looking at the row echelon form again, we conclude that if there are more unknowns than equations then the homogeneous equation $AX=0$ has a \emph{nontrivial} solution.
+
+\begin{corollary}{1.2.14}
+Every system $AX=0$ of $m$ homogeneous equations in $n$ unknowns, with $m<n$, has a solution $X$ in which some $x_i$ is nonzero.
+\end{corollary}
+
+\begin{proof}
+Row reduction of the block matrix $[A|0]$ yields a matrix $[A'|0]$ in which $A'$ is in row echelon form. The equation $A'X=0$ has the same solutions as $AX=0$. The number, say $r$, of pivots of $A'$ is at most equal to the number $m$ of rows, so it is less than $n$. The proposition tells us that we may assign arbitrary values to $n-r$ variables $x_i$.
+\end{proof}
+
+We now use row reduction to characterize invertible matrices.
+
+\begin{lemma}{1.2.15}
+A square row echelon matrix $M$ is either the identity matrix $I$, or else its bottom row is zero.
+\end{lemma}
+
+\begin{proof}
+Say that $M$ is an $n\x n$ row echelon matrix. Since there are $n$ columns, there are at most $n$ pivots, and if there are $n$ of them, there has to be one in each column. In this case, $M=I$. If there are fewer than $n$ pivots, then some row is zero, and the bottom row is zero too.
+\end{proof}
+
+\begin{theorem}{1.2.16}
+Let $A$ be a square matrix. The following conditions are equivalent:
+\begin{parts}
+\item $A$ can be reduced to the identity by a sequence of elementary row operations.
+\item $A$ is a product of elementary matrices.
+\item $A$ is invertible.
+\end{parts}
+\end{theorem}
+
+\begin{proof}
+We prove the theorem by proving the implications \pt a $\Rightarrow$ \pt b $\Rightarrow$ \pt c $\Rightarrow$ \pt a. Suppose that $A$ can be reduced to the identity by row operations, say $E_k\cdots E_1A=I$. Multiplying both sides of this equation on the left by $E_1\inv\cdots E_k\inv$, we obtain $A=E_1\inv\cdots E_k\inv$. Since the inverse of an elementary matrix is elementary, \pt b holds, and therefore \pt a implies \pt b. Because a product of invertible matrices is invertible, \pt b implies \pt c. Finally, we prove the implication \pt c $\Rightarrow$ \pt a. If $A$ is invertible, so is the end result $A'$ of its row reduction. Since an invertible matrix cannot have a row of zeros, Lemma 1.2.15 shows that $A'$ is the identity.
+\end{proof}
+
+Row reduction provides a method to compute the inverse of an invertible matrix $A$: We reduce $A$ to the identity by row operations: $E_k\cdots E_1A=I$ as above. Multiplying both sides of this equation on the right by $A\inv$,
+\[E_k\cdots E_1I=E_k\cdots E_1=A\inv.\]
+
+\begin{corollary}{1.2.17}
+Let $A$ be an invertible matrix. To compute its inverse, one may apply elementary row operations $E_1,\dots,E_k$ to $A$, reducing it to the identity matrix. The same sequence of operations, when applied to the identity matrix $I$, yields $A\inv$. \qed
+\end{corollary}
+% Source PDF 28
+\origpage{16}%
+
+\begin{example}{1.2.18}
+We invert the matrix $A=\smat{1&5\\2&6}$. To do this, we form the $2\x4$ block matrix
+\[[A|I]=\amat{cc|cc}{1&5&1&0\\2&6&0&1}.\]
+We perform row operations to reduce $A$ to the identity, carrying the right side along, and thereby end up with $A\inv$ on the right.
+\[\begin{gathered}
+[A|I]=\amat{cc|cc}{1&5&1&0\\2&6&0&1}\longrightarrow\amat{cc|cc}{1&5&1&0\\0&-4&-2&1}\longrightarrow\\
+\amat{cc|cc}{1&5&1&0\\0&1&\frac12&-\frac14}\longrightarrow\amat{cc|cc}{1&0&-\frac32&\frac54\\0&1&\frac12&-\frac14}=[I|A\inv].
+\end{gathered}\tag{1.2.19}\]
+\qed
+\end{example}
+
+\begin{proposition}{1.2.20}
+Let $A$ be a square matrix that has either a left inverse or a right inverse, a matrix $B$ such that either $BA=I$ or $AB=I$. Then $A$ is invertible, and $B$ is its inverse.
+\end{proposition}
+
+\begin{proof}
+Suppose that $AB=I$. We perform row reduction on $A$. Say that $A'=PA$, where $P=E_k\cdots E_1$ is the product of the corresponding elementary matrices, and $A'$ is a row echelon matrix. Then $A'B=PAB=P$. Because $P$ is invertible, its bottom row isn't zero. Then the bottom row of $A'$ can't be zero either. Therefore $A'$ is the identity matrix (1.2.15), and so $P$ is a left inverse of $A$. Then $A$ has both a left inverse and a right inverse, so it is invertible and $B$ is its inverse.
+
+If $BA=I$, we interchange the roles of $A$ and $B$ in the above reasoning. We find that $B$ is invertible and that its inverse is $A$. Then $A$ is invertible, and its inverse is $B$.
+\end{proof}
+
+We come now to the main theorem about square systems of linear equations:
+
+\begin{theorem}{1.2.21}[Square Systems.]
+The following conditions on a square matrix $A$ are equivalent:
+\begin{parts}
+\item $A$ is invertible.
+\item The system of equations $AX=B$ has a unique solution for every column vector $B$.
+\item The system of homogeneous equations $AX=0$ has only the trivial solution $X=0$.
+\end{parts}
+\end{theorem}
+
+\begin{proof}
+Given the system $AX=B$, we reduce the augmented matrix $[A|B]$ to row echelon form $[A'|B']$. The system $A'X=B'$ has the same solutions. If $A$ is invertible, then $A'$ is the identity matrix, so the unique solution is $X=B'$. This shows that \pt a $\Rightarrow$ \pt b.
+
+If an $n\x n$ matrix $A$ is not invertible, then $A'$ has a row of zeros. One of the equations making up the system $A'X=0$ is the trivial equation. So there are fewer than $n$ pivots.
+% Source PDF 29
+\origpage{17}%
+The homogeneous system $A'X=0$ has a nontrivial solution (1.2.13), and so does $AX=0$ (1.2.14). This shows that if \pt a fails, then \pt c also fails, hence that \pt c $\Rightarrow$ \pt a.
+
+Finally, it is obvious that \pt b $\Rightarrow$ \pt c.
+\end{proof}
+
+We want to take particular note of the implication \pt c $\Rightarrow$ \pt b of the theorem:
+\begin{center}
+If the homogeneous equation $AX=0$ has only the trivial solution,\\
+then the general equation $AX=B$ has a unique solution for every column vector $B$.
+\end{center}
+This can be useful because the homogeneous system may be easier to handle than the general system.
+
+\begin{example}{1.2.22}
+There exists a polynomial $p(t)$ of degree $n$ that takes prescribed values, say $p(a_i)=b_i$, at $n+1$ distinct points $t=a_0,\dots,a_n$ on the real line.\fn{Elements of a set are said to be \emph{distinct} if no two of them are equal.} To find this polynomial, one must solve a system of linear equations in the undetermined coefficients of $p(t)$. In order not to overload the notation, we'll do the case $n=2$, so that
+\[p(t)=x_0+x_1t+x_2t^2.\]
+Let $a_0,a_1,a_2$ and $b_0,b_1,b_2$ be given. The equations to be solved are obtained by substituting $a_i$ for $t$. Moving the coefficients $x_i$ to the right, they are
+\[x_0+a_ix_1+a_i^2x_2=b_i\]
+for $i=0,1,2$. This is a system $AX=B$ of three linear equations in the three unknowns $x_0,x_1,x_2$, with
+\[\mat{1&a_0&a_0^2\\1&a_1&a_1^2\\1&a_2&a_2^2}\]
+The homogeneous equation, in which $B=0$, asks for a polynomial with 3 roots $a_0,a_1,a_2$. A nonzero polynomial of degree 2 can have at most two roots, so the homogeneous equation has only the trivial solution. Therefore there is a unique solution for every set of prescribed values $b_0,b_1,b_2$.
+
+By the way, there is a formula, the \emph{Lagrange Interpolation Formula}, that exhibits the polynomial $p(t)$ explicitly. \qed
+\end{example}
+
+\section{The Matrix Transpose}
+
+In the discussion of the previous section, we chose to work with rows in order to apply the results to systems of linear equations. One may also perform column operations to simplify a matrix, and it is evident that similar results will be obtained.
+% Source PDF 30
+\origpage{18}%
+
+Rows and columns are interchanged by the transpose operation on matrices. The \emph{transpose} of an $m\x n$ matrix $A$ is the $n\x m$ matrix $A^\T$ obtained by reflecting about the diagonal: $A^\T=(b_{ij})$, where $b_{ij}=a_{ji}$. For instance,
+\[\mat{1&2\\3&4}^\T=\mat{1&3\\2&4}\quad\text{and}\quad\mat{1&2&3}^\T=\mat{1\\2\\3}.\]
+Here are the rules for computing with the transpose:
+\[(AB)^\T=B^\T A^\T,\quad(A+B)^\T=A^\T+B^\T,\quad(cA)^\T=cA^\T,\quad(A^\T)^\T=A.\tag{1.3.1}\]
+Using the first of these formulas, we can deduce facts about \emph{right multiplication} from the corresponding facts about left multiplication. The elementary matrices (1.2.4) act by right multiplication $AE$ as the following \emph{elementary column operations}
+\[\begin{array}{l}
+\text{``with $a$ in the $i,j$ position, add $a\cdot(\textit{column }i)$ to $(\textit{column }j)$'';}\\[2pt]
+\text{``interchange $(\textit{column }i)$ and $(\textit{column }j)$'';}\\[2pt]
+\text{``multiply $(\textit{column }i)$ by a nonzero scalar $c$.''}
+\end{array}\tag{1.3.2}\]
+Note that in the first of these operations, the indices $i,j$ are the reverse of those in (1.2.5a).
+
+\section{Determinants}
+
+Every square matrix $A$ has a number associated to it called its determinant, and denoted by $\det A$. We define the determinant and derive some of its properties here.
+
+The determinant of a $1\x1$ matrix is equal to its single entry
+\[\det\,[a]=a,\tag{1.4.1}\]
+and the determinant of a $2\x2$ matrix is given by the formula
+\[\det\mat{a&b\\c&d}=ad-bc.\tag{1.4.2}\]
+
+The determinant of a $2\x2$ matrix $A$ has a geometric interpretation. Left multiplication by $A$ maps the space $\R^2$ of real two-dimensional column vectors to itself, and the area of the parallelogram that forms the image of the unit square via this map is the absolute value of the determinant of $A$. The determinant is positive or negative, according to whether the orientation of the square is preserved or reversed by the operation. Moreover, $\det A=0$ if and only if the parallelogram degenerates to a line segment or a point, which happens when the columns of the matrix are proportional.
+
+A picture of this operation, in which the matrix is $\smat{3&2\\1&4}$, is shown on the following page. The shaded region is the image of the unit square under the map. Its area is 10.
+
+This geometric interpretation extends to higher dimensions. Left multiplication by a $3\x3$ real matrix $A$ maps the space $\R^3$ of three-dimensional column vectors to itself, and the absolute value of its determinant is the volume of the image of the unit cube.
+% Source PDF 31
+\origpage{19}%
+\figeq{1.4.3}{fig1_4_3}
+
+The set of all real $n\x n$ matrices forms a space of dimension $n^2$ that we denote by $\R^{n\x n}$. We regard the determinant of $n\x n$ matrices as a function from this space to the real numbers:
+\[\det:\R^{n\x n}\to\R.\]
+The determinant of an $n\x n$ matrix is a function of its $n^2$ entries. There is one such function for each positive integer $n$. Unfortunately, there are many formulas for these determinants, and all of them are complicated when $n$ is large. Not only are the formulas complicated, but it may not be easy to show directly that two of them define the same function.
+
+We use the following strategy: We choose one of the formulas, and take it as our definition of the determinant. In that way we are talking about a particular function. We show that our chosen function is the \emph{only} one having certain special properties. Then, to show that another formula defines the same determinant function, one needs only to check those properties for the other function. This is often not too difficult.
+
+We use a formula that computes the determinant of an $n\x n$ matrix in terms of certain $(n-1)\x(n-1)$ determinants by a process called \emph{expansion by minors}. The determinants of submatrices of a matrix are called \emph{minors}. Expansion by minors allows us to give a recursive definition of the determinant.
+
+The word \emph{recursive} means that the definition of the determinant for $n\x n$ matrices makes use of the determinant for $(n-1)\x(n-1)$ matrices. Since we have defined the determinant for $1\x1$ matrices, we will be able to use our recursive definition to compute $2\x2$ determinants, then knowing this, to compute $3\x3$ determinants, and so on.
+
+Let $A$ be an $n\x n$ matrix and let $A_{ij}$ denote the $(n-1)\x(n-1)$ submatrix obtained by crossing out the $i$th row and the $j$th column of $A$:
+\figeq{1.4.4}{fig1_4_4}
+% Source PDF 32
+\origpage{20}%
+For example, if
+\[A=\mat{1&0&3\\2&1&2\\0&5&1},\quad\text{then}\quad A_{21}=\mat{0&3\\5&1}.\]
+
+\bul Expansion by minors on the first column is the formula
+\[\det A=a_{11}\det A_{11}-a_{21}\det A_{21}+a_{31}\det A_{31}-\cdots\pm a_{n1}\det A_{n1}.\tag{1.4.5}\]
+The signs alternate, beginning with $+$.
+
+It is useful to write this expansion in summation notation:
+\[\det A=\sum_\nu\pm a_{\nu1}\det A_{\nu1}.\tag{1.4.6}\]
+The alternating sign can be written as $(-1)^{\nu+1}$. It will appear again. We take this formula, together with (1.4.1), as a \emph{recursive definition of the determinant.}
+
+For $1\x1$ and $2\x2$ matrices, this formula agrees with (1.4.1) and (1.4.2). The determinant of the $3\x3$ matrix $A$ shown above is
+\[\det A=1\cdot\det\mat{1&2\\5&1}-2\cdot\det\mat{0&3\\5&1}+0\cdot\det\mat{0&3\\1&2}=1\cdot(-9)-2\cdot(-15)=21.\]
+Expansions by minors on other columns and on rows, which we define in Section 1.6, are among the other formulas for the determinant.
+
+It is important to know the many special properties satisfied by determinants. We present some of these properties here, deferring proofs to the end of the section. Because we want to apply the discussion to other formulas, the properties will be stated for an unspecified function $\delta$.
+
+\begin{theorem}{1.4.7}[Uniqueness of the Determinant.]
+There is a unique function $\delta$ on the space of $n\x n$ matrices with the properties below, namely the determinant (1.4.5).
+\begin{parts}[label=\textbf{(\roman*)}]
+\item With $I$ denoting the identity matrix, $\delta(I)=1$.
+\item $\delta$ is linear in the rows of the matrix $A$.
+\item If two adjacent rows of a matrix $A$ are equal, then $\delta(A)=0$.
+\end{parts}
+\end{theorem}
+
+\noindent The statement that $\delta$ is linear in the rows of a matrix means this: Let $A_i$ denote the $i$th row of a matrix $A$. Let $A$, $B$, $D$ be three matrices, all of whose entries are equal, except for those in the rows indexed by $k$. Suppose furthermore that $D_k=cA_k+c'B_k$ for some scalars $c$ and $c'$. Then $\delta(D)=c\,\delta(A)+c'\delta(B)$:
+\[\delta\mat{\vdots\\cA_i{+}c'B_i\\\vdots}=c\,\delta\mat{\vdots\\\text{---}A_i\text{---}\\\vdots}+c'\,\delta\mat{\vdots\\\text{---}B_i\text{---}\\\vdots}.\tag{1.4.8}\]
+% Source PDF 33
+\origpage{21}%
+This allows us to operate on one row at a time, the other rows being left fixed. For example, since $[0\ \ 2\ \ 3]=2\,[0\ \ 1\ \ 0]+3\,[0\ \ 0\ \ 1]$,
+\[\delta\mat{1&&\\&2&3\\&&1}=2\,\delta\mat{1&&\\&1&\\&&1}+3\,\delta\mat{1&&\\&&1\\&&1}=2\cdot1+3\cdot0=2.\]
+
+Perhaps the most important property of the determinant is its compatibility with matrix multiplication.
+
+\begin{theorem}{1.4.9}[Multiplicative Property of the Determinant.]
+For any $n\x n$ matrices $A$ and $B$, $\det(AB)=(\det A)(\det B)$.
+\end{theorem}
+
+The next theorem gives additional properties that are implied by those listed in (1.4.7).
+
+\begin{theorem}{1.4.10}
+Let $\delta$ be a function on $n\x n$ matrices that has the properties (1.4.7)\pt{i,ii,iii}. Then
+\begin{parts}
+\item If $A'$ is obtained from $A$ by adding a multiple of $(\textit{row }j)$ of $A$ to $(\textit{row }i)$ and $i\ne j$, then $\delta(A')=\delta(A)$.
+\item If $A'$ is obtained by interchanging $(\textit{row }i)$ and $(\textit{row }j)$ of $A$ and $i\ne j$, then $\delta(A')=-\delta(A)$.
+\item If $A'$ is obtained from $A$ by multiplying $(\textit{row }i)$ by a scalar $c$, then $\delta(A')=c\,\delta(A)$. If a row of a matrix $A$ is equal to zero, then $\delta(A)=0$.
+\item If $(\textit{row }i)$ of $A$ is equal to a multiple of $(\textit{row }j)$ and $i\ne j$, then $\delta(A)=0$.
+\end{parts}
+\end{theorem}
+
+We now proceed to prove the three theorems stated above, in reverse order. The fact that there are quite a few points to be examined makes the proofs lengthy. This can't be helped.
+
+\begin{proof}[Proof of Theorem 1.4.10]
+The first assertion of \pt c is a part of linearity in rows (1.4.7)\pt{ii}. The second assertion of \pt c follows, because a row that is zero can be multiplied by 0 without changing the matrix, and it multiplies $\delta(A)$ by 0.
+
+Next, we verify properties \pt a,\pt b,\pt d when $i$ and $j$ are adjacent indices, say $j=i+1$. To simplify our display, we represent the matrices schematically, denoting the rows in question by $R=(\textit{row }i)$ and $S=(\textit{row }j)$, and suppressing notation for the other rows. So $\smat{R\\S}$ denotes our given matrix $A$. Then by linearity in the $i$th row,
+\[\delta\mat{R+cS\\S}=\delta\mat{R\\S}+c\,\delta\mat{S\\S}.\tag{1.4.11}\]
+The first term on the right side is $\delta(A)$, and the second is zero (1.4.7). This proves \pt a for adjacent indices. To verify \pt b for adjacent indices, we use \pt a repeatedly. Denoting the rows by $R$ and $S$ as before:
+% Source PDF 34
+\origpage{22}%
+\[\delta\mat{R\\S}=\delta\mat{R-S\\S}=\delta\mat{R-S\\S+(R-S)}=\delta\mat{R-S\\R}=\delta\mat{-S\\R}=-\delta\mat{S\\R}.\tag{1.4.12}\]
+Finally, \pt d for adjacent indices follows from \pt c and (1.4.7)\pt{iii}.
+
+To complete the proof, we verify \pt a,\pt b,\pt d for an arbitrary pair of distinct indices. Suppose that $(\textit{row }i)$ is a multiple of $(\textit{row }j)$. We switch adjacent rows a few times to obtain a matrix $A'$ in which the two rows in question are adjacent. Then \pt d for adjacent rows tells us that $\delta(A')=0$, and \pt b for adjacent rows tells us that $\delta(A')=\pm\delta(A)$. So $\delta(A)=0$, and this proves \pt d. At this point, the proofs of that we have given for \pt a and \pt b in the case of adjacent indices carry over to an arbitrary pair of indices.
+\end{proof}
+
+The rules (1.4.10)\pt a,\pt b,\pt c show how multiplication by an elementary matrix affects $\delta$, and they lead to the next corollary.
+
+\begin{corollary}{1.4.13}
+Let $\delta$ be a function on $n\x n$ matrices with the properties (1.4.7), and let $E$ be an elementary matrix. For any matrix $A$, $\delta(EA)=\delta(E)\delta(A)$. Moreover,
+\begin{parts}[label=\textbf{(\roman*)}]
+\item If $E$ is of the first kind (\emph{add a multiple of one row to another}), then $\delta(E)=1$.
+\item If $E$ is of the second kind (\emph{row interchange}), then $\delta(E)=-1$.
+\item If $E$ is of the third kind (\emph{multiply a row by $c$}), then $\delta(E)=c$.
+\end{parts}
+\end{corollary}
+
+\begin{proof}
+The rules (1.4.10)\pt a,\pt b,\pt c describe the effect of an elementary row operation on $\delta(A)$, so they tell us how to compute $\delta(EA)$ from $\delta(A)$. They tell us that $\delta(EA)=\epsilon\,\delta(A)$, where $\epsilon=1,-1$, or $c$ according to the type of elementary matrix. By setting $A=I$, we find that $\delta(E)=\delta(EI)=\epsilon\delta(I)=\epsilon$.
+\end{proof}
+
+\begin{proof}[Proof of the multiplicative property, Theorem 1.4.9]
+We imagine the first step of a row reduction of $A$, say $EA=A'$. Suppose we have shown that $\delta(A'B)=\delta(A')\delta(B)$. We apply Corollary 1.4.13: $\delta(E)\delta(A)=\delta(A')$. Since $A'B=E(AB)$ the corollary also tells us that $\delta(A'B)=\delta(E)\delta(AB)$. Thus
+\[\delta(E)\delta(AB)=\delta(A'B)=\delta(A')\delta(B)=\delta(E)\delta(A)\delta(B).\]
+Canceling $\delta(E)$, we see that the multiplicative property is true for $A$ and $B$ as well. This being so, induction shows that it suffices to prove the multiplicative property after row-reducing $A$. So we may suppose that $A$ is row reduced. Then $A$ is either the identity, or else its bottom row is zero. The property is obvious when $A=I$. If the bottom row of $A$ is zero, so is the bottom row of $AB$, and Theorem 1.4.10 shows that $\delta(A)=\delta(AB)=0$. The property is true in this case as well.
+\end{proof}
+
+\begin{proof}[Proof of uniqueness of the determinant, Theorem 1.4.7]
+There are two parts. To prove uniqueness, we perform row reduction on a matrix $A$, say $A'=E_k\cdots E_1A$. Corollary 1.4.13 tells us how to compute $\delta(A)$ from $\delta(A')$. If $A'$ is the identity, then $\delta(A')=1$. Otherwise the bottom row of $A'$ is zero, and in that case Theorem 1.4.10 shows that $\delta(A')=0$. This determines $\delta(A)$ in both cases.
+% Source PDF 35
+\origpage{23}%
+
+\smallskip\noindent\emph{Note:} It is a natural idea to try defining determinants using compatibility with multiplication and Corollary 1.4.13. Since we can write an invertible matrix as a product of elementary matrices, these properties determine the determinant of every invertible matrix. But there are many ways to write a given matrix as such a product. Without going through some steps as we have, it won't be clear that two such products will give the same answer. It isn't easy to make this idea work.
+\smallskip
+
+To complete the proof of Theorem 1.4.7, we must show that the determinant function (1.4.5) we have defined has the properties (1.4.7). This is done by induction on the size of the matrices. We note that the properties (1.4.7) are true when $n=1$, in which case $\det\,[a]=a$. So we assume that they have been proved for determinants of $(n-1)\x(n-1)$ matrices. Then all of the properties (1.4.7), (1.4.10), (1.4.13), and (1.4.9) are true for $(n-1)\x(n-1)$ matrices. We proceed to verify (1.4.7) for the function $\delta=\det$ defined by (1.4.5), and for $n\x n$ matrices. For reference, they are:
+\begin{parts}[label=\textbf{(\roman*)}]
+\item With $I$ denoting the identity matrix, $\det(I)=1$.
+\item $\det$ is linear in the rows of the matrix $A$.
+\item If two adjacent rows of a matrix $A$ are equal, then $\det(A)=0$.
+\end{parts}
+
+\noindent\pt i If $A=I_n$, then $a_{11}=1$ and $a_{\nu1}=0$ when $\nu>1$. The expansion (1.4.5) reduces to $\det(A)=1\,\det(A_{11})$. Moreover, $A_{11}=I_{n-1}$, so by induction, $\det(A_{11})=1$ and $\det(I_n)=1$.
+
+\smallskip\noindent\pt{ii} To prove linearity in the rows, we return to the notation introduced in (1.4.8). We show linearity of each of the terms in the expansion (1.4.5), i.e., that
+\[d_{\nu1}\det(D_{\nu1})=c\,a_{\nu1}\det(A_{\nu1})+c'\,b_{\nu1}\det(B_{\nu1})\tag{1.4.14}\]
+for every index $\nu$. Let $k$ be as in (1.4.8).
+
+\smallskip\noindent\emph{Case 1:} $\nu=k$. The row that we operate on has been deleted from the minors $A_{k1},B_{k1},D_{k1}$ so they are equal, and the values of $\det$ on them are equal too. On the other hand, $a_{k1},b_{k1},d_{k1}$ are the first entries of the rows $A_k,B_k,D_k$, respectively. So $d_{k1}=c\,a_{k1}+c'\,b_{k1}$, and (1.4.14) follows.
+
+\smallskip\noindent\emph{Case 2:} $\nu\ne k$. If we let $A'_k,B'_k,D'_k$ denote the vectors obtained from the rows $A_k,B_k,D_k$, respectively, by dropping the first entry, then $A'_k$ is a row of the minor $A_{\nu1}$, etc. Here $D'_k=c\,A'_k+c'\,B'_k$, and by induction on $n$, $\det(D'_{\nu1})=c\det(A'_{\nu1})+c'\det(B'_{\nu1})$. On the other hand, since $\nu\ne k$, the coefficients $a_{\nu1},b_{\nu1},d_{\nu1}$ are equal. So (1.4.14) is true in this case as well.
+
+\smallskip\noindent\pt{iii} Suppose that rows $k$ and $k+1$ of a matrix $A$ are equal. Unless $\nu=k$ or $k+1$, the minor $A_{\nu1}$ has two rows equal, and its determinant is zero by induction. Therefore, at most two terms in (1.4.5) are different from zero. On the other hand, deleting either of the equal rows gives us the same matrix. So $a_{k1}=a_{k+1\,1}$ and $A_{k1}=A_{k+1\,1}$. Then
+\[\det(A)=\pm a_{k1}\det(A_{k1})\mp a_{k+1\,1}\det(A_{k+1\,1})=0.\]
+This completes the proof of Theorem 1.4.7.
+\end{proof}
+% Source PDF 36
+\origpage{24}%
+
+\begin{corollary}{1.4.15}
+\begin{parts}
+\item A square matrix $A$ is invertible if and only if its determinant is different from zero. If $A$ is invertible, then $\det(A\inv)=(\det A)\inv$.
+\item The determinant of a matrix $A$ is equal to the determinant of its transpose $A^\T$.
+\item Properties (1.4.7) and (1.4.10) continue to hold if the word \emph{row} is replaced by the word \emph{column} throughout.
+\end{parts}
+\end{corollary}
+
+\begin{proof}
+\pt a If $A$ is invertible, then it is a product of elementary matrices, say $A=E_1\cdots E_r$ (1.2.16). Then $\det A=(\det E_1)\cdots(\det E_k)$. The determinants of elementary matrices are nonzero (1.4.13), so $\det A$ is nonzero too. If $A$ is not invertible, there are elementary matrices $E_1,\dots,E_r$ such that the bottom row of $A'=E_1\cdots E_rA$ is zero (1.2.15). Then $\det A'=0$, and $\det A=0$ as well. If $A$ is invertible, then $\det(A\inv)\det A=\det(A\inv A)=\det I=1$, therefore $\det(A\inv)=(\det A)\inv$.
+
+\smallskip\noindent\pt b It is easy to check that $\det E=\det E^\T$ if $E$ is an elementary matrix. If $A$ is invertible, we write $A=E_1\cdots E_k$ as before. Then $A^\T=E_k^\T\cdots E_1^\T$, and by the multiplicative property, $\det A=\det A^\T$. If $A$ is not invertible, neither is $A^\T$. Then both $\det A$ and $\det A^\T$ are zero.
+
+\smallskip\noindent\pt c This follows from \pt b.
+\end{proof}
+
+\section{Permutations}
+
+A \emph{permutation} of a set $S$ is a bijective map $p$ from a set $S$ to itself:
+\[p:S\to S.\tag{1.5.1}\]
+The table
+\[\begin{array}{c|ccccc}
+\ix i&\ix1&\ix2&\ix3&\ix4&\ix5\\\hline
+p(\ix i)&\ix3&\ix5&\ix4&\ix1&\ix2
+\end{array}\tag{1.5.2}\]
+exhibits a permutation $p$ of the set $\{\ix1,\ix2,\ix3,\ix4,\ix5\}$ of five indices: $p(\ix1)=\ix3$, etc. It is bijective because every index appears exactly once in the bottom row.
+
+The set of all permutations of the indices $\{\ix1,\ix2,\dots,\ix n\}$ is called the \emph{symmetric group}, and is denoted by $S_n$. It will be discussed in Chapter 2.
+
+The benefit of this definition of a permutation is that it permits composition of permutations to be defined as composition of functions. If $q$ is another permutation, then doing first $p$ then $q$ means composing the functions: $q\circ p$. The composition is called the \emph{product permutation}, and will be denoted by $qp$.
+
+\smallskip\noindent\emph{Note:} People sometimes like to think of a permutation of the indices $\ix1,\dots,\ix n$ as a list of the same indices in a different order, as in the bottom row of (1.5.2). This is not good for us. In mathematics one wants to keep track of what happens when one performs two or more permutations in succession. For instance, we may want to obtain a permutation by repeatedly switching pairs of indices. Then unless things are written carefully, keeping track of what has been done becomes a nightmare. \qed
+\smallskip
+
+The tabular form shown above is cumbersome. It is more common to use \emph{cycle notation.} To write a cycle notation for the permutation $p$ shown above, we begin with an arbitrary
+% Source PDF 37
+\origpage{25}%
+index, say $\ix3$, and follow it along: $p(\ix3)=\ix4$, $p(\ix4)=\ix1$, and $p(\ix1)=\ix3$. The string of three indices forms a \emph{cycle} for the permutation, which is denoted by
+\[\cyc{341}.\tag{1.5.3}\]
+This notation is interpreted as follows: the index $\ix3$ is sent to $\ix4$, the index $\ix4$ is sent to $\ix1$, and the parenthesis at the end indicates that the index $\ix1$ is sent back to $\ix3$ at the front by the permutation:
+\plainfig{fig1_5_cycle}
+Because there are three indices, this is a 3-cycle.
+
+Also, $p(\ix2)=\ix5$ and $p(\ix5)=\ix2$, so with the analogous notation, the two indices $\ix2,\ix5$ form a 2-cycle $\cyc{25}$. 2-cycles are called \emph{transpositions}.
+
+The complete cycle notation for $p$ is obtained by writing these cycles one after the other:
+\[p=\cyc{341}\cyc{25}.\tag{1.5.4}\]
+The permutation can be read off easily from this notation.
+
+One slight complication is that the cycle notation isn't unique, for two reasons. First, we might have started with an index different from $\ix3$. Thus
+\[\cyc{341},\quad\cyc{134}\quad\text{and}\quad\cyc{413}\]
+are notations for the same 3-cycle. Second, the order in which the cycles are written doesn't matter. Cycles made up of disjoint sets of indices can be written in any order. We might just as well write
+\[p=\cyc{52}\cyc{134}.\]
+
+The indices (which are $\ix1,\ix2,\ix3,\ix4,\ix5$ here) may be grouped into cycles arbitrarily, and the result will be a cycle notation for some permutation. For example, $\cyc{34}\cyc2\cyc{15}$ represents the permutation that switches two pairs of indices, while fixing $\ix2$. However, 1-cycles, the indices that are left fixed, are often omitted from the cycle notation. We might write this permutation as $\cyc{34}\cyc{15}$. The 4-cycle
+\[q=\cyc{1452}\tag{1.5.5}\]
+is interpreted as meaning that the missing index $\ix3$ is left fixed. Then in a cycle notation for a permutation, every index appears at most once. (Of course this convention assumes that the set of indices is known.) The one exception to this rule is for the identity permutation. We'd rather not use the empty symbol to denote this permutation, so we denote it by 1.
+
+To compute the product permutation $qp$, with $p$ and $q$ as above, we follow the indices through the two permutations, but we must remember that $qp$ means $q\circ p$, ``first do $p$, then $q$.'' So since $p$ sends $\ix3\to\ix4$ and $q$ sends $\ix4\to\ix5$, $qp$ sends $\ix3\to\ix5$. Unfortunately, we read cycles from left to right, but we have to run through the permutations from right to left, in a
+% Source PDF 38
+\origpage{26}%
+zig-zag fashion. This takes some getting used to, but in the end it is not difficult. The result in our case is a 3-cycle:
+\[qp=\overset{\text{then this}}{[\cyc{1452}]}\circ\overset{\text{first do this}}{[\cyc{341}\cyc{25}]}=\cyc{135},\]
+the missing indices $\ix2$ and $\ix4$ being left fixed. On the other hand,
+\[pq=\cyc{234}.\]
+Composition of permutations is not a commutative operation.
+
+There is a \emph{permutation matrix} $P$ associated to any permutation $p$. Left multiplication by this permutation matrix permutes the entries of a vector $X$ using the permutation $p$.
+
+For example, if there are three indices, the matrix $P$ associated to the cyclic permutation $p=\cyc{123}$ and its operation on a column vector are as follows:
+\[PX=\mat{0&0&1\\1&0&0\\0&1&0}\mat{x_1\\x_2\\x_3}=\mat{x_3\\x_1\\x_2}.\tag{1.5.6}\]
+Multiplication by $P$ shifts the first entry of the vector $X$ to the second position and so on.
+
+It is essential to write the matrix of an arbitrary permutation down carefully, and to check that the matrix associated to a product $pq$ of permutations is the product matrix $PQ$. The matrix associated to a transposition $\cyc{25}$ is an elementary matrix of the second type, the one that interchanges the two corresponding rows. This is easy to see. But for a general permutation, determining the matrix can be confusing.
+
+\bul To write a permutation matrix explicitly, it is best to use the $n\x n$ matrix units $e_{ij}$, the matrices with a single 1 in the $i,j$ position that were defined before (1.1.21). The matrix associated to a permutation $p$ of $S_n$ is
+\[P=\sum_ie_{pi,i}.\tag{1.5.7}\]
+(In order to make the subscript as compact as possible, we have written $pi$ for $p(\ix i)$.)
+
+This matrix acts on the vector $X=\sum e_jx_j$ as follows:
+\[PX=\Bigl(\sum_ie_{pi,i}\Bigr)\Bigl(\sum_je_jx_j\Bigr)=\sum_{i,j}e_{pi,i}e_jx_j=\sum_ie_{pi,i}e_ix_i=\sum_ie_{pi}x_i.\tag{1.5.8}\]
+This computation is made using formula (1.1.25). The terms $e_{pi,i}e_j$ in the double sum are zero when $i\ne j$.
+
+To express the right side of (1.5.8) as a column vector, we have to reindex so that the standard basis vectors on the right are in the correct order, $e_1,\dots,e_n$ rather than in the
+% Source PDF 39
+\origpage{27}%
+permuted order $e_{p1},\dots,e_{pn}$. We set $pi=k$ and $i=p\inv k$. Then
+\[\sum_ie_{pi}x_i=\sum_ke_kx_{p\inv k}.\tag{1.5.9}\]
+This is a confusing point: Permuting the entries $x_i$ of a vector by $p$ permutes the indices by $p\inv$.
+
+For example, the $3\x3$ matrix $P$ of (1.5.6) is $e_{21}+e_{32}+e_{13}$, and
+\[PX=(e_{21}+e_{32}+e_{13})(e_1x_1+e_2x_2+e_3x_3)=e_1x_3+e_2x_1+e_3x_2.\]
+
+\begin{proposition}{1.5.10}
+\begin{parts}
+\item A permutation matrix $P$ always has a single 1 in each row and in each column, the rest of its entries being 0. Conversely, any such matrix is a permutation matrix.
+\item The determinant of a permutation matrix is $\pm1$.
+\item Let $p$ and $q$ be two permutations, with associated permutation matrices $P$ and $Q$. The matrix associated to the permutation $pq$ is the product $PQ$.
+\end{parts}
+\end{proposition}
+
+\begin{proof}
+We omit the verification of \pt a and \pt b. The computation below proves \pt c:
+\[PQ=\Bigl(\sum_ie_{pi,i}\Bigr)\Bigl(\sum_je_{qj,j}\Bigr)=\sum_{i,j}e_{pi,i}\,e_{qj,j}=\sum_je_{pqj,qj}\,e_{qj,j}=\sum_je_{pqj,j}.\]
+This computation is made using formula (1.1.23). The terms $e_{pi,i}e_{qj,j}$ in the double sum are zero unless $i=qj$. So $PQ$ is the permutation matrix associated to the product permutation $pq$, as claimed.
+\end{proof}
+
+\bul The determinant of the permutation matrix associated to a permutation $p$ is called the \emph{sign} of the permutation:
+\[\sign p=\det P=\pm1.\tag{1.5.11}\]
+A permutation $p$ is \emph{even} if its sign is $+1$, and \emph{odd} if its sign is $-1$. The permutation $\cyc{123}$ has sign $+1$. It is even, while any transposition, such as $\cyc{12}$, has sign $-1$ and is odd.
+
+Every permutation can be written as a product of transpositions in many ways. If a permutation $p$ is equal to the product $\tau_1\cdots\tau_k$, where $\tau_i$ are transpositions, the number $k$ will always be even if $p$ is an even permutation and it will always be odd if $p$ is an odd permutation.
+
+This completes our discussion of permutations and permutation matrices. We will come back to them in Chapters 7 and 10.
+
+\section{Other Formulas for the Determinant}
+
+There are formulas analogous to our definition (1.4.5) of the determinant that use expansions by minors on other columns of a matrix, and also ones that use expansions on rows.
+% Source PDF 40
+\origpage{28}%
+
+Again, the notation $A_{ij}$ stands for the matrix obtained by deleting the $i$th row and the $j$th column of a matrix $A$.
+
+\smallskip\noindent\emph{Expansion by minors on the $j$th column:}
+\[\det A=(-1)^{1+j}a_{1j}\det A_{1j}+(-1)^{2+j}a_{2j}\det A_{2j}+\cdots+(-1)^{n+j}a_{nj}\det A_{nj},\]
+or in summation notation,
+\[\det A=\sum_{\nu=1}^n(-1)^{\nu+j}a_{\nu j}\det A_{\nu j}.\tag{1.6.1}\]
+\emph{Expansion by minors on the $i$th row:}
+\[\det A=(-1)^{i+1}a_{i1}\det A_{i1}+(-1)^{i+2}a_{i2}\det A_{i2}+\cdots+(-1)^{i+n}a_{in}\det A_{in},\]
+\[\det A=\sum_{\nu=1}^n(-1)^{i+\nu}a_{i\nu}\det A_{i\nu}.\tag{1.6.2}\]
+For example, expansion on the second row gives
+\[\det\mat{1&1&2\\0&2&1\\1&0&2}=-0\det\mat{1&2\\0&2}+2\det\mat{1&2\\1&2}-1\det\mat{1&1\\1&0}=1.\]
+To verify that these formulas yield the determinant, one can check the properties (1.4.7).
+
+The alternating signs that appear in the formulas can be read off of this figure:
+\[\mat{+&-&+&\cdots\\-&+&-&\\+&-&+&\\\vdots&&&\ddots}\tag{1.6.3}\]
+The notation $(-1)^{i+j}$ for the alternating sign may seem pedantic, and harder to remember than the figure. However, it is useful because it can be manipulated by the rules of algebra.
+
+We describe one more expression for the determinant, the complete expansion. The complete expansion is obtained by using linearity to expand on all the rows, first on $(\textit{row }1)$, then on $(\textit{row }2)$, and so on. For a $2\x2$ matrix, this expansion is made as follows:
+\begin{multline*}
+\det\mat{a&b\\c&d}=a\det\mat{1&0\\c&d}+b\det\mat{0&1\\c&d}\\
+=ac\det\mat{1&0\\1&0}+ad\det\mat{1&0\\0&1}+bc\det\mat{0&1\\1&0}+bd\det\mat{0&1\\0&1}.
+\end{multline*}
+% Source PDF 41
+\origpage{29}%
+The first and fourth terms in the final expansion are zero, and
+\[\det\mat{a&b\\c&d}=ad\det\mat{1&0\\0&1}+bc\det\mat{0&1\\1&0}=ad-bc.\]
+
+Carrying this out for $n\x n$ matrices leads to the \emph{complete expansion} of the determinant, the formula
+\[\det A=\sum_{\text{perm }p}(\sign p)\,a_{1,p1}\cdots a_{n,pn},\tag{1.6.4}\]
+in which the sum is over all permutations of the $n$ indices, and $(\sign p)$ is the sign of the permutation.
+
+For a $2\x2$ matrix, the complete expansion gives us back Formula (1.4.2). For a $3\x3$ matrix, the complete expansion has six terms, because there are six permutations of three indices:
+\[\begin{aligned}
+&\det A=\\
+&\ a_{11}a_{22}a_{33}+a_{12}a_{23}a_{31}+a_{13}a_{21}a_{32}-a_{11}a_{23}a_{32}-a_{12}a_{21}a_{33}-a_{13}a_{22}a_{31}.
+\end{aligned}\tag{1.6.5}\]
+As an aid for remembering this expansion, one can display the block matrix $[A|A]$:
+\figeq{1.6.6}{fig1_6_6}
+The three terms with positive signs are the products of the terms along the three diagonals that go downward from left to right, and the three terms with negative signs are the products of terms on the diagonals that go downward from right to left.
+
+\smallskip\noindent\emph{Warning:} The analogous method will not work with $4\x4$ determinants.
+\smallskip
+
+The complete expansion is more of theoretical than of practical importance. Unless $n$ is small or the matrix is very special, it has too many terms to be useful for computation. Its theoretical importance comes from the fact that determinants are exhibited as polynomials in the $n^2$ variable matrix entries $a_{ij}$, with coefficients $\pm1$. For example, if each matrix entry $a_{ij}$ is a differentiable function of a variable $t$, then because sums and products of differentiable functions are differentiable, $\det A$ is also a differentiable function of $t$.
+
+\subsection*{The Cofactor Matrix}
+
+The \emph{cofactor matrix} of an $n\x n$ matrix $A$ is the $n\x n$ matrix $\cof(A)$ whose $i,j$ entry is
+\[\cof(A)_{ij}=(-1)^{i+j}\det A_{ji},\tag{1.6.7}\]
+% Source PDF 42
+\origpage{30}%
+where, as before, $A_{ji}$ is the matrix obtained by crossing out the $j$th row and the $i$th column. So the cofactor matrix is the \emph{transpose} of the matrix made up of the $(n-1)\x(n-1)$ minors of $A$, with signs as in (1.6.3). This matrix is used to provide a formula for the inverse matrix.
+
+If you need to compute a cofactor matrix, it is safest to make the computation in three steps: First compute the matrix whose $i,j$ entry is the minor $\det A_{ij}$, then adjust signs, and finally transpose. Here is the computation for a particular $3\x3$ matrix:
+\[\begin{aligned}A=\mat{1&1&2\\0&2&1\\1&0&2}:&\ \mat{4&-1&-2\\2&0&-1\\-3&1&2},\ \mat{4&1&-2\\-2&0&1\\-3&-1&2},\\&\ \mat{4&-2&-3\\1&0&-1\\-2&1&2}=\cof(A).\end{aligned}\tag{1.6.8}\]
+
+\begin{theorem}{1.6.9}
+Let $A$ be an $n\x n$ matrix, let $C=\cof(A)$ be its cofactor matrix, and let $\alpha=\det A$. If $\alpha\ne0$, then $A$ is invertible, and $A\inv=\alpha\inv C$. In any case, $CA=AC=\alpha I$.
+\end{theorem}
+
+\noindent Here $\alpha I$ is the diagonal matrix with diagonal entries equal to $\alpha$. For the inverse of a $2\x2$ matrix, the theorem gives us back Formula 1.1.17. The determinant of the $3\x3$ matrix $A$ whose cofactor matrix is computed in (1.6.8) above happens to be 1, so for that matrix, $A\inv=\cof(A)$.
+
+\begin{proof}[Proof of Theorem 1.6.9]
+We show that the $i,j$ entry of the product $CA$ is equal to $\alpha$ if $i=j$ and is zero otherwise. Let $A_i$ denote the $i$th column of $A$. Denoting the entries of $C$ and $A$ by $c_{ij}$ and $a_{ij}$, the $i,j$ entry of the product $CA$ is
+\[\sum_\nu c_{i\nu}a_{\nu j}=\sum_\nu(-1)^{\nu+i}\det A_{\nu i}a_{\nu j}.\tag{1.6.10}\]
+When $i=j$, this is the formula (1.6.1) for the determinant by expansion by minors on column $j$. So the diagonal entries of $CA$ are equal to $\alpha$, as claimed.
+
+Suppose that $i\ne j$. We form a new matrix $M$ in the following way: The entries of $M$ are equal to the entries of $A$, except for those in column $i$. The $i$th column $M_i$ of $M$ is equal to the $j$th column $A_j$ of $A$. Thus the $i$th and the $j$th columns of $M$ are both equal to $A_j$, and $\det M=0$.
+
+Let $D$ be the cofactor matrix of $M$, with entries $d_{ij}$. The $i,i$ entry of $DM$ is
+\[\sum_\nu d_{i\nu}m_{\nu i}=\sum_\nu(-1)^{\nu+i}\det M_{\nu i}m_{\nu i}.\]
+This sum is equal to $\det M$, which is zero.
+
+On the other hand, since the $i$th column of $M$ is crossed out when forming $M_{\nu i}$, that minor is equal to $A_{\nu i}$. And since the $i$th column of $M$ is equal to the $j$th column of $A$, $m_{\nu i}=a_{\nu j}$. So the $i,i$ entry of $DM$ is also equal to
+\[\sum_\nu(-1)^{\nu+i}\det A_{\nu i}a_{\nu j},\]
+% Source PDF 43
+\origpage{31}%
+which is the $i,j$ entry of $CA$ that we want to determine. Therefore the $i,j$ entry of $CA$ is zero, and $CA=\alpha I$, as claimed. It follows that $A\inv=\alpha\inv\cof(A)$ if $\alpha\ne0$. The computation of the product $AC$ is done in a similar way, using expansion by minors on rows.
+\end{proof}
+
+\epigraph{A general algebraical determinant in its developed form\\
+may be likened to a mixture of liquids seemingly homogeneous,\\
+but which, being of differing boiling points, admit of being separated\\
+by the process of fractional distillation.}{James Joseph Sylvester}
+
+\exercises
+
+\exsec{1}{The Basic Operations}
+\begin{exlist}
+\exer{1.1} What are the entries $a_{21}$, and $a_{23}$ of the matrix $A=\mat{1&2&5\\2&7&8\\0&9&4}$?
+\exer{1.2} Determine the products $AB$ and $BA$ for the following values of $A$ and $B$:
+\[A=\mat{1&2&3\\3&3&1},\ B=\mat{-8&-4\\9&5\\-3&-2};\quad A=\mat{1&4\\1&2},\ B=\mat{6&-4\\3&2}.\]
+\exer{1.3} Let $A=[a_1\cdots a_n]$ be a row vector, and let $B=\mat{b_1\\\vdots\\b_n}$ be a column vector. Compute the products $AB$ and $BA$.
+\exer{1.4} Verify the associative law for the matrix product $\mat{1&2\\0&1}\mat{0&1&2\\1&1&3}\mat{1\\4\\3}$.
+
+\noindent\emph{Note:} This is a self-checking problem. It won't come out unless you multiply correctly. If you need to practice matrix multiplication, use this problem as a model.
+\exer{1.5}\fn{Suggested by Gilbert Strang.} Let $A$, $B$, and $C$ be matrices of sizes $\ell\x m$, $m\x n$, and $n\x p$. How many multiplications are required to compute the product $AB$? In which order should the triple product $ABC$ be computed, so as to minimize the number of multiplications required?
+\exer{1.6} Compute $\mat{1&a\\&1}\mat{1&b\\&1}$ and $\mat{1&a\\&1}^n$.
+\exer{1.7} Find a formula for $\mat{1&1&1\\&1&1\\&&1}^n$, and prove it by induction.
+% Source PDF 44
+\origpage{32}%
+\exer{1.8} Compute the following products by block multiplication:
+\[\amat{cc|cc}{1&1&1&5\\0&1&0&1\\\hline1&0&0&1\\0&1&1&0}\amat{cc|cc}{1&2&1&0\\0&1&0&1\\\hline1&0&0&1\\0&1&1&3},\quad\amat{c|cc}{0&1&2\\\hline0&1&0\\3&0&1}\amat{c|cc}{1&2&3\\\hline4&2&3\\5&0&4}.\]
+\exer{1.9} Let $A,B$ be square matrices.
+\begin{parts}
+\item When is $(A+B)(A-B)=A^2-B^2$?
+\item Expand $(A+B)^3$.
+\end{parts}
+\exer{1.10} Let $D$ be the diagonal matrix with diagonal entries $d_1,\dots,d_n$, and let $A=(a_{ij})$ be an arbitrary $n\x n$ matrix. Compute the products $DA$ and $AD$.
+\exer{1.11} Prove that the product of upper triangular matrices is upper triangular.
+\exer{1.12} In each case, find all $2\x2$ matrices that commute with the given matrix.
+\[\pt a\mat{1&0\\0&0},\quad\pt b\mat{0&1\\0&0},\quad\pt c\mat{2&0\\0&6},\quad\pt d\mat{1&3\\0&1},\quad\pt e\mat{2&3\\0&6}.\]
+\exer{1.13} A square matrix $A$ is \emph{nilpotent} if $A^k=0$ for some $k>0$. Prove that if $A$ is nilpotent, then $I+A$ is invertible. Do this by finding the inverse.
+\exer{1.14} Find infinitely many matrices $B$ such that $BA=I_2$ when
+\[A=\mat{2&3\\1&2\\1&1},\]
+and prove that there is no matrix $C$ such that $AC=I_3$.
+\exer{1.15} With $A$ arbitrary, determine the products $e_{ij}A$, $Ae_{ij}$, $e_jAe_k$, $e_{ii}Ae_{jj}$, and $e_{ij}Ae_{k\ell}$.
+\end{exlist}
+
+\exsec{2}{Row Reduction}
+\begin{exlist}
+\exer{2.1} For the reduction of the matrix $M$ (1.2.8) given in the text, determine the elementary matrices corresponding to each operation. Compute the product $P$ of these elementary matrices and verify that $PM$ is indeed the end result.
+\exer{2.2} Find all solutions of the system of equations $AX=B$ when
+\[A=\mat{1&2&1&1\\3&0&0&4\\1&-4&-2&2}\quad\text{and}\quad B=\pt a\mat{0\\0\\0},\ \pt b\mat{1\\1\\0},\ \pt c\mat{0\\2\\2}.\]
+\exer{2.3} Find all solutions of the equation $x_1+x_2+2x_3-x_4=3$.
+\exer{2.4} Determine the elementary matrices used in the row reduction in Example (1.2.18), and verify that their product is $A\inv$.
+% Source PDF 45
+\origpage{33}%
+\exer{2.5} Find inverses of the following matrices:
+\[\mat{&1\\1&},\quad\mat{3&5\\1&2},\quad\mat{1&1\\&1}\mat{&1\\1&}\mat{3&5\\1&2}.\]
+\exer{2.6} The matrix below is based on the Pascal triangle. Find its inverse.
+\[\mat{1&&&&\\1&1&&&\\1&2&1&&\\1&3&3&1&\\1&4&6&4&1}.\]
+\exer{2.7} Make a sketch showing the effect of multiplication by the matrix $A=\smat{2&-1\\2&3}$ on the plane $\R^2$.
+\exer{2.8} Prove that if a product $AB$ of $n\x n$ matrices is invertible, so are the factors $A$ and $B$.
+\exer{2.9} Consider an arbitrary system of linear equations $AX=B$, where $A$ and $B$ are real matrices.
+\begin{parts}
+\item Prove that if the system of equations $AX=B$ has more than one solution then it has infinitely many.
+\item Prove that if there is a solution in the complex numbers then there is also a real solution.
+\end{parts}
+\exer{2.10} Let $A$ be a square matrix. Show that if the system $AX=B$ has a unique solution for some particular column vector $B$, then it has a unique solution for all $B$.
+\end{exlist}
+
+\exsec{3}{The Matrix Transpose}
+\begin{exlist}
+\exer{3.1} A matrix $B$ is \emph{symmetric} if $B=B^\T$. Prove that for any square matrices $B$, $BB^\T$ and $B+B^\T$ are symmetric, and that if $A$ is invertible, then $(A\inv)^\T=(A^\T)\inv$.
+\exer{3.2} Let $A$ and $B$ be symmetric $n\x n$ matrices. Prove that the product $AB$ is symmetric if and only if $AB=BA$.
+\exer{3.3} Suppose we make first a row operation, and then a column operation, on a matrix $A$. Explain what happens if we switch the order of these operations, making the column operation first, followed by the row operation.
+\exer{3.4} How much can a matrix be simplified if both row and column operations are allowed?
+\end{exlist}
+
+\exsec{4}{Determinants}
+\begin{exlist}
+\exer{4.1} Evaluate the following determinants:
+\[\pt a\mat{1&i\\2{-}i&3},\quad\pt b\mat{1&1\\1&-1},\quad\pt c\mat{2&0&1\\0&1&0\\1&0&2},\quad\pt d\mat{1&0&0&0\\5&2&0&0\\8&6&3&0\\0&9&7&4}.\]
+% Source PDF 46
+\origpage{34}%
+\exer{4.2} (self-checking) Verify the rule $\det AB=(\det A)(\det B)$ for the matrices
+\[A=\mat{2&3\\1&4},\quad\text{and}\quad B=\mat{1&1\\5&-2}.\]
+\exer{4.3} Compute the determinant of the following $n\x n$ matrix using induction on $n$:
+\[\mat{2&-1&&&&\\-1&2&-1&&&\\&-1&2&-1&&\\&&-1&\ddots&\ddots&\\&&&\ddots&2&-1\\&&&&-1&2}.\]
+\exer{4.4} Let $A$ be an $n\x n$ matrix. Determine $\det(-A)$ in terms of $\det A$.
+\exer{4.5} Use row reduction to prove that $\det A^\T=\det A$.
+\exer{4.6} Prove that $\det\mat{A&B\\0&D}=(\det A)(\det D)$, if $A$ and $D$ are square blocks.
+\end{exlist}
+
+\exsec{5}{Permutation Matrices}
+\begin{exlist}
+\exer{5.1} Write the following permutations as products of disjoint cycles:
+\[\cyc{12}\cyc{13}\cyc{14}\cyc{15},\ \cyc{123}\cyc{234}\cyc{345},\ \cyc{1234}\cyc{2345},\ \cyc{12}\cyc{23}\cyc{34}\cyc{45}\cyc{51},\]
+\exer{5.2} Let $p$ be the permutation $\cyc{1342}$ of four indices.
+\begin{parts}
+\item Find the associated permutation matrix $P$.
+\item Write $p$ as a product of transpositions and evaluate the corresponding matrix product.
+\item Determine the sign of $p$.
+\end{parts}
+\exer{5.3} Prove that the inverse of a permutation matrix $P$ is its transpose.
+\exer{5.4} What is the permutation matrix associated to the permutation of $n$ indices defined by $p(\ix i)=\ix n-\ix i+\ix1$? What is the cycle decomposition of $p$? What is its sign?
+\exer{5.5} In the text, the products $qp$ and $pq$ of the permutations (1.5.2) and (1.5.5) were seen to be different. However, both products turned out to be 3-cycles. Is this an accident?
+\end{exlist}
+
+\exsec{6}{Other Formulas for the Determinant}
+\begin{exlist}
+\exer{6.1}
+\begin{parts}
+\item Compute the determinants of the following matrices by expansion on the bottom row:
+\[\mat{1&2\\3&4},\quad\mat{1&1&2\\2&4&2\\0&2&1},\quad\mat{4&-1&1\\1&1&-2\\1&-1&1},\quad\mat{a&b&c\\1&0&1\\1&1&1}.\]
+\item Compute the determinants of these matrices using the complete expansion.
+\item Compute the cofactor matrices of these matrices, and verify Theorem 1.6.9 for them.
+\end{parts}
+\exer{6.2} Let $A$ be an $n\x n$ matrix with integer entries $a_{ij}$. Prove that $A$ is invertible, and that its inverse $A\inv$ has integer entries, if and only if $\det A=\pm1$.
+\end{exlist}
+% Source PDF 47
+\origpage{35}%
+
+\exmisc
+\begin{exlist}
+\exer[*]{M.1} Let a $2n\x2n$ matrix be given in the form $M=\smat{A&B\\C&D}$, where each block is an $n\x n$ matrix. Suppose that $A$ is invertible and that $AC=CA$. Use block multiplication to prove that $\det M=\det(AD-CB)$. Give an example to show that this formula need not hold if $AC\ne CA$.
+\exer{M.2} Let $A$ be an $m\x n$ matrix with $m<n$. Prove that $A$ has no left inverse by comparing $A$ to the square $n\x n$ matrix obtained by adding $(n-m)$ rows of zeros at the bottom.
+\exer{M.3} The \emph{trace} of a square matrix is the sum of its diagonal entries:
+\[\trace A=a_{11}+a_{22}+\cdots+a_{nn},\]
+Show that $\trace(A+B)=\trace A+\trace B$, that $\trace AB=\trace BA$, and that if $B$ is invertible, then $\trace A=\trace BAB\inv$.
+\exer{M.4} Show that the equation $AB-BA=I$ has no solution in real $n\x n$ matrices $A$ and $B$.
+\exer{M.5} Write the matrix $\smat{1&2\\3&4}$ as a product of elementary matrices, using as few as you can, and prove that your expression is as short as possible.
+\exer{M.6} Determine the smallest integer $n$ such that every invertible $2\x2$ matrix can be written as a product of at most $n$ elementary matrices.
+\exer{M.7} (\emph{Vandermonde determinant})
+\begin{parts}
+\item Prove that $\det\mat{1&1&1\\a&b&c\\a^2&b^2&c^2}=(a-b)(b-c)(c-a)$.
+\item Prove an analogous formula for $n\x n$ matrices, using appropriate row operations to clear out the first column.
+\item Use the Vandermonde determinant to prove that there is a unique polynomial $p(t)$ of degree $n$ that takes arbitrary prescribed values at $n+1$ points $t_0,\dots,t_n$.
+\end{parts}
+\exer[*]{M.8} (\emph{an exercise in logic}) Consider a general system $AX=B$ of $m$ linear equations in $n$ unknowns, where $m$ and $n$ are not necessarily equal. The coefficient matrix $A$ may have a left inverse $L$, a matrix such that $LA=I_n$. If so, we may try to solve the system as we learn to do in school:
+\[AX=B,\quad LAX=LB,\quad X=LB.\]
+But when we try to check our work by running the solution backward, we run into trouble: If $X=LB$, then $AX=ALB$. We seem to want $L$ to be a right inverse, which isn't what was given.
+\begin{parts}
+\item Work some examples to convince yourself that there is a problem here.
+\item Exactly what does the sequence of steps made above show? What would the existence of a right inverse show? Explain clearly.
+\end{parts}
+\exer{M.9} Let $A$ be a real $2\x2$ matrix, and let $A_1,A_2$ be the columns of $A$. Let $P$ be the parallelogram whose vertices are $0,A_1,A_2,A_1+A_2$. Determine the effect of elementary row operations on the area of $P$, and use this to prove that the absolute value $|\det A|$ of the determinant of $A$ is equal to the area of $P$.
+% Source PDF 48
+\origpage{36}%
+\exer[*]{M.10} Let $A$, $B$ be $m\x n$ and $n\x m$ matrices. Prove that $I_m-AB$ is invertible if and only if $I_n-BA$ is invertible.
+
+\noindent\emph{Hint:} Perhaps the only approach available to you at this time is to find an explicit expression for one inverse in terms of the other. As a heuristic tool, you could try substituting into the power series expansion for $(1-x)\inv$. The substitution will make no sense unless some series converge, and this needn't be the case. But any way to guess a formula is permissible, provided that you check your guess afterward.
+\exer{M.11}\fn{I learned this problem from Peter Lax, who told me that he had learned it from my father, Emil Artin.} (\emph{discrete Dirichlet problem}) A function $f(u,v)$ is harmonic if it satisfies the Laplace equation $\frac{\partial^2f}{\partial u^2}+\frac{\partial^2f}{\partial v^2}=0$. The Dirichlet problem asks for a harmonic function on a plane region $R$ with prescribed values on the boundary. This exercise solves the discrete version of the Dirichlet problem.
+
+Let $f$ be a real valued function whose domain of definition is the set of integers $\Z$. To avoid asymmetry, the discrete derivative is defined on the shifted integers $\Z+\frac12$, as the first difference $f'(n+\frac12)=f(n+1)-f(n)$. The discrete second derivative is back on the integers: $f''(n)=f'(n+\frac12)-f'(n-\frac12)=f(n+1)-2f(n)+f(n-1)$.
+
+\noindent Let $f(u,v)$ be a function whose domain is the lattice of points in the plane with integer coordinates. The formula for the discrete second derivative shows that the discrete version of the Laplace equation for $f$ is
+\[f(u+1,v)+f(u-1,v)+f(u,v+1)+f(u,v-1)-4f(u,v)=0.\]
+So $f$ is harmonic if its value at a point $(u,v)$ is the average of the values at its four neighbors.
+
+A \emph{discrete region} $R$ in the plane is a finite set of integer lattice points. Its \emph{boundary} $\partial R$ is the set of lattice points that are not in $R$, but which are at a distance 1 from some point of $R$. We'll call $R$ the \emph{interior} of the region $\overline R=R\cup\partial R$. Suppose that a function $\beta$ is given on the boundary $\partial R$. The discrete Dirichlet problem asks for a function $f$ defined on $\overline R$, that is equal to $\beta$ on the boundary, and that satisfies the discrete Laplace equation at all points in the interior. This problem leads to a system of linear equations that we abbreviate as $LX=B$. To set the system up, we write $\beta_{uv}$ for the given value of the function $\beta$ at a boundary point. So $f(u,v)=\beta_{uv}$ at a boundary point $(u,v)$. Let $x_{uv}$ denote the unknown value of the function $f(u,v)$ at a point $(u,v)$ of $R$. We order the points of $R$ arbitrarily and assemble the unknowns $x_{uv}$ into a column vector $X$. The coefficient matrix $L$ expresses the discrete Laplace equation, except that when a point of $R$ has some neighbors on the boundary, the corresponding terms will be the given boundary values. These terms are moved to the other side of the equation to form the vector $B$.
+\begin{parts}
+\item When $R$ is the set of five points $(0,0)$, $(0,\pm1)$, $(\pm1,0)$, there are eight boundary points. Write down the system of linear equations in this case, and solve the Dirichlet problem when $\beta$ is the function on $\partial R$ defined by $\beta_{uv}=0$ if $v\le0$ and $\beta_{uv}=1$ if $v>0$.
+\item The \emph{maximum principle} states that a harmonic function takes on its maximal value on the boundary. Prove the maximum principle for discrete harmonic functions.
+\item Prove that the discrete Dirichlet problem has a unique solution for every region $R$ and every boundary function $\beta$.
+\end{parts}
+\end{exlist}

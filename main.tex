@@ -1,0 +1,211 @@
+% Michael Artin, ALGEBRA (Second Edition)
+% LaTeX transcription of Chapters 1--7. Compile with: tectonic main.tex
+\documentclass[11pt,a4paper,twoside,openany]{book}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[no-math]{fontspec} % OpenType fonts on the cover only
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[leqno]{amsmath}
+\usepackage{amssymb,amsthm,mathtools,bm}
+\usepackage{yfonts} % Fraktur for the Euler quotation
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,matrix,decorations.pathmorphing,decorations.markings,patterns,shapes,positioning,angles,quotes,3d,cd}
+% Shapes, motions, axes and geometric construction lines.
+\definecolor{BodyBlue}{HTML}{145580}
+\definecolor{ForceRed}{HTML}{B33C18}
+\definecolor{FieldTeal}{HTML}{00736D}
+\definecolor{Guide}{HTML}{586778}
+\definecolor{AngleInk}{HTML}{713B82}
+\tikzset{
+  profile/.style={color=BodyBlue,line width=.95pt},
+  load arrow/.style={color=ForceRed,line width=.95pt,->},
+  direction/.style={color=FieldTeal,line width=.95pt,->},
+  construction/.style={color=Guide,thin,dashed},
+  angle arc/.style={color=AngleInk,semithick},
+  section hatch/.style={pattern=north east lines,pattern color=Guide,draw=Guide,thin},
+}
+\usepackage{caption}
+\usepackage{array,booktabs}
+\usepackage{enumitem}
+\usepackage{needspace,multicol}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- Layout ----------
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{1.5em}
+\setlength{\emergencystretch}{2em}
+\let\cleardoublepage\clearpage
+\raggedbottom
+\setlength{\headheight}{14pt}
+\renewcommand{\sectionmark}[1]{\markright{\S\thesection.\enspace #1}}
+\captionsetup{font=small,labelfont=bf,labelsep=space}
+\allowdisplaybreaks
+
+% Leave room for the section numbers and keep long entries clear of the folio.
+\makeatletter
+\renewcommand*\l@section[2]{\@dottedtocline{1}{1.5em}{2.8em}{#1}{#2}}
+\makeatother
+\titleformat{\chapter}[display]
+  {\normalfont\centering}
+  {\large\scshape Chapter \thechapter}
+  {1.5ex}
+  {\LARGE\bfseries\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{30pt}{30pt}
+
+% Sections are numbered within the chapter: 1.1, 1.2, ...
+\titleformat{\section}
+  {\normalfont\normalsize\bfseries}{\thesection}{0.8em}{\MakeUppercase}
+\titlespacing*{\section}{0pt}{3.5ex plus 1ex minus .2ex}{1.5ex plus .2ex}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{2.5ex plus 1ex minus .2ex}{1ex plus .2ex}
+\setcounter{secnumdepth}{1}
+\setcounter{tocdepth}{1}
+
+% ---------- Numbered items ----------
+% In the book equations, figures and statements share one sequence, (chapter.section.item).
+% The printed number is given explicitly: \tag{1.1.1}, \begin{lemma}{1.1.15}, \bookfig{1.4.3}{...}.
+\newcommand{\declarestatement}[2]{%
+  \NewDocumentEnvironment{#1}{m o}
+    {\par\addvspace{\medskipamount}\noindent\textbf{#2 ##1\IfValueT{##2}{ ##2}}\enspace\ignorespaces}
+    {\par\addvspace{\medskipamount}}}
+\declarestatement{theorem}{Theorem}
+\declarestatement{proposition}{Proposition}
+\declarestatement{lemma}{Lemma}
+\declarestatement{corollary}{Corollary}
+\declarestatement{definition}{Definition}
+\declarestatement{example}{Example}
+\declarestatement{examples}{Examples}
+\declarestatement{note}{Note}
+\newcommand{\tagline}[1]{\par\addvspace{\medskipamount}\noindent(#1)\enspace\ignorespaces}
+% \figeq{1.4.3}{file}: a numbered drawing.  \bookfig{6.1.1}{file}{caption}: the same with a caption.
+\newcommand{\figeq}[2]{\begin{equation*}\vcenter{\hbox{\input{figures/#2}}}\tag{#1}\end{equation*}}
+\newcommand{\bookfig}[3]{\par\medskip{\centering\input{figures/#2}\par}\nobreak\medskip
+  \noindent\makebox[\linewidth]{\makebox[0pt][l]{(#1)}\hfill\begin{minipage}[t]{.76\linewidth}\centering #3\end{minipage}\hfill}\par\medskip}
+\newcommand{\plainfig}[1]{\begin{center}\input{figures/#1}\end{center}}
+\newlist{parts}{enumerate}{2}
+\setlist[parts,1]{label=\textbf{(\alph*)},leftmargin=*,topsep=3pt,itemsep=1pt,parsep=0pt}
+\setlist[parts,2]{label=(\roman*),leftmargin=*,topsep=2pt,itemsep=1pt,parsep=0pt}
+\newcommand{\bul}{\par\smallskip\noindent\textbullet\enspace\ignorespaces}
+\newlist{bullets}{itemize}{1}
+\setlist[bullets]{label=\textbullet,leftmargin=3em,topsep=3pt,itemsep=1pt,parsep=0pt}
+\newcommand{\rem}[1]{\par\smallskip\noindent\emph{#1:}\ \ignorespaces}  % Note:, Warning:, ...
+\newcommand{\pt}[1]{\textbf{(#1)}}
+
+% ---------- Exercises ----------
+\newcommand{\exercises}{%
+  \section*{Exercises}\addcontentsline{toc}{section}{\protect\numberline{}Exercises}%
+  \markright{Exercises}}
+\newcommand{\exsec}[2]{\par\Needspace{5\baselineskip}\bigskip\noindent\textbf{Section #1\enspace #2}\par\nobreak}
+\newcommand{\exmisc}{\par\Needspace{5\baselineskip}\bigskip\noindent\textbf{Miscellaneous Problems}\par\nobreak}
+\newenvironment{exlist}
+  {\begin{list}{}{\setlength{\labelwidth}{3em}\setlength{\labelsep}{.5em}\setlength{\leftmargin}{3.5em}%
+    \setlength{\topsep}{4pt}\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}\setlength{\listparindent}{1.2em}}}
+  {\end{list}}
+\newcommand{\exer}[2][]{\item[\hfill\textbf{#1#2.}]}
+\newcommand{\epigraph}[2]{\begin{flushright}\itshape #1\par\medskip\normalfont---#2\end{flushright}\bigskip}
+
+% ---------- Notation macros ----------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\ph}{\varphi}
+\newcommand{\squig}{\rightsquigarrow}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\bb}[1]{\overline{#1}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathrm{t}}                       % transpose: A^\T
+\newcommand{\x}{\mkern1mu{\times}\mkern1mu}       % tight product sign: m\x n
+\newcommand{\inv}{^{-1}}
+\newcommand{\dd}{d}
+\newcommand{\B}{\mathbf{B}}                       % bases
+\newcommand{\bv}[1]{\mathbf{#1}}
+\newcommand{\mat}[1]{\begin{bmatrix}#1\end{bmatrix}}
+\newcommand{\amat}[2]{\left[\begin{array}{@{\,}#1@{\,}}#2\end{array}\right]}
+\newcommand{\smat}[1]{\mbox{\small\setlength{\arraycolsep}{3.5pt}$\begin{bmatrix}#1\end{bmatrix}$}} % inline
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\sm}[1]{\text{\small$#1$}}
+% Cycles are printed with bold, thinly spaced indices: \cyc{341}
+\makeatletter
+\newcommand{\cyc}[1]{(\@tfor\@tempa:=#1\do{\mathbf{\@tempa}\@cycsep})}
+\newcommand{\@cycsep}{\mkern2mu}
+\makeatother
+\newcommand{\ix}[1]{\mathbf{#1}}
+\newcommand{\fn}[1]{\footnote{#1}}
+% Keep editorial notes distinct from the book's numbered footnotes.
+\newcommand{\ednote}[1]{%
+  \begingroup
+  \renewcommand{\thefootnote}{\ensuremath{\ast}}%
+  \footnote[0]{\emph{Transcription note.} #1}%
+  \endgroup}
+% The index retains the folios of the printed edition.
+\newcommand{\origpage}[1]{\hypertarget{original.#1}{}}
+\DeclareMathOperator{\sign}{sign}
+\DeclareMathOperator{\trace}{trace}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\nullity}{nullity}
+\DeclareMathOperator{\img}{im}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\cof}{cof}
+\DeclareMathOperator{\Span}{Span}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Perm}{Perm}
+
+\title{\Huge\bfseries ALGEBRA}
+\author{Michael Artin}
+
+\begin{document}
+
+% ================= Front matter =================
+\frontmatter
+% The cover and its verso have no folios or PDF page anchors.
+\hypersetup{pageanchor=false}
+\include{cover}
+\thispagestyle{empty}\null\clearpage
+\hypersetup{pageanchor=true}
+\begin{titlepage}
+  \centering
+  \vspace*{4cm}
+  {\Huge\bfseries ALGEBRA\par}
+  \vspace{1cm}
+  {\Large Second Edition\par}
+  \vspace{2.5cm}
+  {\Large Michael Artin\par}
+  \vfill
+  {\small This \LaTeX{} transcription was prepared for readability; the text follows the second edition.\\
+   It covers the Preface and Chapters 1--7.\par}
+\end{titlepage}
+
+\setcounter{page}{5}
+\tableofcontents
+
+\chapter*{Preface}
+\markboth{Preface}{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+\input{preface}
+
+\chapter*{Notation}
+\markboth{Notation}{Notation}
+\addcontentsline{toc}{chapter}{Notation}
+\input{notation}
+
+% ================= Main matter =================
+\mainmatter
+\input{chapter1}
+\input{chapter2}
+\input{chapter3}
+\input{chapter4}
+\input{chapter5}
+\input{chapter6}
+\input{chapter7}
+\backmatter
+\input{index}
+
+\end{document}

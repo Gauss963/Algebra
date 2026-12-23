@@ -1,0 +1,7 @@
+\begin{tikzpicture}[>=Latex,sq/.style={->,decorate,decoration={snake,amplitude=.6pt,segment length=6pt,post length=4pt}}]
+\node (a) at (0,0) {$F^n$}; \node (b) at (2,0) {$F^m$}; \node (c) at (0,-1.6) {$V$}; \node (d) at (2,-1.6) {$W$};
+\draw[->] (a)--node[above]{$A$}(b); \draw[->] (c)--node[above]{$T$}(d);
+\draw[->] (a)--node[left]{$\B$}(c); \draw[->] (b)--node[right]{$\bv C$}(d);
+\node (e) at (4.2,0) {$X$}; \node (f) at (7.2,0) {$AX$}; \node (g) at (4.2,-1.6) {$\B X$}; \node (h) at (7.2,-1.6) {$T(\B)X=\bv CAX$};
+\draw[sq] (e)--(f); \draw[sq] (g)--(h); \draw[sq] (e)--(g); \draw[sq] (f)--(h);
+\end{tikzpicture}

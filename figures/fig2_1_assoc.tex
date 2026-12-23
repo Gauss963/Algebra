@@ -1,0 +1,6 @@
+\begin{tikzpicture}[>=Latex,font=\small]
+\foreach \i in {0,...,3} \node (t\i) at (1.6*\i,0) {$T$};
+\draw[->] (t0)--node[above]{$f$}(t1); \draw[->] (t1)--node[above]{$g$}(t2); \draw[->] (t2)--node[above]{$h$}(t3);
+\draw[direction] (t1) to[out=55,in=125] node[above]{$h\circ g$} (t3);
+\draw[direction] (t0) to[out=-55,in=-125] node[below]{$g\circ f$} (t2);
+\end{tikzpicture}

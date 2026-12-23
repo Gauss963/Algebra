@@ -1,0 +1,7 @@
+\begin{tikzpicture}[>=Latex]
+\foreach \x in {0,4}{\foreach \y/\n in {0/t,-1.6/b}{\node (\n\x l) at (\x,\y) {$F^n$}; \node (\n\x r) at (\x+2,\y) {$F^m$};}}
+\draw[->] (t0l)--node[above]{$A$}(t0r); \draw[->] (b0l)--node[above]{$A'$}(b0r);
+\draw[->] (b0l)--node[left]{$P$}(t0l); \draw[->] (b0r)--node[right]{$Q$}(t0r);
+\draw[->] (t4r)--node[above]{$A^\T$}(t4l); \draw[->] (b4r)--node[above]{$A'^\T$}(b4l);
+\draw[->] (t4l)--node[left]{$P^\T$}(b4l); \draw[->] (t4r)--node[right]{$Q^\T$}(b4r);
+\end{tikzpicture}

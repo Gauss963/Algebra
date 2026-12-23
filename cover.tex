@@ -1,0 +1,39 @@
+% Vector artwork from cover/algebra-cover.tex, drawn directly on page one.
+\thispagestyle{empty}
+\begingroup
+\newfontfamily\titlefont{Cochineal-Roman.otf}
+\newfontfamily\editionfont{Crimson-Semibold.otf}
+\newfontfamily\authorfont{HindMadurai-Light.otf}[FakeBold=1.2]
+\definecolor{navy}{RGB}{0,33,58}
+\definecolor{coverteal}{RGB}{72,160,174}
+\definecolor{paper}{RGB}{250,253,255}
+
+% #1 = width (mm), #2 = text: set at natural height, scaled horizontally
+\newcommand*\fitwidth[2]{\resizebox{#1mm}{\height}{#2}}
+
+\noindent\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm,
+    shift={(current page.north west)},
+    txt/.style={anchor=base west,inner sep=0pt,outer sep=0pt}]
+
+  % background (slightly oversized, so no white hairline shows at the edges)
+  \fill[navy] (-1,-1) rectangle (211,298);
+
+  % title: each letter is placed separately (x position / width factor / letter)
+  \foreach \px/\s/\c in {%
+      22.48/1.010/A, 46.80/0.947/L, 66.74/1.010/G, 93.31/1.004/E,
+      115.73/1.047/B, 137.73/1.003/R, 164.49/1.010/A}
+    \node[txt,text=paper] at (\px,138.0)
+      {\scalebox{\s}[1]{\fontsize{107.6pt}{0pt}\titlefont \c}};
+
+  % author, right-aligned with the title
+  \node[txt,text=coverteal] at (119.7,150.9)
+    {\fitwidth{41.6}{\fontsize{33pt}{0pt}\authorfont Michael}};
+  \node[txt,text=coverteal] at (164.8,150.9)
+    {\fitwidth{24.2}{\fontsize{33pt}{0pt}\authorfont Artin}};
+
+  % edition
+  \node[txt,text=paper] at (131.8,286.5)
+    {\fitwidth{62.8}{\fontsize{28.2pt}{0pt}\editionfont Second Edition}};
+\end{tikzpicture}
+\par
+\endgroup

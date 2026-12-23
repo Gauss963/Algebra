@@ -1,0 +1,672 @@
+\chapter{Applications of Linear Operators}
+% Source PDF 144
+\origpage{132}%
+\epigraph{By relieving the brain from all unnecessary work,\\a good notation sets it free to concentrate\\on more advanced problems.}{Alfred North Whitehead}
+
+\section{Orthogonal Matrices and Rotations}
+
+In this section, the field of scalars is the real number field.
+
+We assume familiarity with the dot product of vectors in $\R^2$. The \emph{dot product} of column vectors $X=(x_1,\dots,x_n)^\T$, $Y=(y_1,\dots,y_n)^\T$ in $\R^n$ is defined to be
+\[(X\cdot Y)=x_1y_1+\cdots+x_ny_n.\tag{5.1.1}\]
+It is convenient to write the dot product as the matrix product of a row vector and a column vector:
+\[(X\cdot Y)=X^\T Y.\tag{5.1.2}\]
+
+For vectors in $\R^2$, one has the formula
+\[(X\cdot Y)=|X||Y|\cos\theta,\tag{5.1.3}\]
+where $\theta$ is the angle between the vectors. This formula follows from the law of cosines
+\[c^2=a^2+b^2-2ab\cos\theta\tag{5.1.4}\]
+for the side lengths $a,b,c$ of a triangle, where $\theta$ is the angle between the sides $a$ and $b$. To derive (5.1.3), we apply the law of cosines to the triangle with vertices $0,X,Y$. Its side lengths are $|X|$, $|Y|$, and $|X-Y|$, so the law of cosines can be written as
+\[((X-Y)\cdot(X-Y))=(X\cdot X)+(Y\cdot Y)-2|X||Y|\cos\theta.\]
+The left side expands to $(X\cdot X)-2(X\cdot Y)+(Y\cdot Y)$, and formula (5.1.3) is obtained by comparing this with the right side. The formula is valid for vectors in $\R^n$ too, but it requires
+% Source PDF 145
+\origpage{133}%
+understanding the meaning of the angle, and we won't take the time to go into that just now (see (8.5.2)).
+
+The most important points for vectors in $\R^2$ and $\R^3$ are
+\begin{bullets}
+\item the square $|X|^2$ of the length of a vector $X$ is $(X\cdot X)=X^\T X$, and
+\item a vector $X$ is \emph{orthogonal} to another vector $Y$, written $X\perp Y$, if and only if $X^\T Y=0$.
+\end{bullets}
+We take these as the definitions of the length $|X|$ of a vector and of orthogonality of vectors in $\R^n$. Note that the length $|X|$ is positive unless $X$ is the zero vector, because $|X|^2=X^\T X=x_1^2+\cdots+x_n^2$ is a sum of squares.
+
+\begin{theorem}{5.1.5}[Pythagoras.]
+If $X\perp Y$ and $Z=X+Y$, then $|Z|^2=|X|^2+|Y|^2$.
+\end{theorem}
+
+\noindent This is proved by expanding $Z^\T Z$. If $X\perp Y$, then $X^\T Y=Y^\T X=0$, so
+\[Z^\T Z=(X+Y)^\T(X+Y)=X^\T X+X^\T Y+Y^\T X+Y^\T Y=X^\T X+Y^\T Y.\]
+\qed
+
+We switch to our lowercase vector notation. If $v_1,\dots,v_k$ are orthogonal vectors in $\R^n$ and if $w=v_1+\cdots+v_k$, then Pythagoras's theorem shows by induction that
+\[|w|^2=|v_1|^2+\cdots+|v_k|^2.\tag{5.1.6}\]
+
+\begin{lemma}{5.1.7}
+Any set $(v_1,\dots,v_k)$ of orthogonal nonzero vectors in $\R^n$ is independent.
+\end{lemma}
+
+\begin{proof}
+Let $w=c_1v_1+\cdots+c_kv_k$ be a linear combination, where not all $c_i$ are zero, and let $w_i=c_iv_i$. Then $w$ is the sum $w_1+\cdots+w_k$ of orthogonal vectors, not all of which are zero. By Pythagoras, $|w|^2=|w_1|^2+\cdots+|w_k|^2>0$, so $w\ne0$.
+\end{proof}
+
+\bul An \emph{orthonormal basis} $\B=(v_1,\dots,v_n)$ of $\R^n$ is a basis of orthogonal \emph{unit vectors} (vectors of length one). Another way to say this is that $\B$ is an orthonormal basis if
+\[(v_i\cdot v_j)=\delta_{ij},\tag{5.1.8}\]
+where $\delta_{ij}$, the \emph{Kronecker delta}, is the $i,j$-entry of the identity matrix, which is equal to 1 if $i=j$ and to 0 if $i\ne j$.
+
+\begin{definition}{5.1.9}
+A real $n\x n$ matrix $A$ is \emph{orthogonal} if $A^\T A=I$, which is to say, $A$ is invertible and its inverse is $A^\T$.
+\end{definition}
+
+\begin{lemma}{5.1.10}
+An $n\x n$ matrix $A$ is orthogonal if and only if its columns form an orthonormal basis of $\R^n$.
+\end{lemma}
+
+\begin{proof}
+Let $A_i$ denote the $i$th column of $A$. Then $A_i^\T$ is the $i$th row of $A^\T$. The $i,j$-entry of $A^\T A$ is $A_i^\T A_j$, so $A^\T A=I$ if and only if $A_i^\T A_j=\delta_{ij}$ for all $i$ and $j$.
+\end{proof}
+
+The next properties of orthogonal matrices are easy to verify:
+% Source PDF 146
+\origpage{134}%
+
+\begin{proposition}{5.1.11}
+\begin{parts}
+\item The product of orthogonal matrices is orthogonal, and the inverse of an orthogonal matrix, its transpose, is orthogonal. The orthogonal matrices form a subgroup $O_n$ of $GL_n$, the \emph{orthogonal group.}
+\item The determinant of an orthogonal matrix is $\pm1$. The orthogonal matrices with determinant 1 form a subgroup $SO_n$ of $O_n$ of index 2, the \emph{special orthogonal group.} \qed
+\end{parts}
+\end{proposition}
+
+\begin{definition}{5.1.12}
+An \emph{orthogonal operator} $T$ on $\R^n$ is a linear operator that preserves the dot product: For every pair $X,Y$ of vectors,
+\[(TX\cdot TY)=(X\cdot Y).\]
+\end{definition}
+
+\begin{proposition}{5.1.13}
+A linear operator $T$ on $\R^n$ is orthogonal if and only if it preserves lengths of vectors, or, if and only if for every vector $X$, $(TX\cdot TX)=(X\cdot X)$.
+\end{proposition}
+
+\begin{proof}
+Suppose that lengths are preserved, and let $X$ and $Y$ be arbitrary vectors in $\R^n$. Then
+\[(T(X+Y)\cdot T(X+Y))=((X+Y)\cdot(X+Y)).\]
+The fact that $(TX\cdot TY)=(X\cdot Y)$ follows by expanding the two sides of this equality and cancelling.
+\end{proof}
+
+\begin{proposition}{5.1.14}
+A linear operator $T$ on $\R^n$ is orthogonal if and only if its matrix $A$ with respect to the standard basis is an orthogonal matrix.
+\end{proposition}
+
+\begin{proof}
+If $A$ is the matrix of $T$, then
+\[(TX\cdot TY)=(AX)^\T(AY)=X^\T(A^\T A)Y.\]
+The operator is orthogonal if and only if the right side is equal to $X^\T Y$ for all $X$ and $Y$. We can write this condition as $X^\T(A^\T A-I)Y=0$. The next lemma shows that this is true if and only if $A^\T A-I=0$, and therefore $A$ is orthogonal.
+\end{proof}
+
+\begin{lemma}{5.1.15}
+Let $M$ be an $n\x n$ matrix. If $X^\T MY=0$ for all column vectors $X$ and $Y$, then $M=0$.
+\end{lemma}
+
+\begin{proof}
+The product $e_i^\T Me_j$ evaluates to the $i,j$-entry of $M$. For instance,
+\[\mat{0&1}\mat{m_{11}&m_{12}\\m_{21}&m_{22}}\mat{1\\0}=m_{21}.\]
+If $e_i^\T Me_j=0$ for all $i$ and $j$, then $M=0$.
+\end{proof}
+
+We now describe the orthogonal $2\x2$ matrices.
+
+\bul A linear operator $T$ on $\R^2$ is a \emph{reflection} if it has orthogonal eigenvectors $v_1$ and $v_2$ with eigenvalues 1 and $-1$, respectively.
+\smallskip
+% Source PDF 147
+\origpage{135}%
+
+Because it fixes $v_1$ and changes the sign of the orthogonal vector $v_2$, such an operator reflects the plane about the one-dimensional subspace spanned by $v_1$. Reflection about the $e_1$-axis is given by the matrix
+\[S_0=\mat{1&0\\0&-1}.\tag{5.1.16}\]
+
+\begin{theorem}{5.1.17}
+\begin{parts}
+\item The orthogonal $2\x2$ matrices with determinant 1 are the matrices
+\[R=\mat{c&-s\\s&c},\tag{5.1.18}\]
+with $c=\cos\theta$ and $s=\sin\theta$, for some angle $\theta$. The matrix $R$ represents counterclockwise rotation of the plane $\R^2$ about the origin and through the angle $\theta$.
+\item The orthogonal $2\x2$ matrices $A$ with determinant $-1$ are the matrices
+\[S=\mat{c&s\\s&-c}=RS_0\tag{5.1.19}\]
+with $c$ and $s$ as above. The matrix $S$ reflects the plane about the one-dimensional subspace of $\R^2$ that makes an angle $\frac12\theta$ with the $e_1$-axis.
+\end{parts}
+\end{theorem}
+
+\begin{proof}
+Say that
+\[A=\mat{c&*\\s&*}\]
+is orthogonal. Then its columns are unit vectors (5.1.10), so the point $(c,s)^\T$ lies on the unit circle, and $c=\cos\theta$ and $s=\sin\theta$, for some angle $\theta$. We inspect the product $P=R^\T A$, where $R$ is the matrix (5.1.18):
+\[P=R^\T A=\mat{1&*\\0&*}.\tag{5.1.20}\]
+Since $R^\T$ and $A$ are orthogonal, so is $P$. Lemma 5.1.10 tells us that the second column is a unit vector orthogonal to the first one. So
+\[P=\mat{1&0\\0&\pm1}.\tag{5.1.21}\]
+Working back, $A=RP$, so $A=R$ if $\det A=1$ and $A=S=RS_0$ if $\det A=-1$.
+
+We've seen that $R$ represents a rotation (4.2.2), but we must still identify the operator defined by the matrix $S$. The characteristic polynomial of $S$ is $t^2-1$, so its eigenvalues are 1 and $-1$. Let $X_1$ and $X_2$ be unit-length eigenvectors with these eigenvalues. Because $S$ is orthogonal,
+\[(X_1\cdot X_2)=(SX_1\cdot SX_2)=(X_1\cdot-X_2)=-(X_1\cdot X_2).\]
+% Source PDF 148
+\origpage{136}%
+It follows that $(X_1\cdot X_2)=0$. The eigenvectors are orthogonal. The span of $X_1$ will be the line of reflection. To determine this line, we write a unit vector $X$ as $(c',s')^\T$, with $c'=\cos\alpha$ and $s'=\sin\alpha$. Then
+\[SX=\mat{cc'+ss'\\sc'-cs'}=\mat{\cos(\theta-\alpha)\\\sin(\theta-\alpha)}.\]
+When $\alpha=\frac12\theta$, $X$ is an eigenvector with eigenvalue 1, a fixed vector.
+\end{proof}
+
+We describe the $3\x3$ rotation matrices next.
+
+\begin{definition}{5.1.22}
+A \emph{rotation} of $\R^3$ about the origin is a linear operator $\rho$ with these properties:
+\begin{bullets}
+\item $\rho$ fixes a unit vector $u$, called a \emph{pole} of $\rho$, and
+\item $\rho$ rotates the two-dimensional subspace $W$ orthogonal to $u$.
+\end{bullets}
+\end{definition}
+
+\noindent The \emph{axis of rotation} is the line $\ell$ spanned by $u$. We also call the identity operator a rotation, though its axis is indeterminate.
+
+If multiplication by a $3\x3$ matrix $R$ is a rotation of $\R^3$, $R$ is called a \emph{rotation matrix.}
+\bookfig{5.1.23}{fig5_1_23}{A Rotation of $\R^3$.}
+The sign of the angle of rotation depends on how the subspace $W$ is oriented. We'll orient $W$ looking at it from the head of the arrow $u$. The angle $\theta$ shown in the figure is positive. (This is the ``right hand rule.'')
+
+When $u$ is the vector $e_1$, the set $(e_2,e_3)$ will be a basis for $W$, and the matrix of $\rho$ will have the form
+\[M=\mat{1&0&0\\0&c&-s\\0&s&c},\tag{5.1.24}\]
+where the bottom right $2\x2$ minor is the rotation matrix (5.1.18).
+
+\bul A rotation that is not the identity is described by the pair $(u,\theta)$, called a \emph{spin}, that consists of a pole $u$ and a nonzero angle of rotation $\theta$.
+\smallskip
+
+The rotation with spin $(u,\theta)$ may be denoted by $\rho_{(u,\theta)}$. Every rotation $\rho$ different from the identity has two poles, the intersections of the axis of rotation $\ell$ with the unit sphere in $\R^3$. These are the unit-length eigenvectors of $\rho$ with eigenvalue 1. The choice of a pole
+% Source PDF 149
+\origpage{137}%
+$u$ defines a direction on $\ell$, and a change of direction causes a change of sign in the angle of rotation. If $(u,\theta)$ is a spin of $\rho$, so is $(-u,-\theta)$. Thus every rotation has two spins, and $\rho_{(u,\theta)}=\rho_{(-u,-\theta)}$.
+
+\begin{theorem}{5.1.25}[Euler's Theorem.]
+The $3\x3$ rotation matrices are the orthogonal $3\x3$ matrices with determinant 1, the elements of the special orthogonal group $SO_3$.
+\end{theorem}
+
+\noindent Euler's Theorem has a remarkable consequence, which follows from the fact that $SO_3$ is a group. It is not obvious, either algebraically or geometrically.
+
+\begin{corollary}{5.1.26}
+The composition of rotations about any two axes is a rotation about some other axis. \qed
+\end{corollary}
+
+Because their elements represent rotations, the groups $SO_2$ and $SO_3$ are called the two- and three-dimensional \emph{rotation groups.} Things become more complicated in dimension greater than 3. The $4\x4$ matrix
+\[\mat{\cos\alpha&-\sin\alpha&&\\\sin\alpha&\cos\alpha&&\\&&\cos\beta&-\sin\beta\\&&\sin\beta&\cos\beta}\tag{5.1.27}\]
+is an element of $SO_4$. Left multiplication by this matrix rotates the two-dimensional subspace spanned by $(e_1,e_2)$ through the angle $\alpha$, and it rotates the subspace spanned by $(e_3,e_4)$ through the angle $\beta$.
+
+Before beginning the proof of Euler's Theorem, we note two more consequences:
+
+\begin{corollary}{5.1.28}
+Let $M$ be the matrix in $SO_3$ that represents the rotation $\rho_{(u,\alpha)}$ with spin $(u,\alpha)$.
+\begin{parts}
+\item The trace of $M$ is $1+2\cos\alpha$.
+\item Let $B$ be another element of $SO_3$, and let $u'=Bu$. The conjugate $M'=BMB^\T$ represents the rotation $\rho_{(u',\alpha)}$ with spin $(u',\alpha)$.
+\end{parts}
+\end{corollary}
+
+\begin{proof}
+\pt a We choose an orthonormal basis $(v_1,v_2,v_3)$ of $\R^3$ such that $v_1=u$. The matrix of $\rho$ with respect to this new basis will have the form (5.1.24), and its trace will be $1+2\cos\alpha$. Since the trace doesn't depend on the basis, the trace of $M$ is $1+2\cos\alpha$ too.
+
+\smallskip\noindent\pt b Since $SO_3$ is a group, $M'$ is an element of $SO_3$. Euler's Theorem tells us that $M'$ is a rotation matrix. Moreover, $u'$ is a pole of this rotation: Since $B$ is orthogonal, $u'=Bu$ has length 1, and
+\[M'u'=BMB\inv u'=BMu=Bu=u'.\]
+Let $\alpha'$ be the angle of rotation of $M'$ about the pole $u'$. The traces of $M$ and its conjugate $M'$ are equal, so $\cos\alpha=\cos\alpha'$. This implies that $\alpha'=\pm\alpha$. Euler's Theorem tells us that
+% Source PDF 150
+\origpage{138}%
+the matrix $B$ also represents a rotation, say with angle $\beta$ about some pole. Since $B$ and $M'$ depend continuously on $\beta$, only one of the two values $\pm\alpha$ for $\alpha'$ can occur. When $\beta=0$, $B=I$, $M'=M$, and $\alpha'=\alpha$. Therefore $\alpha'=\alpha$ for all $\beta$.
+\end{proof}
+
+\begin{lemma}{5.1.29}
+A $3\x3$ orthogonal matrix $M$ with determinant 1 has an eigenvalue equal to 1.
+\end{lemma}
+
+\begin{proof}
+To show that 1 is an eigenvalue, we show that the determinant of the matrix $M-I$ is zero. If $B$ is an $n\x n$ matrix, $\det(-B)=(-1)^n\det B$. We are dealing with $3\x3$ matrices, so $\det(M-I)=-\det(I-M)$. Also, $\det(M-I)^\T=\det(M-I)$ and $\det M=1$. Then
+\[\det(M-I)=\det(M-I)^\T=\det M\det(M-I)^\T=\det(M(M^\T-I))=\det(I-M).\]
+The relation $\det(M-I)=\det(I-M)$ shows that $\det(M-I)=0$.
+\end{proof}
+
+\begin{proof}[Proof of Euler's Theorem]
+Suppose that $M$ represents a rotation $\rho$ with spin $(u,\alpha)$. We form an orthonormal basis $\B$ of $V$ by appending to $u$ an orthonormal basis of its orthogonal space $W$. The matrix $M'$ of $\rho$ with respect to this basis will have the form (5.1.24), which is orthogonal and has determinant 1. Moreover, $M=PM'P\inv$, where the matrix $P$ is equal to $[\B]$ (3.5.13). Since its columns are orthonormal, $[\B]$ is orthogonal. Therefore $M$ is also orthogonal, and its determinant is equal to 1.
+
+Conversely, let $M$ be an orthogonal matrix with determinant 1, and let $T$ denote left multiplication by $M$. Let $u$ be a unit-length eigenvector with eigenvalue 1, and let $W$ be the two-dimensional space orthogonal to $u$. Since $T$ is an orthogonal operator that fixes $u$, it sends $W$ to itself. So $W$ is a $T$-invariant subspace, and we can restrict the operator to $W$.
+
+Since $T$ is orthogonal, it preserves lengths (5.1.13), so its restriction to $W$ is orthogonal too. Now $W$ has dimension 2, and we know the orthogonal operators in dimension 2: they are the rotations and the reflections (5.1.17). The reflections are operators with determinant $-1$. If an operator $T$ acts on $W$ as a reflection and fixes the orthogonal vector $u$, its determinant will be $-1$ too. Since this is not the case, $T|_W$ is a rotation. This verifies the second condition of Definition 5.1.22, and shows that $T$ is a rotation.
+\end{proof}
+
+\section{Using Continuity}
+
+Various facts about complex matrices can be deduced by diagonalization, using reasoning based on continuity that we explain here.
+
+A sequence $A_k$ of $n\x n$ matrices converges to an $n\x n$ matrix $A$ if for every $i$ and $j$, the $i,j$-entry of $A_k$ converges to the $i,j$ entry of $A$. Similarly, a sequence $p_k(t)$, $k=1,2,\dots$, of polynomials of degree $n$ with complex coefficients converges to a polynomial $p(t)$ of degree $n$ if for every $j$, the coefficient of $t^j$ in $p_k$ converges to the corresponding coefficient of $p$. We may indicate that a sequence $S_k$ of complex numbers, matrices, or polynomials converges to $S$ by writing $S_k\to S$.
+
+\begin{proposition}{5.2.1}[Continuity of Roots.]
+Let $p_k(t)$ be a sequence of monic polynomials of degree $\le n$, and let $p(t)$ be another monic polynomial of degree $n$. Let $\alpha_{k,1},\dots,\alpha_{k,n}$ and $\alpha_1,\dots,\alpha_n$ denote the roots of these polynomials.
+% Source PDF 151
+\origpage{139}%
+\begin{parts}
+\item If $\alpha_{k,\nu}\to\alpha_\nu$ for $\nu=1,\dots,n$, then $p_k\to p$.
+\item Conversely, if $p_k\to p$, the roots $\alpha_{k,\nu}$ of $p_k$ can be numbered in such a way that $\alpha_{k,\nu}\to\alpha_\nu$ for each $\nu=1,\dots,n$.
+\end{parts}
+\end{proposition}
+
+\noindent In part \pt b, the roots of each polynomial $p_k$ must be renumbered individually.
+
+\begin{proof}
+We note that $p_k(t)=(t-\alpha_{k,1})\cdots(t-\alpha_{k,n})$ and $p(t)=(t-\alpha_1)\cdots(t-\alpha_n)$. Part \pt a follows from the fact that the coefficients of $p(t)$ are continuous functions -- polynomial functions -- of the roots, but \pt b is less obvious.
+
+\smallskip\noindent\emph{Step 1:} Let $\alpha_{k,\nu}$ be a root of $p_k$ nearest to $\alpha_1$, i.e., such that $|\alpha_{k,\nu}-\alpha_1|$ is minimal. We renumber the roots of $p_k$ so that this root becomes $\alpha_{k,1}$. Then
+\[|\alpha_1-\alpha_{k,1}|^n\le|(\alpha_1-\alpha_{k,1})\cdots(\alpha_1-\alpha_{k,n})|=|p_k(\alpha_1)|.\]
+The right side converges to $|p(\alpha_1)|=0$. Therefore the left side does too, and this shows that $\alpha_{k,1}\to\alpha_1$.
+
+\smallskip\noindent\emph{Step 2:} We divide, writing $p_k(t)=(t-\alpha_{k,1})q_k(t)$ and $p(t)=(t-\alpha_1)q(t)$. Then $q_k$ and $q$ are monic polynomials, and their roots are $\alpha_{k,2},\dots,\alpha_{k,n}$ and $\alpha_2,\dots,\alpha_n$, respectively. If we show that $q_k\to q$, then by induction on the degree $n$, we will be able to arrange the roots of $q_k$ so that they converge to the roots of $q$, and we will be done.
+
+To show that $q_k\to q$, we carry the division out explicitly. To simplify notation, we drop the subscript 1 from $\alpha_1$. Say that $p(t)=t^n+a_{n-1}t^{n-1}+\cdots+a_1t+a_0$, that $q(t)=t^{n-1}+b_{n-2}t^{n-2}+\cdots+b_1t+b_0$, and that the notation for $p_k$ and $q_k$ is analogous. The equation $p(t)=(t-\alpha)q(t)$ implies that
+\begin{align*}
+b_{n-2}&=\alpha+a_{n-1},\\
+b_{n-3}&=\alpha^2+\alpha+a_{n-2},\text{\ednote{As printed. Comparing coefficients gives $b_{n-3}=\alpha^2+\alpha a_{n-1}+a_{n-2}$.}}\\
+&\ \,\vdots\\
+b_0&=\alpha^{n-1}+\alpha^{n-2}a_{n-1}+\cdots+\alpha a_2+a_1.
+\end{align*}
+Since $\alpha_{k,1}\to\alpha$ and $a_{k,i}\to a_i$, it is true that $b_{k,i}\to b_i$.
+\end{proof}
+
+\begin{proposition}{5.2.2}
+Let $A$ be an $n\x n$ complex matrix.
+\begin{parts}
+\item There is a sequence of matrices $A_k$ that converges to $A$, and such that for all $k$ the characteristic polynomial $p_k(t)$ of $A_k$ has distinct roots.
+\item If a sequence $A_k$ of matrices converges to $A$, the sequence $p_k(t)$ of its characteristic polynomials converges to the characteristic polynomial $p(t)$ of $A$.
+\item Let $\lambda_i$ be the roots of the characteristic polynomial $p$. If $A_k\to A$, the roots $\lambda_{k,i}$ of $p_k$ can be numbered so that $\lambda_{k,i}\to\lambda_i$ for each $i$.
+\end{parts}
+\end{proposition}
+
+\begin{proof}
+\pt a Proposition 4.6.1 tells us that there is an invertible $n\x n$ matrix $P$ such that $A'=P\inv AP$ is upper triangular. Its eigenvalues will be the diagonal entries of that matrix. We let $A_k'$ be a sequence of matrices that converges to $A'$, whose off-diagonal entries are the
+% Source PDF 152
+\origpage{140}%
+same as those of $A'$, and whose diagonal entries are distinct. Then $A_k'$ is upper triangular, and its characteristic polynomial has distinct roots. Let $A_k=PA_k'P\inv$. Since matrix multiplication is continuous, $A_k\to A$. The characteristic polynomial of $A_k$ is the same as that of $A_k'$, so it has distinct roots.
+
+\smallskip\noindent Part \pt b follows from \pt a because the coefficients of the characteristic polynomial depend continuously on the matrix entries, and then \pt c follows from Proposition 5.2.1.
+\end{proof}
+
+One can use continuity to prove the famous \emph{Cayley-Hamilton Theorem.} We state the theorem in its matrix form.
+
+\begin{theorem}{5.2.3}[Cayley-Hamilton Theorem.]
+Let $p(t)=t^n+c_{n-1}t^{n-1}+\cdots+c_1t+c_0$ be the characteristic polynomial of an $n\x n$ complex matrix $A$. Then $p(A)=A^n+c_{n-1}A^{n-1}+\cdots+c_1A+c_0I$ is the zero matrix.
+\end{theorem}
+
+For example, the characteristic polynomial of the $2\x2$ matrix $A$, with entries $a,b,c,d$ as usual, is $t^2-(a+d)t+(ad-bc)$ (4.5.12). The theorem asserts that
+\[\mat{a&b\\c&d}^2-(a+d)\mat{a&b\\c&d}+(ad-bc)\mat{1&0\\0&1}=\mat{0&0\\0&0}.\tag{5.2.4}\]
+This is easy to verify.
+
+\begin{proof}[Proof of the Cayley-Hamilton Theorem]
+\emph{Step 1:} The case that $A$ is a diagonal matrix.
+
+Let the diagonal entries be $\lambda_1,\dots,\lambda_n$. The characteristic polynomial is
+\[p(t)=(t-\lambda_1)\cdots(t-\lambda_n).\]
+Here $p(A)$ is also a diagonal matrix, and its diagonal entries are $p(\lambda_i)$. Since $\lambda_i$ are the roots of $p$, $p(\lambda_i)=0$ and $p(A)=0$.
+
+\smallskip\noindent\emph{Step 2:} The case that the eigenvalues of $A$ are distinct.
+
+In this case, $A$ is diagonalizable; say $A'=P\inv AP$ is diagonal. Then the characteristic polynomial of $A'$ is the same as the characteristic polynomial $p(t)$ of $A$, and moreover,
+\[p(A)=Pp(A')P\inv\]
+(see (4.6.14)). By step 1, $p(A')=0$, so $p(A)=0$.
+
+\smallskip\noindent\emph{Step 3:} The general case.
+
+We apply proposition 5.2.2. We let $A_k$ be a sequence of matrices with distinct eigenvalues that converges to $A$. Let $p_k$ be the characteristic polynomial of $A_k$. Since the sequence $p_k$ converges to the characteristic polynomial $p$ of $A$, $p_k(A_k)\to p(A)$. Step 2 tells us that $p_k(A_k)=0$ for all $k$. Therefore $p(A)=0$.
+\end{proof}
+% Source PDF 153
+\origpage{141}%
+
+\section{Systems of Differential Equations}
+
+We learn in calculus that the solutions of the differential equation
+\[\frac{dx}{dt}=ax\tag{5.3.1}\]
+are $x(t)=ce^{at}$, where $c$ is an arbitrary real number. We review the proof because we want to use the argument again. First, $ce^{at}$ does solve the equation. To show that every solution has this form, let $x(t)$ be an arbitrary solution. We differentiate $e^{-at}x(t)$ using the product rule:
+\[\frac d{dt}(e^{-at}x(t))=(-ae^{-at})x(t)+e^{-at}(ax(t))=0.\tag{5.3.2}\]
+Thus $e^{-at}x(t)$ is a constant $c$, and $x(t)=ce^{at}$.
+
+To extend this solution to systems of constant coefficient differential equations, we use the following terminology. A \emph{vector-valued function} or \emph{matrix-valued} function is a vector or a matrix whose entries are functions of $t$:
+\[X(t)=\mat{x_1(t)\\\vdots\\x_n(t)},\quad A(t)=\mat{a_{11}(t)&\cdots&a_{1n}(t)\\\vdots&&\vdots\\a_{m1}(t)&\cdots&a_{mn}(t)}.\tag{5.3.3}\]
+
+The calculus operations of taking limits and differentiating are extended to vector-valued and matrix-valued functions by performing the operations on each entry separately. The derivative of a vector-valued or matrix-valued function is the function obtained by differentiating each entry:
+\[\frac{dX}{dt}=\mat{x_1'(t)\\\vdots\\x_n'(t)},\quad\frac{dA}{dt}=\mat{a_{11}'(t)&\cdots&a_{1n}'(t)\\\vdots&&\vdots\\a_{m1}'(t)&\cdots&a_{mn}'(t)},\tag{5.3.4}\]
+where $x_i'(t)$ is the derivative of $x_i(t)$, and so on. So $\frac{dX}{dt}$ is defined if and only if each of the functions $x_i(t)$ is differentiable. The derivative can also be described in matrix notation:
+\[\frac{dX}{dt}=\lim_{h\to0}\frac{X(t+h)-X(t)}h.\tag{5.3.5}\]
+Here $X(t+h)-X(t)$ is computed by vector addition and the $h$ in the denominator stands for scalar multiplication by $h\inv$. The limit is obtained by evaluating the limit of each entry separately. So the entries of (5.3.5) are the derivatives $x_i'(t)$. The analogous statement is true for matrix-valued functions.
+% Source PDF 154
+\origpage{142}%
+
+Many elementary properties of differentiation carry over to matrix-valued functions. The product rule, whose proof is an exercise, is an example:
+
+\begin{lemma}{5.3.6}[Product Rule.]
+\begin{parts}
+\item Let $A(t)$ and $B(t)$ be differentiable matrix-valued functions of $t$, of suitable sizes so that their product is defined. Then the matrix product $A(t)B(t)$ is differentiable, and its derivative is
+\[\frac{d(AB)}{dt}=\frac{dA}{dt}B+A\frac{dB}{dt}.\]
+\item Let $A_1,\dots,A_k$ be differentiable matrix-valued functions of $t$, of suitable sizes so that their product is defined. Then the matrix product $A_1\cdots A_k$ is differentiable, and its derivative is
+\[\frac d{dt}(A_1\cdots A_k)=\sum_{i=1}^kA_1\cdots A_{i-1}\Bigl(\frac{dA_i}{dt}\Bigr)A_{i+1}\cdots A_k.\]
+\end{parts}
+\qed
+\end{lemma}
+
+A system of homogeneous linear, first-order, constant-coefficient differential equations is a matrix equation of the form
+\[\frac{dX}{dt}=AX,\tag{5.3.7}\]
+where $A$ is a constant $n\x n$ matrix and $X(t)$ is an $n$-dimensional vector-valued function. Writing out such a system, we obtain a system of $n$ differential equations
+\[\begin{array}{r@{}l}\dfrac{dx_1}{dt}&{}=a_{11}\,x_1(t)\ +\ \cdots\ +\ a_{1n}\,x_n(t)\\\vdots\ \ &\qquad\vdots\hspace{6.6em}\vdots\\\dfrac{dx_n}{dt}&{}=a_{n1}\,x_1(t)\ +\ \cdots\ +\ a_{nn}\,x_n(t).\end{array}\tag{5.3.8}\]
+The $x_i(t)$ are unknown functions, and the scalars $a_{ij}$ are given. For example, if
+\[A=\mat{3&2\\1&4},\tag{5.3.9}\]
+(5.3.7) becomes a system of two equations in two unknowns:
+\[\begin{aligned}\frac{dx_1}{dt}&=3x_1+2x_2\\\frac{dx_2}{dt}&=\phantom3x_1+4x_2.\end{aligned}\tag{5.3.10}\]
+
+The simplest systems are those in which $A$ is a diagonal matrix with diagonal entries $\lambda_i$. Then equation (5.3.8) reads
+\[\frac{dx_i}{dt}=\lambda_ix_i(t),\quad i=1,\dots,n.\tag{5.3.11}\]
+% Source PDF 155
+\origpage{143}%
+Here the unknown functions $x_i$ are not mixed up by the equations, so we can solve for each one separately:
+\[x_i=c_ie^{\lambda_it},\tag{5.3.12}\]
+for some arbitrary constants $c_i$.
+
+The observation that allows us to solve the differential equation (5.3.7) in many cases is this: If $V$ is an eigenvector for $A$ with eigenvalue $\lambda$, i.e., if $AV=\lambda V$, then
+\[X=e^{\lambda t}V\tag{5.3.13}\]
+is a particular solution of (5.3.7). Here $e^{\lambda t}V$ must be interpreted as the product of the variable scalar $e^{\lambda t}$ and the constant vector $V$. Differentiation operates on the scalar function, fixing $V$, while multiplication by $A$ operates on the vector $V$, fixing the scalar $e^{\lambda t}$. Thus $\frac d{dt}e^{\lambda t}V=\lambda e^{\lambda t}V$ and also $Ae^{\lambda t}V=\lambda e^{\lambda t}V$. For example,
+\[\mat{1\\1}\quad\text{and}\quad\mat{2\\-1}\]
+are eigenvectors of the matrix (5.3.9), with eigenvalue 5 and 2, respectively, and
+\[\mat{e^{5t}\\e^{5t}}\quad\text{and}\quad\mat{2e^{2t}\\-e^{2t}}\tag{5.3.14}\]
+solve the system (5.3.10).
+
+This observation allows us to solve (5.3.7) whenever the matrix $A$ has distinct real eigenvalues. In that case every solution will be a linear combination of the special solutions (5.3.13). To work this out, it is convenient to diagonalize.
+
+\begin{proposition}{5.3.15}
+Let $A$ be an $n\x n$ matrix, and let $P$ be an invertible matrix such that $\Lambda=P\inv AP$ is diagonal, with diagonal entries $\lambda_1,\dots,\lambda_n$. The general solution of the system $\frac{dX}{dt}=AX$ is $X=P\tilde X$, where $\tilde X=(c_1e^{\lambda_1t},\dots,c_ne^{\lambda_nt})^\T$ solves the equation $\frac{d\tilde X}{dt}=\Lambda\tilde X$.
+\end{proposition}
+
+\noindent The coefficients $c_i$ are arbitrary. They are often determined by assigning \emph{initial conditions} -- the value of $X$ at some particular $t_0$.
+
+\begin{proof}
+We multiply the equation $\frac{d\tilde X}{dt}=\Lambda\tilde X$ by $P$: $P\frac{d\tilde X}{dt}=P\Lambda\tilde X=AP\tilde X$. But since $P$ is constant, $P\frac{d\tilde X}{dt}=\frac{d(P\tilde X)}{dt}=\frac{dX}{dt}$. Thus $\frac{dX}{dt}=AX$. This reasoning can be reversed, so $\tilde X$ solves the equation with $\Lambda$ if and only if $X$ solves the equation with $A$.
+\end{proof}
+
+The matrix that diagonalizes the matrix (5.3.10) was computed before (4.6.8):
+\[A=\mat{3&2\\1&4},\quad P=\mat{1&2\\1&-1},\quad\text{and}\quad\Lambda=\mat{5&\\&2}.\tag{5.3.16}\]
+% Source PDF 156
+\origpage{144}%
+Thus
+\[X=\mat{x_1\\x_2}=P\tilde X=\mat{1&2\\1&-1}\mat{c_1e^{5t}\\c_2e^{2t}}=\mat{c_1e^{5t}+2c_2e^{2t}\\c_1e^{5t}-\phantom2c_2e^{2t}}.\tag{5.3.17}\]
+In other words, every solution is a linear combination of the two basic solutions (5.3.14).
+
+We now consider the case that the coefficient matrix $A$ has distinct eigenvalues, but that they are not all real. To copy the method used above, we first consider differential equations of the form (5.3.1), in which $a$ is a complex number. Properly interpreted, the solutions of such a differential equation still have the form $ce^{at}$. The only thing to remember is that $e^{at}$ will now be a complex-valued function of the real variable $t$.
+
+The definition of the derivative of a complex-valued function is the same as for real-valued functions, provided that the limit (5.3.5) exists. There are no new features. We can write any such function $x(t)$ in terms of its real and imaginary parts, which will be real-valued functions, say
+\[x(t)=p(t)+iq(t).\tag{5.3.18}\]
+Then $x$ is differentiable if and only if $p$ and $q$ are differentiable, and if they are, the derivative of $x$ is $p'+iq'$. This follows directly from the definition. The usual rules for differentiation, such as the product rule, hold for complex-valued functions. These rules can be proved either by applying the corresponding theorem for real functions to $p$ and $q$, or by copying the proof for real functions.
+
+The exponential of a complex number $a=r+si$ is defined to be
+\[e^a=e^{r+si}=e^r(\cos s+i\sin s).\tag{5.3.19}\]
+Differentiation of this formula shows that $de^{at}/dt=ae^{at}$. Therefore $ce^{at}$ solves the differential equation (5.3.1), and the proof given at the beginning of the section shows that these are the only solutions.
+
+Having extended the case of one equation to complex coefficients, we can use diagonalization to solve a system of equations (5.3.7) when $A$ is a complex matrix with distinct eigenvalues.
+
+For example, let $A=\smat{1&1\\-1&1}$. The vectors $v_1=\smat{1\\i}$ and $v_2=\smat{i\\1}$ are eigenvectors, with eigenvalues $1+i$ and $1-i$, respectively. Let $\B$ denote the basis $(v_1,v_2)$. Then $A$ is diagonalized by the matrix $P=[\B]$:
+\[P\inv AP=\frac12\mat{1&-i\\-i&1}\mat{1&1\\-1&1}\mat{1&i\\i&1}=\mat{1+i&\\&1-i}=\Lambda.\tag{5.3.20}\]
+% Source PDF 157
+\origpage{145}%
+
+Then $\tilde X=\smat{\tilde x_1\\\tilde x_2}=\smat{c_1e^{(1+i)t}\\c_2e^{(1-i)t}}$. The solutions of (5.3.7) are
+\[\mat{x_1\\x_2}=P\tilde X=\mat{c_1e^{(1+i)t}+ic_2e^{(1-i)t}\\ic_1e^{(1+i)t}+c_2e^{(1-i)t}},\tag{5.3.21}\]
+where $c_1,c_2$ are arbitrary complex numbers. So every solution is a linear combination of the two basic solutions
+\[\mat{e^{(1+i)t}\\ie^{(1+i)t}}\quad\text{and}\quad\mat{ie^{(1-i)t}\\e^{(1-i)t}}.\tag{5.3.22}\]
+However, these solutions aren't very satisfactory, because we began with a system of differential equations with real coefficients, and the answer we obtained is complex. When the equation is real, we will want the real solutions. We note the following lemma:
+
+\begin{lemma}{5.3.23}
+Let $A$ be a real $n\x n$ matrix, and let $X(t)$ be a complex-valued solution of the differential equation $\frac{dX}{dt}=AX$. The real and imaginary parts of $X(t)$ solve the same equation. \qed
+\end{lemma}
+
+Now \emph{every} solution of the original equation (5.3.7), whether real or complex, has the form (5.3.21) for some complex numbers $c_i$. So the real solutions are among those we have found. To write them down explicitly, we may take the real and imaginary parts of the complex solutions.
+
+The real and imaginary parts of the basic solutions (5.3.22) are determined using (5.3.19). They are
+\[\mat{e^t\cos t\\-e^t\sin t}\quad\text{and}\quad\mat{e^t\sin t\\e^t\cos t}.\tag{5.3.24}\]
+Every real solution is a real linear combination of these particular solutions.
+
+\section{The Matrix Exponential}
+
+Systems of first-order linear, constant-coefficient differential equations can be solved formally, using the \emph{matrix exponential.}
+
+The exponential of an $n\x n$ real or complex matrix $A$ is the matrix obtained by substituting $A$ for $x$ and $I$ for 1 into the Taylor's series for $e^x$, which is
+\[e^x=1+\frac x{1!}+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots,\tag{5.4.1}\]
+% Source PDF 158
+\origpage{146}%
+Thus by definition,
+\[e^A=I+\frac A{1!}+\frac{A^2}{2!}+\frac{A^3}{3!}+\cdots.\tag{5.4.2}\]
+
+We will be interested mainly in the matrix valued function $e^{tA}$ of the variable scalar $t$, so we substitute $tA$ for $A$:
+\[e^{tA}=I+\frac{tA}{1!}+\frac{t^2A^2}{2!}+\frac{t^3A^3}{3!}+\cdots.\tag{5.4.3}\]
+
+\begin{theorem}{5.4.4}
+\begin{parts}
+\item The series (5.4.2) converges absolutely and uniformly on bounded sets of complex matrices.
+\item $e^{tA}$ is a differentiable function of $t$, and its derivative is the matrix product $Ae^{tA}$.
+\item Let $A$ and $B$ be complex $n\x n$ matrices that commute: $AB=BA$. Then $e^{A+B}=e^Ae^B$.
+\end{parts}
+\end{theorem}
+
+\noindent In order not to break up the discussion, we have moved the proof of this theorem to the end of the section.
+
+The hypothesis that $A$ and $B$ commute is essential for carrying the fundamental property $e^{x+y}=e^xe^y$ over to matrices. Nevertheless, \pt c is very useful.
+
+\begin{corollary}{5.4.5}
+For any $n\x n$ complex matrix $A$, the exponential $e^A$ is invertible, and its inverse is $e^{-A}$.
+\end{corollary}
+
+\begin{proof}
+Because $A$ and $-A$ commute, $e^Ae^{-A}=e^{A-A}=e^0=I$.
+\end{proof}
+
+Since matrix multiplication is relatively complicated, it is often not easy to write down the entries of the matrix $e^A$. They won't be obtained by exponentiating the entries of $A$ unless $A$ is a diagonal matrix. If $A$ is diagonal, with diagonal entries $\lambda_1,\dots,\lambda_n$, then inspection of the series shows that $e^A$ is also diagonal, and that its diagonal entries are $e^{\lambda_i}$.
+
+The exponential is also fairly easy to compute for a triangular $2\x2$ matrix. For example, if
+\[A=\mat{1&1\\&2},\]
+then
+\[e^A=\mat{1&\\&1}+\frac1{1!}\mat{1&1\\&2}+\frac1{2!}\mat{1&3\\&4}+\cdots=\mat{e&*\\&e^2}.\tag{5.4.6}\]
+It is a good exercise to calculate the missing entry $*$ directly from the series.
+% Source PDF 159
+\origpage{147}%
+
+The exponential of $e^A$ can be determined whenever we know a matrix $P$ such that $\Lambda=P\inv AP$ is diagonal. Using the rule $P\inv A^kP=(P\inv AP)^k$ (4.6.12) and the distributive law for matrix multiplication,
+\[P\inv e^AP=(P\inv IP)+\frac{(P\inv AP)}{1!}+\frac{(P\inv AP)^2}{2!}+\cdots=e^{P\inv AP}=e^\Lambda.\tag{5.4.7}\]
+Suppose that $\Lambda$ is diagonal, with diagonal entries $\lambda_i$. Then $e^\Lambda$ is also diagonal, and its diagonal entries are $e^{\lambda_i}$. In this case we can compute $e^A$ explicitly:
+\[e^A=Pe^\Lambda P\inv.\tag{5.4.8}\]
+For example, if $A=\smat{1&1\\&2}$ and $P=\smat{1&1\\&1}$, then $P\inv AP=\Lambda=\smat{1&\\&2}$. So
+\[e^A=Pe^\Lambda P\inv=\mat{1&1\\&1}\mat{e&\\&e^2}\mat{1&-1\\&1}=\mat{e&e^2-e\\&e^2}.\]
+
+The next theorem relates the matrix exponential to differential equations:
+
+\begin{theorem}{5.4.9}
+Let $A$ be a real or complex $n\x n$ matrix. The columns of the matrix $e^{tA}$ form a basis for the space of solutions of the differential equation $\frac{dX}{dt}=AX$.
+\end{theorem}
+
+\begin{proof}
+Theorem 5.4.4\pt b shows that the columns of $e^{tA}$ solve the differential equation. To show that every solution is a linear combination of the columns, we copy the proof given at the beginning of Section 5.3. Let $X(t)$ be an arbitrary solution. We differentiate the matrix product $e^{-tA}X(t)$ using the product rule (5.3.6):
+\[\frac d{dt}\bigl(e^{-tA}X(t)\bigr)=\bigl(-Ae^{-tA}\bigr)X(t)+e^{-tA}\bigl(AX(t)\bigr).\tag{5.4.10}\]
+Fortunately, $A$ and $e^{-tA}$ commute. This follows directly from the definition of the exponential. So the derivative is zero. Therefore $e^{-tA}X(t)$ is a constant column vector, say $C=(c_1,\dots,c_n)^\T$, and $X(t)=e^{tA}C$. This expresses $X(t)$ as a linear combination of the columns of $e^{tA}$, with coefficients $c_i$. The expression is unique because $e^{tA}$ is an invertible matrix.
+\end{proof}
+
+Though the matrix exponential always solves the differential equation (5.3.7), it may not be easy to apply in a concrete situation because computation of the exponential can be difficult. But if $A$ is diagonalizable, the exponential can be computed as in (5.4.8). We can use this method of evaluating $e^{tA}$ to solve equation (5.3.7). Of course we will get the same solutions as we did before. Thus if $A,P$, and $\Lambda$ are as in (5.3.16), then
+\[e^{tA}=Pe^{t\Lambda}P\inv=\mat{1&2\\1&-1}\mat{e^{5t}&\\&e^{2t}}\Bigl(-\frac13\Bigr)\mat{-1&-2\\-1&1}=\frac13\mat{(e^{5t}+2e^{2t})&(2e^{5t}-2e^{2t})\\(e^{5t}-e^{2t})&(2e^{5t}+e^{2t})}.\]
+% Source PDF 160
+\origpage{148}%
+
+The columns of the matrix on the right form a second basis for the space of solutions that was obtained in (5.3.17).
+
+One can also use Jordan form to solve the differential equation. The solutions for an arbitrary $k\x k$ Jordan block $J_\lambda$ (4.7.5) can be determined by computing the matrix exponential. We write $J_\lambda=\lambda I+N$, as in (4.7.12), where $N$ is the $k\x k$ Jordan block $J_0$ with $\lambda=0$. Then $N^k=0$, so
+\[e^{tN}=I+\frac{tN}{1!}+\cdots+\frac{t^{k-1}N^{k-1}}{(k-1)!}\]
+Since $N$ and $\lambda I$ commute,
+\[e^{tJ}=e^{\lambda tI}e^{tN}=e^{\lambda t}\left(I+\frac{tN}{1!}+\cdots+\frac{t^{k-1}N^{k-1}}{(k-1)!}\right).\]
+Thus if $J$ is the $3\x3$ block
+\[J=\mat{3&&\\1&3&\\&1&3},\]
+then
+\[e^{tJ}=\mat{e^{3t}&&\\&e^{3t}&\\&&e^{3t}}\mat{1&&\\t&1&\\\frac1{2!}t^2&t&1}=\mat{e^{3t}&&\\te^{3t}&e^{3t}&\\\frac1{2!}t^2e^{3t}&te^{3t}&e^{3t}}.\]
+The columns of this matrix form a basis for the space of solutions of the differential equation $\frac{dX}{dt}=JX$.
+
+We now go back to prove Theorem 5.4.4. The main facts about limits of series that we will use are given below, together with references to [Mattuck] and [Rudin]. Those authors consider only real valued functions, but the proofs carry over to complex valued functions because limits and derivatives of complex valued functions can be defined by working on the real and imaginary parts separately.
+
+If $r$ and $s$ are real numbers with $r<s$, the notation $[r,s]$ stands for the interval $r\le t\le s$.
+
+\begin{theorem}{5.4.11}[{([Mattuck], Theorem 22.2B, [Rudin], Theorem 7.9).}]
+Let $m_k$ be a series of positive real numbers such that $\sum m_k$ converges. If $u^{(k)}(t)$ are functions on an interval $[r,s]$, and if $|u^{(k)}(t)|\le m_k$ for all $k$ and all $t$ in the interval, then the series $\sum u^{(k)}(t)$ converges uniformly on the interval. \qed
+\end{theorem}
+
+\begin{theorem}{5.4.12}[{([Mattuck], Theorem 11.5B, [Rudin], Theorem 7.17).}]
+Let $u^{(k)}(t)$ be a sequence of functions with continuous derivatives on an interval $[r,s]$. Suppose that the series $\sum u^{(k)}(t)$ converges to a function $f(t)$ and also that the series of derivatives $\sum u'^{(k)}(t)$ converges uniformly to a function $g(t)$, on the interval. Then $f$ is differentiable on the interval, and its derivative is $g$. \qed
+\end{theorem}
+% Source PDF 161
+\origpage{149}%
+
+\begin{proof}[Proof of Theorem 5.4.4(a)]
+We denote the $i,j$-entry of a matrix $A$ by $(A)_{ij}$ here. So $(AB)_{ij}$ stands for the entry of the product matrix $AB$, and $(A^k)_{ij}$ for the entry of the $k$th power $A^k$. With this notation, the $i,j$-entry of $e^A$ is the sum of the series
+\[(e^A)_{ij}=(I)_{ij}+\frac{(A)_{ij}}{1!}+\frac{(A^2)_{ij}}{2!}+\frac{(A^3)_{ij}}{3!}+\cdots.\tag{5.4.13}\]
+To prove that the series for the exponential converges absolutely and uniformly, we need to show that the entries of the powers $A^k$ do not grow too quickly.
+
+We denote by $\|A\|$ the maximum absolute value of the entries of a matrix $A$, the smallest real number such that
+\[|(A)_{ij}|\le\|A\|\quad\text{for all $i,j$}.\tag{5.4.14}\]
+Its basic property is this:
+
+\begin{lemma}{5.4.15}
+Let $A$ and $B$ be complex $n\x n$ matrices. Then $\|AB\|\le n\|A\|\,\|B\|$, and for all $k>0$, $\|A^k\|\le n^{k-1}\|A\|^k$.
+\end{lemma}
+
+\begin{proof}
+We estimate the size of the $i,j$-entry of $AB$:
+\[\bigl|(AB)_{ij}\bigr|=\left|\sum_{\nu=1}^n(A)_{i\nu}(B)_{\nu j}\right|\le\sum_{\nu=1}^n\bigl|(A)_{i\nu}\bigr|\bigl|(B)_{\nu j}\bigr|\le n\|A\|\,\|B\|.\]
+The second inequality follows by induction from the first one.
+\end{proof}
+
+We now estimate the exponential series: Let $a$ be a positive real number such that $n\|A\|\le a$. The lemma tells us that $|(A^k)_{ij}|\le a^k$ (with one $n$ to spare). So
+\[\begin{aligned}\bigl|(e^A)_{ij}\bigr|&\le\bigl|(I)_{ij}\bigr|+\bigl|(A)_{ij}\bigr|+\frac1{2!}\bigl|(A^2)_{ij}\bigr|+\frac1{3!}\bigl|(A^3)_{ij}\bigr|+\cdots\\&\le1+\frac a{1!}+\frac{a^2}{2!}+\frac{a^3}{3!}+\cdots.\end{aligned}\tag{5.4.16}\]
+The ratio test shows that the last series converges (to $e^a$ of course). Theorem 5.4.11 shows that the series for $e^A$ converges absolutely and uniformly for all $A$ with $n\|A\|\le a$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem 5.4.4(b),(c)]
+We use a trick to shorten the proofs. That is to begin by differentiating the series for $e^{tA+B}$, assuming that $A$ and $B$ are commuting $n\x n$ matrices. The derivative of $tA+B$ is $A$, and
+\[e^{tA+B}=I+\frac{(tA+B)}{1!}+\frac{(tA+B)^2}{2!}+\cdots.\tag{5.4.17}\]
+Using the product rule (5.3.6), we see that, for $k>0$, the derivative of the term of degree $k$ of this series is
+\[\frac d{dt}\left(\frac{(tA+B)^k}{k!}\right)=\left(\frac1{k!}\sum_{i=1}^k(tA+B)^{i-1}\,A\,(tA+B)^{k-i}\right).\]
+% Source PDF 162
+\origpage{150}%
+Since $AB=BA$, we can pull the $A$ in the middle out to the left:
+\[\frac d{dt}\left(\frac{(tA+B)^k}{k!}\right)=kA\frac{(tA+B)^{k-1}}{k!}=A\frac{(tA+B)^{k-1}}{(k-1)!}.\tag{5.4.18}\]
+This is the product of the matrix $A$ and the term of degree $k-1$ of the exponential series. So term-by-term differentiation of (5.4.17) yields the series for $Ae^{tA+B}$.
+
+To justify term-by-term differentiation, we apply Theorem 5.4.4\pt a. The theorem shows that for given $A$ and $B$, the exponential series $e^{tA+B}$ converges uniformly on any interval $r\le t\le s$. Moreover, the series of derivatives converges uniformly to $Ae^{tA+B}$. By Theorem 5.4.12, the derivative of $e^{tA+B}$ can be computed term by term, so it is true that
+\[\frac d{dt}e^{tA+B}=Ae^{tA+B}\]
+for any pair $A,B$ of matrices that commute. Taking $B=0$ proves Theorem 5.4.4\pt b.
+
+Next, we copy the method used in the proof of Theorem 5.4.9. We differentiate the product $e^{-tA}e^{tA+B}$, again assuming that $A$ and $B$ commute. As in (5.4.10), we find that
+\[\frac d{dt}\bigl(e^{-tA}e^{tA+B}\bigr)=\bigl(-Ae^{-tA}\bigr)\bigl(e^{tA+B}\bigr)+\bigl(e^{-tA}\bigr)\bigl(Ae^{tA+B}\bigr)=0.\]
+Therefore $e^{-tA}e^{tA+B}=C$, where $C$ is a constant matrix. Setting $t=0$ shows that $e^B=C$. Setting $B=0$ shows that $e^{-tA}=(e^{tA})\inv$. Then $(e^{tA})\inv e^{tA+B}=e^B$. Setting $t=1$ shows that $e^{A+B}=e^Ae^B$. This proves Theorem 5.4.4\pt c.
+\end{proof}
+
+We will use the remarkable properties of the matrix exponential again, in Chapter 9.
+
+\epigraph{I have not thought it necessary to undertake the labour\\of a formal proof of the theorem in the general case.}{Arthur Cayley\footnotemark}
+\footnotetext{Arthur Cayley, one of the mathematicians for whom the Cayley-Hamilton Theorem is named, stated that theorem for $n\x n$ matrices in one of his papers, and then checked the $2\x2$ case (see (5.2.4)). He closed his discussion of the theorem with the sentence quoted here.}
+
+\exercises
+
+\exsec{1}{Orthogonal Matrices and Rotations}
+\begin{exlist}
+\exer{1.1} Determine the matrices that represent the following rotations of $\R^3$:
+
+\noindent\pt a angle $\theta$, the axis $e_2$,\quad\pt b angle $2\pi/3$, axis contains the vector $(1,1,1)^\T$,\quad\pt c angle $\pi/2$, axis contains the vector $(1,1,0)^\T$.
+\exer{1.2} What are the complex eigenvalues of the matrix $A$ that represents a rotation of $\R^3$ through the angle $\theta$ about a pole $u$?
+\exer{1.3} Is $O_n$ isomorphic to the product group $SO_n\x\{\pm I\}$?
+\exer{1.4} Describe geometrically the action of an orthogonal $3\x3$ matrix with determinant $-1$.
+% Source PDF 163
+\origpage{151}%
+\exer{1.5} Let $A$ be a $3\x3$ orthogonal matrix with $\det A=1$, whose angle of rotation is different from 0 or $\pi$, and let $M=A-A^\T$.
+\begin{parts}
+\item Show that $M$ has rank 2, and that a nonzero vector $X$ in the nullspace of $M$ is an eigenvector of $A$ with eigenvalue 1.
+\item Find such an eigenvector explicitly in terms of the entries of the matrix $A$.
+\end{parts}
+\end{exlist}
+
+\exsec{2}{Using Continuity}
+\begin{exlist}
+\exer{2.1} Use the Cayley-Hamilton Theorem to express $A\inv$ in terms of $A$, $(\det A)\inv$, and the coefficients of the characteristic polynomial. Verify your expression in the $2\x2$ case.
+\exer{2.2} Let $A$ be $m\x m$ and $B$ be $n\x n$ complex matrices, and consider the linear operator $T$ on the space $\C^{m\x n}$ of all complex matrices defined by $T(M)=AMB$.
+\begin{parts}
+\item Show how to construct an eigenvector for $T$ out of a pair of column vectors $X,Y$, where $X$ is an eigenvector for $A$ and $Y$ is an eigenvector for $B^\T$.
+\item Determine the eigenvalues of $T$ in terms of those of $A$ and $B$.
+\item Determine the trace of this operator.
+\end{parts}
+\exer{2.3} Let $A$ be an $n\x n$ complex matrix.
+\begin{parts}
+\item Consider the linear operator $T$ defined on the space $\C^{n\x n}$ of all complex $n\x n$ matrices by the rule $T(M)=AM-MA$. Prove that the rank of this operator is at most $n^2-n$.
+\item Determine the eigenvalues of $T$ in terms of the eigenvalues $\lambda_1,\dots,\lambda_n$ of $A$.
+\end{parts}
+\exer{2.4} Let $A$ and $B$ be diagonalizable complex matrices. Prove that there is an invertible matrix $P$ such that $P\inv AP$ and $P\inv BP$ are both diagonal if and only if $AB=BA$.
+\end{exlist}
+
+\exsec{3}{Systems of Differential Equations}
+\begin{exlist}
+\exer{3.1} Prove the product rule for differentiation of matrix-valued functions.
+\exer{3.2} Let $A(t)$ and $B(t)$ be differentiable matrix-valued functions of $t$. Compute
+
+\noindent\pt a $\dfrac d{dt}(A(t)^3)$,\quad\pt b $\dfrac d{dt}(A(t)\inv)$,\quad\pt c $\dfrac d{dt}(A(t)\inv B(t))$.
+\exer{3.3} Solve the equation $\frac{dX}{dt}=AX$ for the following matrices $A$:
+
+\noindent\pt a $\smat{2&1\\1&2}$,\quad\pt b $\smat{1&i\\-i&1}$,\quad\pt c $\smat{1&2&3\\0&0&4\\0&0&-1}$,\quad\pt d $\smat{0&0&1\\1&0&0\\0&1&0}$.
+\exer{3.4} Let $A$ and $B$ be constant matrices, with $A$ invertible. Solve the inhomogeneous differential equation $\dfrac{dX}{dt}=AX+B$ in terms of the solutions to the equation $\dfrac{dX}{dt}=AX$.
+\end{exlist}
+
+\exsec{4}{The Matrix Exponential}
+\begin{exlist}
+\exer{4.1} Compute $e^A$ for the following matrices $A$:
+
+\noindent\pt a $\smat{a&b\\&}$,\quad\pt b $\smat{2\pi i&2\pi i\\&2\pi i}$,\quad\pt c $\smat{0&-b\\b&0}$,\quad\pt d $\smat{1&0\\1&1}$,\quad\pt e $\smat{0&&\\1&0&\\&1&0}$.
+% Source PDF 164
+\origpage{152}%
+\exer{4.2} Prove the formula $e^{\trace A}=\det(e^A)$.
+\exer{4.3} Let $X$ be an eigenvector of an $n\x n$ matrix $A$, with eigenvalue $\lambda$.
+\begin{parts}
+\item Prove that if $A$ is invertible then $X$ is an eigenvector for $A\inv$, with eigenvalue $\lambda\inv$.
+\item Prove that $X$ is an eigenvector for $e^A$, with eigenvalue $e^\lambda$.
+\end{parts}
+\exer{4.4} Let $A$ and $B$ be commuting matrices. To prove that $e^{A+B}=e^Ae^B$, one can begin by expanding the two sides into double sums whose terms are multiples of $A^iB^j$. Prove that the two double sums one obtains are the same.
+\exer{4.5} Solve the differential equation $\dfrac{dX}{dt}=AX$ when $A$ is the given matrix:
+
+\noindent\pt a $\smat{2&\\1&2}$,\quad\pt b $\smat{0&0\\1&0}$,\quad\pt c $\smat{1&&\\1&1&\\&1&1}$.
+\exer{4.6} For an $n\x n$ matrix $A$, define $\sin A$ and $\cos A$ by using the Taylor's series expansions for $\sin x$ and $\cos x$.
+\begin{parts}
+\item Prove that these series converge for all $A$.
+\item Prove that $\sin(tA)$ is a differentiable function of $t$ and that $\frac d{dt}\sin(tA)=A\cos(tA)$.
+\end{parts}
+\exer{4.7} Discuss the range of validity of the following identities:
+\begin{parts}
+\item $\cos^2A+\sin^2A=I$,
+\item $e^{iA}=\cos A+i\sin A$,
+\item $\sin(A+B)=\sin A\cos B+\cos A\sin B$,
+\item $e^{2\pi iA}=I$,
+\item $\dfrac{d(e^{A(t)})}{dt}=e^{A(t)}\dfrac{dA}{dt}$, when $A(t)$ is a differentiable matrix-valued function of $t$.
+\end{parts}
+\exer{4.8} Let $P,B_k$, and $B$ be $n\x n$ matrices, with $P$ invertible. Prove that if $B_k$ converges to $B$, then $P\inv B_kP$ converges to $P\inv BP$.
+\end{exlist}
+
+\exmisc
+\begin{exlist}
+\exer{M.1} Determine the group $O_n(\Z)$ of orthogonal matrices with integer entries.
+\exer{M.2} Prove the Cayley-Hamilton Theorem using Jordan form.
+\exer{M.3} Let $A$ be an $n\x n$ complex matrix. Prove that if $\trace A^k=0$ for all $k>0$, then $A$ is nilpotent.
+\exer{M.4} Let $A$ be a complex $n\x n$ matrix all of whose eigenvalues have absolute value less than 1. Prove that the series $I+A+A^2+\cdots$ converges to $(I-A)\inv$.
+\exer{M.5} The \emph{Fibonacci numbers} $0,1,1,2,3,5,8,\dots$, are defined by the recursive relations $f_n=f_{n-1}+f_{n-2}$, with the initial conditions $f_0=0$, $f_1=1$. This recursive relation can be written in matrix form as $\smat{0&1\\1&1}\smat{f_{n-2}\\f_{n-1}}=\smat{f_{n-1}\\f_n}$.
+% Source PDF 165
+\origpage{153}%
+\begin{parts}
+\item Prove the formula $f_n=\dfrac1\alpha\left[\left(\dfrac{1+\alpha}2\right)-\left(\dfrac{1-\alpha}2\right)^{\!2}\right]$, where $\alpha=\sqrt5$.\ednote{As printed. Both parenthesized terms should carry the exponent $n$.}
+\item Suppose that a sequence $a_n$ is defined by the relation $a_n=\frac12(a_{n-1}+a_{n-2})$. Compute the limit of the sequence $a_n$ in terms of $a_0,a_1$.
+\end{parts}
+\exer{M.6} (\emph{an integral operator}) The space $\mathcal C$ of continuous functions $f(u)$ on the interval $[0,1]$ is one of many infinite-dimensional analogues of $\R^n$, and continuous functions $A(u,v)$ on the square $0\le u,v\le1$ are infinite-dimensional analogues of matrices. The integral
+\[A\cdot f=\int_0^1A(u,v)f(v)\,dv\]
+is analogous to multiplication of a matrix and a vector. (To visualize this, rotate the unit square in the $u,v$-plane and the interval $[0,1]$ by $90^\circ$ in the clockwise direction.) The response of a bridge to a variable load could, with suitable assumptions, be represented by such an integral. For this, $f$ would represent the load along the bridge, and then $A\cdot f$ would compute the vertical deflection of the bridge caused by that load.
+
+This problem treats the integral as a linear operator. For the function $A=u+v$, determine the image of the operator explicitly. Determine its nonzero eigenvalues, and describe its kernel in terms of the vanishing of some integrals. Do the same for the function $A=u^2+v^2$.
+\exer{M.7} Let $A$ be a $2\x2$ complex matrix with distinct eigenvalues, and let $X$ be an indeterminate $2\x2$ matrix. How many solutions to the matrix equation $X^2=A$ can there be?
+\exer{M.8} Find a geometric way to determine the axis of rotation for the composition of two three-dimensional rotations.
+\end{exlist}

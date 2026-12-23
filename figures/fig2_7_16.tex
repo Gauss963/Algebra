@@ -1,0 +1,20 @@
+\begin{tikzpicture}[>=Latex,scale=.95,font=\small]
+\draw[profile] (0,0) ellipse (1.6 and 2.3);
+\draw[profile] (6.1,0) circle (2.22);
+\draw[profile,FieldTeal,fill=FieldTeal!7] (6.3,1.2) .. controls (7,1) and (7.15,.7) .. (7.05,-.1) .. controls (7,-.55) and (6.4,-.9) .. (5.85,-1.3)
+  .. controls (5.4,-1.45) and (4.85,-.95) .. (4.85,-.55) .. controls (4.95,-.1) and (5.2,.2) .. (5.4,.75) .. controls (5.6,1) and (5.9,1.2) .. (6.3,1.2);
+\draw[construction,solid] (.35,2.24)--(6.3,1.2) (.35,-2.24)--(5.85,-1.3);
+\draw[profile,section hatch,draw=BodyBlue] (.15,.95) ellipse (.47 and .49);
+\draw[profile,section hatch,draw=BodyBlue] (0,-.62) ellipse (.47 and .47);
+\fill (.13,.93) circle (1.6pt) node[above right=-1pt] {$a$};
+\fill (0,-.62) circle (1.6pt) node[above right=-1pt] {$1$};
+\node at (.1,.22) {$aK$}; \node at (0,-1.35) {$\ker\ph=K$};
+\fill (5.95,.55) circle (1.6pt) node[right] {$\ph(a)$};
+\fill (5.5,-.58) circle (1.6pt) node[right] {$1$};
+\draw[construction,solid] (.6,1.38)--(5.85,.57) (.6,.52)--(5.85,.53) (.4,-.18)--(5.4,-.56) (.4,-1.04)--(5.4,-.6);
+\draw[direction,semithick,decorate,decoration={snake,amplitude=.5mm,segment length=4mm,post length=1.5mm}] (2.2,.83)--(3.4,.75);
+\draw[direction,semithick,decorate,decoration={snake,amplitude=.5mm,segment length=4mm,post length=1.5mm}] (2.2,-.65)--(3.4,-.62);
+\node at (6.6,-1.15) {$\img\ph$};
+\node at (0,-2.6) {$G$}; \node at (6.1,-2.6) {$G'$};
+\draw[direction] (1,-2.6)--node[below]{$\ph$}(5.1,-2.6);
+\end{tikzpicture}

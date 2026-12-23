@@ -1,0 +1,12 @@
+\begin{tikzpicture}[baseline=(m.center),
+  sq/.style={matrix of math nodes,nodes in empty cells,left delimiter={[},right delimiter={]},
+    inner sep=1pt,nodes={minimum size=5mm,inner sep=0pt,anchor=center}}]
+\matrix (m) [sq] {1&&&&\\&1&&a&\\&&1&&\\&&&1&\\&&&&1\\};
+\node[FieldTeal] at ([yshift=4mm]m-1-2.north) {$i$}; \node[FieldTeal] at ([yshift=4mm]m-1-4.north) {$j$};
+\node[FieldTeal] at ([xshift=-5mm]m-2-1.west) {$i$}; \node[FieldTeal] at ([xshift=-5mm]m-4-1.west) {$j$};
+\node at (2.6,0) {or};
+\matrix (n) [sq] at (5.2,0) {1&&&&\\&1&&&\\&&1&&\\&a&&1&\\&&&&1\\};
+\node[FieldTeal] at ([yshift=4mm]n-1-2.north) {$j$}; \node[FieldTeal] at ([yshift=4mm]n-1-4.north) {$i$};
+\node[FieldTeal] at ([xshift=-5mm]n-2-1.west) {$j$}; \node[FieldTeal] at ([xshift=-5mm]n-4-1.west) {$i$};
+\node at (7.8,0) {$(i\ne j)$.};
+\end{tikzpicture}

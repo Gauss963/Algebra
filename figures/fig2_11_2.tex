@@ -1,0 +1,6 @@
+\begin{tikzpicture}[>=Latex]
+\node (a) at (-2,1) {$G$}; \node (b) at (-2,-1) {$G'$}; \node (m) at (0,0) {$G\x G'$};
+\node (c) at (2,1) {$G$}; \node (d) at (2,-1) {$G'$};
+\draw[->] (a)--node[above right=-2pt]{$i$}(m); \draw[->] (b)--node[below right=-2pt]{$i'$}(m);
+\draw[->] (m)--node[above left=-2pt]{$p$}(c); \draw[->] (m)--node[below left=-2pt]{$p'$}(d);
+\end{tikzpicture}

@@ -1,0 +1,13 @@
+\begin{tikzpicture}[scale=.95]
+% columns of A, A^2, A^3 for A = [3 2; 1 4]
+\newcommand{\quadframe}{\draw[semithick] (0,0) rectangle (3.6,3.6);
+  \foreach \t in {1,...,6}{\draw (\t*.5143,0)--++(0,.08); \draw (0,\t*.5143)--++(.1,0);}}
+\begin{scope}\begin{scope}\clip (0,0) rectangle (3.6,3.6);
+\fill[BodyBlue!75] (0,0)--(12,4)--(12,12)--(6,12)--cycle;\end{scope}\quadframe\end{scope}
+\begin{scope}[xshift=4.1cm]\begin{scope}\clip (0,0) rectangle (3.6,3.6);
+\fill[BodyBlue!75] (0,0)--(11,7)--(11,18)--(14,18)--cycle;
+\draw[construction] (0,0)--(12,4) (0,0)--(6,12);\end{scope}\quadframe\end{scope}
+\begin{scope}[xshift=8.2cm]\begin{scope}\clip (0,0) rectangle (3.6,3.6);
+\fill[BodyBlue!75] (0,0)--(4.7,3.9)--(7.8,8.6)--cycle;
+\draw[construction] (0,0)--(12,4) (0,0)--(6,12) (0,0)--(11,7) (0,0)--(14,18);\end{scope}\quadframe\end{scope}
+\end{tikzpicture}
