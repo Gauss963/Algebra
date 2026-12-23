@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=.46cm,y=.46cm]
+  \newcommand{\latstar}[1]{\foreach \t in {90,30,-30} \draw[ForceRed,line width=.8pt] #1 +(\t:2.3pt)--+(\t+180:2.3pt);}
+  \draw[profile,thin] (4,2.236) rectangle (6,6.708);
+  \foreach \b in {0,...,4} \foreach \a in {0,...,10} {%
+    \pgfmathparse{int(mod(\a+\b,2))}%
+    \ifnum\pgfmathresult=1 \latstar{(\a,2.236*\b)}\else \fill (\a,2.236*\b) circle[radius=.7pt]; \fi}
+  \begin{scope}[xshift=5.6cm]
+    \draw[profile,thin] (3,6.708)--(8,4.472)--(7,2.236)--(2,4.472)--cycle;
+    \foreach \b in {0,...,4} \foreach \a in {0,...,10} {%
+      \pgfmathparse{int(mod(\a-\b+6,3))}%
+      \ifnum\pgfmathresult=0 \latstar{(\a,2.236*\b)}\else \fill (\a,2.236*\b) circle[radius=.7pt]; \fi}
+  \end{scope}
+\end{tikzpicture}

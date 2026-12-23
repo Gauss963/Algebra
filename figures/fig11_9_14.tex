@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=.0095cm,y=-.0095cm]
+  \begin{scope}[profile]
+    \draw plot[smooth cycle,tension=.7] coordinates {(1412,75)(1440,47)(1515,51)(1628,40)(1684,72)(1660,100)(1550,109)(1500,105)(1440,105)};
+    \draw plot[smooth cycle,tension=.7] coordinates {(1412,160)(1435,136)(1500,149)(1630,126)(1682,152)(1620,182)(1465,195)(1430,185)};
+    \draw plot[smooth cycle,tension=.7] coordinates {(1414,254)(1440,231)(1600,220)(1687,250)(1670,275)(1590,282)(1520,274)(1450,280)};
+    \draw plot[smooth cycle,tension=.7] coordinates {(1416,368)(1445,336)(1515,346)(1640,339)(1689,360)(1655,381)(1590,384)(1470,404)(1430,390)};
+    \draw plot[smooth cycle,tension=.7] coordinates {(1417,573)(1440,543)(1605,535)(1691,558)(1640,594)(1560,602)(1460,605)};
+  \end{scope}
+  \foreach \y/\n in {72/1,158/2,250/3,372/n} \node at (1370,\y) {$V_{\n}$};
+  \foreach \x in {1370,1550} \draw[dotted,thick] (\x,292)--(\x,334);
+  \draw[decorate,decoration={brace,amplitude=4pt}] (1725,44)--(1725,385);
+  \node[right] at (1755,214) {$\pi\inv(U)$};
+  \draw[direction] (1552,426)--(1552,513);
+  \node[right] at (1700,556) {$U$};
+\end{tikzpicture}

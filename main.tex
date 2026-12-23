@@ -12,7 +12,7 @@
 \usepackage{microtype}
 \usepackage{graphicx}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,calc,matrix,decorations.pathmorphing,decorations.markings,patterns,shapes,positioning,angles,quotes,3d,cd}
+\usetikzlibrary{decorations.pathreplacing,arrows.meta,calc,matrix,decorations.pathmorphing,decorations.markings,patterns,shapes,positioning,angles,quotes,3d,cd}
 % Shapes, motions, axes and geometric construction lines.
 \definecolor{BodyBlue}{HTML}{145580}
 \definecolor{ForceRed}{HTML}{B33C18}
@@ -71,7 +71,7 @@
 % The printed number is given explicitly: \tag{1.1.1}, \begin{lemma}{1.1.15}, \bookfig{1.4.3}{...}.
 \newcommand{\declarestatement}[2]{%
   \NewDocumentEnvironment{#1}{m o}
-    {\par\addvspace{\medskipamount}\noindent\textbf{#2 ##1\IfValueT{##2}{ ##2}}\enspace\ignorespaces}
+    {\par\Needspace{3\baselineskip}\addvspace{\medskipamount}\noindent\textbf{#2 ##1\IfValueT{##2}{ ##2}}\enspace\ignorespaces}
     {\par\addvspace{\medskipamount}}}
 \declarestatement{theorem}{Theorem}
 \declarestatement{proposition}{Proposition}
@@ -81,11 +81,15 @@
 \declarestatement{example}{Example}
 \declarestatement{examples}{Examples}
 \declarestatement{note}{Note}
+\declarestatement{construction}{Construction}
 \newcommand{\tagline}[1]{\par\addvspace{\medskipamount}\noindent(#1)\enspace\ignorespaces}
 % \figeq{1.4.3}{file}: a numbered drawing.  \bookfig{6.1.1}{file}{caption}: the same with a caption.
 \newcommand{\figeq}[2]{\begin{equation*}\vcenter{\hbox{\input{figures/#2}}}\tag{#1}\end{equation*}}
 \newcommand{\bookfig}[3]{\par\medskip{\centering\input{figures/#2}\par}\nobreak\medskip
   \noindent\makebox[\linewidth]{\makebox[0pt][l]{(#1)}\hfill\begin{minipage}[t]{.76\linewidth}\centering #3\end{minipage}\hfill}\par\medskip}
+% Like \bookfig, but for a captioned table given in math mode.
+\newcommand{\booktab}[3]{\par\medskip{\centering$\displaystyle#2$\par}\nobreak\medskip
+  \noindent\makebox[0pt][l]{(#1)}\hfil #3\hfil\par\medskip}
 \newcommand{\plainfig}[1]{\begin{center}\input{figures/#1}\end{center}}
 % The opening of a proof that is interrupted by a lemma, so that the end-of-proof box comes later.
 \newcommand{\noqedproof}[1]{\par\medskip\noindent\emph{#1}\enspace\ignorespaces}
@@ -99,11 +103,11 @@
 \newcommand{\pt}[1]{\textbf{(#1)}}
 
 % ---------- Exercises ----------
-\newcommand{\exercises}{%
+\newcommand{\exercises}{\par\Needspace{9\baselineskip}%
   \section*{Exercises}\addcontentsline{toc}{section}{\protect\numberline{}Exercises}%
   \markright{Exercises}}
 \newcommand{\exsec}[2]{\par\Needspace{5\baselineskip}\bigskip\noindent\textbf{Section #1\enspace #2}\par\nobreak}
-\newcommand{\exmisc}{\par\Needspace{5\baselineskip}\bigskip\noindent\textbf{Miscellaneous Problems}\par\nobreak}
+\newcommand{\exmisc}[1][Problems]{\par\Needspace{5\baselineskip}\bigskip\noindent\textbf{Miscellaneous #1}\par\nobreak}
 \newenvironment{exlist}
   {\begin{list}{}{\setlength{\labelwidth}{3em}\setlength{\labelsep}{.5em}\setlength{\leftmargin}{3.5em}%
     \setlength{\topsep}{4pt}\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}\setlength{\listparindent}{1.2em}}}
@@ -114,6 +118,10 @@
 % ---------- Notation macros ----------
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
+\newcommand{\sph}{\mathbb{S}}                      % spheres
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\V}{\mathbb{V}}
+\newcommand{\PP}{\mathbb{P}}
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\F}{\mathbb{F}}
@@ -139,6 +147,8 @@
 \newcommand{\smat}[1]{\mbox{\small\setlength{\arraycolsep}{3.5pt}$\begin{bmatrix}#1\end{bmatrix}$}} % inline
 % Todd-Coxeter tables: \tctable{columns}{heading\\ \hline rows}
 \newcommand{\tctable}[2]{{\setlength{\arraycolsep}{2.6pt}\begin{array}[t]{@{}*{#1}{c}@{}}#2\end{array}}}
+\newcommand{\form}{\langle\ ,\ \rangle}            % a form, with empty slots
+\newcommand{\tsum}{\textstyle\sum}
 \newcommand{\ang}[1]{\langle #1\rangle}
 \newcommand{\sm}[1]{\text{\small$#1$}}
 % Cycles are printed with bold, thinly spaced indices: \cyc{341}
@@ -148,6 +158,8 @@
 \makeatother
 \newcommand{\ix}[1]{\mathbf{#1}}
 \newcommand{\fn}[1]{\footnote{#1}}
+% End mark at the right of a display outside a proof.
+\newcommand{\eqqed}{\pushQED{\qed}\qedhere\popQED}
 % Keep editorial notes distinct from the book's numbered footnotes.
 \newcommand{\ednote}[1]{%
   \begingroup
@@ -158,6 +170,16 @@
 \newcommand{\origpage}[1]{\hypertarget{original.#1}{}}
 \DeclareMathOperator{\sign}{sign}
 \DeclareMathOperator{\trace}{trace}
+\DeclareMathOperator{\Lie}{Lie}
+\newcommand{\reg}{\mathit{reg}}                  % regular representation: \chi^{\reg}
+\newcommand{\vertx}{\mathit{vert}}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\ind}{\mathit{ind}}
+\DeclareMathOperator{\res}{\mathit{res}}
+\newcommand{\Ball}{\mathbb{B}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cI}{\mathcal{I}}
 \DeclareMathOperator{\rank}{rank}
 \DeclareMathOperator{\nullity}{nullity}
 \DeclareMathOperator{\img}{im}
@@ -214,6 +236,14 @@
 \input{chapter5}
 \input{chapter6}
 \input{chapter7}
+\input{chapter8}
+\input{chapter9}
+\input{chapter10}
+\input{chapter11}
+\input{chapter12}
+\input{chapter13}
+\input{chapter14}
+\input{chapter15}
 \backmatter
 \input{index}
 

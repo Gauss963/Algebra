@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=.0145cm,y=-.0145cm]
+\draw (215,604)--(852,604)--(774,814)--(138,814)--cycle;
+\draw[profile] (399.5,708) arc (180:0:95.5 and 33);
+\draw[profile,densely dotted] (590.5,708) arc (360:180:95.5 and 33);
+\draw[profile] (399.5,708) arc (-180:0:95.5);
+\draw[profile,dashed] (590.5,708) arc (0:180:95.5);
+\coordinate (p) at (495,616); \coordinate (x) at (553,663); \coordinate (q) at (663,752);
+\draw[dashed] (p)--(x); \draw (x)--(q);
+\fill (p) circle[radius=1.1pt] node[below left=-1pt] {$p$};
+\fill (x) circle[radius=1.1pt] node[above right=-2pt] {$x$};
+\fill (q) circle[radius=1.1pt] node[right] {$\pi(x)$};
+\fill (495,709) circle[radius=1.1pt];
+\end{tikzpicture}%

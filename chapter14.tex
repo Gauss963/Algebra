@@ -1,0 +1,952 @@
+\chapter{Linear Algebra in a Ring}
+% Source PDF 424
+\origpage{412}%
+\epigraph{Be wise! Generalize!}{Picayune Sentinel}
+
+Solving linear equations is a basic problem of linear algebra. We consider systems $AX=B$ when the entries of $A$ and $B$ are in a ring $R$ here, and we ask for solutions $X=(x_1,\dots,x_n)^t$ with $x_i$ in $R$. This becomes difficult when the ring $R$ is complicated, but we will see how it can be solved when $R$ is the ring of integers or a polynomial ring over a field.
+
+\section{Modules}
+
+The analog for a ring $R$ of a vector space over a field is called a module.
+
+\bul Let $R$ be a ring. An \emph{$R$-module} $V$ is an abelian group with a law of composition written $+$, and a scalar multiplication $R\x V\to V$, written $r,v\squig rv$, that satisfy these axioms:
+\[1v=v,\quad (rs)v=r(sv),\quad (r+s)v=rv+sv,\ \text{ and }\ r(v+v')=rv+rv',\tag{14.1.1}\]
+for all $r$ and $s$ in $R$ and all $v$ and $v'$ in $V$.
+
+\medskip\noindent
+These are precisely the axioms for a vector space (3.1.2). However, the fact that elements of a ring needn't be invertible makes modules more complicated.
+
+Our first examples are the modules $R^n$ of \emph{$R$-vectors}, column vectors with entries in the ring. They are called \emph{free modules}. The laws of composition for $R$-vectors are the same as for vectors with entries in a field:
+\[\mat{a_1\\ \vdots\\ a_n}+\mat{b_1\\ \vdots\\ b_n}=\mat{a_1+b_1\\ \vdots\\ a_n+b_n}\quad\text{and}\quad r\mat{a_1\\ \vdots\\ a_n}=\mat{ra_1\\ \vdots\\ ra_n}\]
+But when $R$ isn't a field, it is no longer true that they are the only modules. There will be modules that aren't isomorphic to any free module, though they are spanned by a finite set.
+
+\medskip
+An abelian group $V$, its law of composition written additively, can be made into a module over the integers in exactly one way. The distributive law forces us to set $2v=(1+1)v=v+v$, and so on:
+\[nv=v+\cdots+v=\text{``$n$ times $v$''}\]
+% Source PDF 425
+\origpage{413}%
+and $(-n)v=-(nv)$, for any positive integer $n$. It is intuitively plausible this makes $V$ into a $\Z$-module, and also that it is the only way to do so. Let's not bother with a formal proof.
+
+Conversely, any $\Z$-module has the structure of an abelian group, given by keeping only the addition law and forgetting about its scalar multiplication.
+\[\text{Abelian group and $\Z$\,--\,module are equivalent concepts.}\tag{14.1.2}\]
+We must use additive notation in the abelian group in order to make this correspondence seem natural, and we do so throughout the chapter.
+
+Abelian groups provide examples to show that modules over a ring needn't be free. Since $\Z^n$ is infinite when $n$ is positive, no finite abelian group except the zero group is isomorphic to a free module.
+
+\medskip
+A \emph{submodule} $W$ of an $R$-module $V$ is a nonempty subset that is closed under addition and scalar multiplication. The laws of composition on $V$ make a submodule $W$ into a module. We've seen submodules in one case before, namely submodules of the ring $R$, when it is thought of as the free $R$-module $R^1$.
+
+\begin{proposition}{14.1.3}
+The submodules of the $R$-module $R$ are the ideals of $R$.
+\end{proposition}
+
+\noindent By definition, an ideal is a nonempty subset of $R$ that is closed under addition and under multiplication by elements of $R$. \qed
+
+\medskip
+The definition of a \emph{homomorphism} $\ph:V\to W$ of $R$-modules copies that of a linear transformation of vector spaces. It is a map compatible with the laws of composition:
+\[\ph(v+v')=\ph(v)+\ph(v')\quad\text{and}\quad\ph(rv)=r\ph(v),\tag{14.1.4}\]
+for all $v$ and $v'$ in $V$ and $r$ in $R$. An \emph{isomorphism} is a bijective homomorphism. The \emph{kernel} of a homomorphism $\ph:V\to W$, the set of elements $v$ in $V$ such that $\ph(v)=0$, is a submodule of the domain $V$, and the \emph{image} of $\ph$ is a submodule of the range $W$.
+
+\medskip
+One can extend the quotient construction to modules. Let $W$ be a submodule of an $R$-module $V$. The quotient module $\bb V=V/W$ is the group of additive cosets $\bb v=[v+W]$. It is made into an $R$-module by the rule
+\[r\bb v=\bb{rv}.\tag{14.1.5}\]
+The main facts about quotient modules are collected together below.
+
+\begin{theorem}{14.1.6}
+Let $W$ be a submodule of an $R$-module $V$.
+\begin{parts}
+\item The set $\bb V$ of additive cosets of $W$ in $V$ is an $R$-module, and the canonical map $\pi:V\to\bb V$ sending $v\squig\bb v=[v+W]$ is a surjective homomorphism of $R$-modules whose kernel is $W$.
+\item \emph{Mapping property}: Let $f:V\to V'$ be a homomorphism of $R$-modules whose kernel $K$ contains $W$. There is a unique homomorphism: $\bb f:\bb V\to V'$ such that $f=\bb f\circ\pi$.
+\[\begin{tikzcd}[column sep=small,row sep=large]
+V\arrow[rr,"f"]\arrow[dr,"\pi"'] & & V'\\
+& \bb V\arrow[ur,dashed,"\bb f"'] &
+\end{tikzcd}\]
+% Source PDF 426
+\origpage{414}%
+\item \emph{First Isomorphism Theorem}: Let $f:V\to V'$ be a surjective homomorphism of $R$-modules whose kernel is equal to $W$. The map $\bb f$ defined in \pt{b} is an isomorphism.
+\item \emph{Correspondence Theorem}: Let $f:V\to\mathcal V$ be a surjective homomorphism of $R$-modules, with kernel $W$. There is a bijective correspondence between submodules of $\mathcal V$ and submodules of $V$ that contain $W$. This correspondence is defined as follows: If $\cS$ is a submodule of $\mathcal V$, the corresponding submodule of $V$ is $S=f\inv(\cS)$ and if $S$ is a submodule of $V$ that contains $W$, the corresponding submodule of $W$ is $\cS=f(S)$. If $S$ and $\cS$ are corresponding modules, then $V/S$ is isomorphic to $\mathcal V/\cS$.
+\end{parts}
+\end{theorem}
+
+\noindent We have seen the analogous facts for rings and ideals, and for groups and normal subgroups. The proofs follow the pattern set previously, so we omit them. \qed
+
+\section{Free Modules}
+
+Free modules form an important class, and we discuss them here. Beginning in Section 14.5, we look at other modules.
+
+\bul Let $R$ be a ring. An \emph{$R$-matrix} is a matrix whose entries are in $R$. An \emph{invertible $R$-matrix} is an $R$-matrix that has an inverse that is also an $R$-matrix. The $n\x n$ invertible $R$-matrices form a group called the \emph{general linear group over $R$}:
+\[GL_n(R)=\{n\x n\text{ invertible $R$-matrices}\}.\tag{14.2.1}\]
+
+The \emph{determinant} of an $R$-matrix $A=(a_{ij})$ can be computed by any one of the rules described in Chapter 1. The complete expansion (1.6.4), for example, exhibits $\det A$ as a polynomial in the $n^2$ matrix entries, with coefficients $\pm1$.
+\[\det A=\sum_p\pm a_{1,p1}\cdots a_{n,pn}.\tag{14.2.2}\]
+As before, the sum is over all permutations $p$ of the indices $\{\ix1,\dots,\ix n\}$, and the symbol $\pm$ stands for the sign of the permutation. When we evaluate this formula on an $R$-matrix, we obtain an element of $R$. Rules for the determinant, such as
+\[(\det A)(\det B)=\det(AB),\]
+continue to hold. We have proved this rule when the matrix entries are in a field (1.4.10), and we discuss the reason that such properties are true for $R$-matrices in the next section. Let's assume for now that they are true.
+
+\begin{lemma}{14.2.3}
+Let $R$ be a ring, not the zero ring.
+\begin{parts}
+\item A square $R$-matrix $A$ is invertible if and only if it has either a left inverse or a right inverse, and also if and only if its determinant is a unit of the ring.
+\item An invertible $R$-matrix is square.
+\end{parts}
+\end{lemma}
+
+\begin{proof}
+\pt{a} If $A$ has a left inverse $L$, the equation $(\det L)(\det A)=\det I=1$ shows that $\det A$ has an inverse in $R$, so it is a unit. Similar reasoning shows that $\det A$ is a unit if $A$ has a right inverse.
+% Source PDF 427
+\origpage{415}%
+
+If $A$ is an $R$-matrix whose determinant $\delta$ is a unit, Cramer's Rule: $A\inv=\delta\inv\cof(A)$, where $\cof(A)$ is the cofactor matrix (1.6.7), shows that there is an inverse with coefficients in $R$.
+
+\smallskip\noindent
+\pt{b} Suppose that an $m\x n$ $R$-matrix $P$ is invertible, i.e., that there is an $n\x m$ $R$-matrix $Q$ such that $PQ=I_m$ and also $QP=I_n$. Interchanging $P$ and $Q$ if necessary, we may suppose that $m\ge n$. If $m\ne n$, we make $P$ and $Q$ square by adding zeros:
+\[\left[\begin{array}{@{\ }c|c@{\ }}\rule[-16pt]{0pt}{38pt}P&0\end{array}\right]
+\left[\begin{array}{@{\quad}c@{\quad}}\rule[-8pt]{0pt}{22pt}Q\\ \hline \rule[-5pt]{0pt}{17pt}0\end{array}\right]=I_m.\]
+This does not change the product $PQ$, but the determinants of these square matrices are zero, so they are not invertible. Therefore $m=n$.
+\end{proof}
+
+When $R$ has few units, the fact that the determinant of an invertible matrix must be a unit is a strong restriction. For instance, if $R$ is the ring of integers, the determinant must be $\pm1$. Most integer matrices are invertible when thought of as real matrices, so they are in $GL_n(\R)$. But unless the determinant is $\pm1$, the entries of the inverse matrix won't be integers: they won't be elements of $GL_n(\Z)$. Nevertheless, when $n>1$, there are many invertible $n\x n$ $R$-matrices. The elementary matrices $E=I+ae_{ij}$, with $i\ne j$ and $a$ in $R$, are invertible, and they generate a large group.
+
+\medskip
+We return to the discussion of modules. The concepts of basis and independence (Section 3.4) are carried over from vector spaces. An ordered set $(v_1,\dots,v_k)$ of elements of a module $V$ is said to \emph{generate} $V$, or to \emph{span} $V$ if every element $v$ is a linear combination:
+\[v=r_1v_1+\cdots+r_kv_k,\tag{14.2.4}\]
+with coefficients in $R$. If this is true, the elements $v_i$ are called \emph{generators}. A module $V$ is \emph{finitely generated} if there exists a finite set of generators. Most of the modules we study will be finitely generated.
+
+A set of elements $(v_1,\dots,v_n)$ of a module $V$ is \emph{independent} if, whenever a linear combination $r_1v_1+\cdots+r_nv_n$ with $r_i$ in $R$ is zero, all of the coefficients $r_i$ are zero. A set $(v_1,\dots,v_n)$ that generates $V$ and is independent is a \emph{basis}. As with vector spaces, the set $(v_1,\dots,v_n)$ is a basis if every $v$ in $V$ is a linear combination (14.2.4) in a unique way. The \emph{standard basis} $\bv E=(e_1,\dots,e_k)$ is a basis of $R^n$.
+
+We may also speak of linear combinations and independence of infinite sets, using the terminology of Section 3.7. Even when $S$ is infinite, a linear combination can involve only finitely many terms.
+
+If we denote an ordered set $(v_1,\dots,v_n)$ of elements of $V$ by $\B$, as in Chapter 3. Then multiplication by $\B$,
+\[\B X=(v_1,\dots,v_n)\mat{x_1\\ \vdots\\ x_n}=v_1x_1+\cdots+v_nx_n,\]
+% Source PDF 428
+\origpage{416}%
+defines a homomorphism of modules that we may also denote by $\B$:
+\[R^n\xrightarrow{\ \B\ }V.\tag{14.2.5}\]
+As before, the scalars have migrated to the right side. This homomorphism is surjective if and only if $\B$ generates $V$, injective if and only if $\B$ is independent, and bijective if and only if $\B$ is a basis. Thus a module $V$ has a basis if and only if it is isomorphic to one of the free modules $R^k$, and if so, it is called a \emph{free module} too. A module is free if and only if it has a basis.
+\begin{center}\emph{Most modules have no basis.}\end{center}
+
+\noindent A free $\Z$-module is also called a \emph{free abelian group}. Lattices in $\R^2$ are free abelian groups, while finite, nonzero abelian groups are not free.
+
+Computation with bases of free modules is done in the same way as with bases of vector spaces. If $\B$ is a basis of a free module $V$, the \emph{coordinate vector} of an element $v$, with respect to $\B$, is the unique column vector $X$ such that $v=\B X$. If two bases $\B=(v_1,\dots v_m)$ and $\B'=(v_1',\dots,v_n')$ for the same free module $V$ are given, the basechange matrix is obtained as in Chapter 3, by writing the elements of the new basis as linear combinations of the old basis: $\B'=\B P$.
+
+\begin{proposition}{14.2.6}
+Let $R$ be a ring that is not the zero ring.
+\begin{parts}
+\item The matrix $P$ of a change of basis in a free module is an invertible $R$-matrix.
+\item Any two bases of the same free module over $R$ have the same cardinality.
+\end{parts}
+\end{proposition}
+
+The proof of \pt{a} is the same as the proof of Proposition 3.5.9, and \pt{b} follows from \pt{a} and from Lemma 14.2.3. \qed
+
+\medskip
+The number of elements of a basis for a free module $V$ is called the \emph{rank} of $V$. The rank is analogous to the dimension of a vector space. (Many concepts have different names when used for modules over rings.)
+
+As is true for vector spaces, every homomorphism $f$ between free modules $R^n$ and $R^m$ is given by left multiplication by an $R$-matrix $A$:
+\[R^n\xrightarrow{\ A\ }R^m.\tag{14.2.7}\]
+The $j$th column of $A$ is $f(e_j)$. Similarly, if $\ph:V\to W$ is a homomorphism of free $R$-modules with bases $\B=(v_1,\dots,v_n)$ and $\bv C=(w_1,\dots,w_m)$, respectively, the matrix of the homomorphism with respect to $\B$ is defined to be $A=(a_{ij})$, where
+\[\ph(v_j)=\sum_iw_ia_{ij}.\tag{14.2.8}\]
+If $X$ is the coordinate vector of a vector $v$, i.e., if $v=\B X$ then $Y=AX$ is the coordinate vector of its image, i.e., $\ph(v)=\bv CY$.
+\[\begin{tikzcd}[column sep=large,row sep=large]
+R^n\arrow[r,"A"]\arrow[d,"\B"'] & R^m\arrow[d,"\bv C"]\\
+V\arrow[r,"\ph"] & W
+\end{tikzcd}\qquad
+\begin{tikzcd}[column sep=large,row sep=large]
+X\arrow[r,squiggly]\arrow[d,squiggly] & Y\arrow[d,squiggly]\\
+v\arrow[r,squiggly] & \ph(v)
+\end{tikzcd}\tag{14.2.9}\]
+% Source PDF 429
+\origpage{417}%
+As is true for linear transformations, a change of the bases $\B$ and $\bv C$ by invertible $R$-matrices $P$ and $Q$ changes the matrix of $\ph$ to $A'=Q\inv AP$.
+
+\section{Identities}
+
+In this section we address the following question: Why do certain properties of matrices with entries in a field continue to hold when the entries are in a ring? Briefly, they continue to hold if they are \emph{identities}, which means that they are true when the matrix entries are variables. To be specific, suppose that we want to prove a formula such as the multiplicative property of the determinant, $(\det A)(\det B)=\det(AB)$, or Cramer's Rule. Suppose we have already proved the formula for matrices with complex entries. We don't want to do the work again, and besides, we may have used special properties of $\C$, such as the field axioms, to check the formula there. We did use the properties of a field to prove the ones mentioned, so the proofs we gave will not work for rings. We show here how to deduce such formulas for all rings, once they have been shown for the complex numbers.
+
+The principle is quite general, but in order to focus attention, we consider the multiplicative property $(\det A)(\det B)=\det(AB)$, using the complete expansion (14.2.2) of the determinant as its definition. We replace the matrix entries by variables. Denoting by $X$ and $Y$ indeterminate $n\x n$ matrices, the variable identity is $(\det X)(\det Y)=\det(XY)$. Let's write
+\[f(X,Y)=(\det X)(\det Y)-\det(XY).\tag{14.3.1}\]
+This is a polynomial in the $2n^2$ variable matrix entries $x_{ij}$ and $y_{k\ell}$, an element of the ring $\Z[\{x_{ij}\},\{y_{k\ell}\}]$ of integer polynomials in those variables.
+
+Given matrices $A=(a_{ij})$ and $B=(b_{k\ell})$ with entries in a ring $R$, there is a unique homomorphism
+\[\ph:\Z[\{x_{ij}\},\{y_{k\ell}\}]\to R,\tag{14.3.2}\]
+the substitution homomorphism, that sends $x_{ij}\squig a_{ij}$ and $y_{k\ell}\squig b_{k\ell}$.
+
+Referring back to the definition of the determinant, we see that because $\ph$ is a homomorphism, it will send
+\[f(X,Y)\squig f(A,B)=(\det A)(\det B)-\det(AB).\]
+To prove the multiplicative property for matrices in an arbitrary ring, it suffices to prove that $f$ is the zero element in the polynomial ring $\Z[\{x_{ij}\},\{y_{k\ell}\}]$. That is what it means to say that the formula is an identity. If so, then since $\ph(0)=0$, it will follow that $f(A,B)=0$ for any matrices $A$ and $B$ in any ring.
+
+Now: If we were to expand $f$ and collect terms, to write it as a linear combination of monomials, all coefficients would be zero. However, we don't know how to do this, nor do we want to. To illustrate this point, we look at the $2\x2$ case. In that case,
+\begin{align*}
+f(X,Y)=\big((x_{11}x_{22}-x_{12}x_{21})(y_{11}y_{22}-y_{12}y_{21})\big)&\\
+{}-(x_{11}y_{11}+x_{12}y_{21})(x_{21}y_{12}+x_{22}y_{22})&\\
+{}+(x_{11}y_{12}+x_{12}y_{22})(x_{21}y_{11}+x_{22}y_{22})&.
+\end{align*}
+% Source PDF 430
+\origpage{418}%
+This is the zero polynomial, but it isn't obvious that it is zero, and we wouldn't want to make the computation for larger matrices.
+
+Instead, we reason as follows: Our polynomial determines a function on the space of $2n^2$ complex variables $\{x_{ij},y_{k\ell}\}$ by evaluation: If $A$ and $B$ are complex matrices and if we evaluate $f$ at $\{a_{ij},b_{k\ell}\}$, we obtain $f(A,B)=(\det A)(\det B)-\det(AB)$. We know that $f(A,B)$ is equal to zero because our identity is true for complex matrices. So the function that $f$ determines is identically zero. The only (formal) polynomial that defines the zero function is the zero polynomial. Therefore $f$ is equal to zero.
+
+\medskip
+It is possible to formalize this discussion and to prove a general theorem about the validity of identities in an arbitrary ring. However, even mathematicians occasionally feel that formulating a general theorem isn't worthwhile -- that it is easier to consider each case as it comes along. This is one of those occasions.
+
+\section{Diagonalizing Integer Matrices}
+
+We consider the problem mentioned at the beginning of the chapter: Given an $m\x n$ \emph{integer matrix} $A$ (a matrix whose entries are integers) and a integer column vector $B$, find the integer solutions of the system of linear equations
+\[AX=B.\tag{14.4.1}\]
+
+Left multiplication by the integer matrix $A$ defines a map $\Z^n\xrightarrow{\,A\,}\Z^m$. Its kernel is the set of integer solutions of the homogeneous equation $AX=0$, and its image is the set of integer vectors $B$ such that the equation $AX=B$ has a solution in integers. As usual, all solutions of the inhomogeneous equation $AX=B$ can be obtained from a particular one by adding solutions of the homogeneous equation.
+
+When the coefficients are in a field, row reduction is often used to solve linear equations. These operations are more restricted here: We should use them only when they are given by \emph{invertible integer matrices} -- integer matrices that have integer matrices as their inverses. The invertible integer matrices form the \emph{integer general linear group} $GL_n(\Z)$.
+
+The best results will be obtained when we use both row and column operations to simplify a matrix. So we allow these operations:
+\tagline{14.4.2}
+\begin{bullets}
+\item add an integer multiple of one row to another, or add an integer multiple of one column to another;
+\item interchange two rows or two columns;
+\item multiply a row or column by $-1$.
+\end{bullets}
+Any such operation can be made by multiplying $A$ on the left or right by an \emph{elementary integer matrix} -- an elementary matrix that is an invertible integer matrix. The result of a sequence of operations will have the form
+\[A'=Q\inv AP,\tag{14.4.3}\]
+where $Q$ and $P$ are invertible integer matrices of the appropriate sizes.
+% Source PDF 431
+\origpage{419}%
+
+Over a field, any matrix can be brought into the block form
+\[A'=\mat{I&\\&0}\]
+by row and column operations (4.2.10). We can't hope for such a result when working with integers: We can't do it for $1\x1$ matrices. But we can diagonalize.
+
+An example:
+\[\begin{aligned}
+A&=\mat{1&2&3\\4&6&6}\xrightarrow[\text{oper}]{\text{row}}\mat{1&2&3\\0&-2&-6}\xrightarrow[\text{opers}]{\text{col}}\mat{1&0&0\\0&-2&-6}\\[6pt]
+&=\mat{1&0&0\\0&-2&-6}\xrightarrow[\text{oper}]{\text{row}}\mat{1&0&0\\0&2&6}\xrightarrow[\text{oper}]{\text{col}}\mat{1&0&0\\0&2&0}=A'
+\end{aligned}\tag{14.4.4}\]
+The matrix obtained has the form $A'=Q\inv AP$, where $Q$ and $P$ are invertible integer matrices:
+\[Q\inv=\mat{1&\\4&-1}\quad\text{and}\quad P=\mat{1&-2&3\\&1&-3\\&&1}\tag{14.4.5}\]
+(It is easy to make a mistake when computing these matrices. To compute $Q\inv$, the elementary matrices that produce the row operations multiply in reverse order, while to compute $P$ one must multiply in the order that the operations are made.)
+
+\begin{theorem}{14.4.6}
+Let $A$ be an integer matrix. There exist products $Q$ and $P$ of elementary integer matrices of appropriate sizes, so that $A'=Q\inv AP$ is diagonal, say
+\[A'=\mat{\mat{d_1&&\\&\ddots&\\&&d_k}&\\&0},\]
+where the diagonal entries $d_i$ are positive, and each one divides the next: $d_1\mid d_2\mid\cdots\mid d_k$.
+\end{theorem}
+
+\noindent Note that the diagonal will not lead to the bottom right corner unless $A$ is a square matrix, and if $k$ is less than both $m$ and $n$, the diagonal will have some zeros at the end.
+
+We can sum up the information inherent in the four matrices that appear in the theorem by the diagram
+\[\begin{tikzcd}[column sep=large,row sep=large]
+\Z^n\arrow[r,"A'"]\arrow[d,"P"'] & \Z^m\arrow[d,"Q"]\\
+\Z^n\arrow[r,"A"'] & \Z^m
+\end{tikzcd}\tag{14.4.7}\]
+where the maps are labeled by the matrices that are used to define them.
+% Source PDF 432
+\origpage{420}%
+
+\begin{proof}
+We assume $A\ne0$. The strategy is to perform a sequence of operations, so as to end up with a matrix
+\[\left[\begin{array}{@{\,}cc@{\,}}
+d_1&\begin{matrix}0&\cdots&0\end{matrix}\\
+\begin{matrix}0\\ \vdots\\ 0\end{matrix}&\left[\begin{matrix}&&\\&\ M\ &\\&&\end{matrix}\right]
+\end{array}\right]\tag{14.4.8}\]
+in which $d_1$ divides every entry of $M$. When this is done, we work on $M$. We describe a systematic method, though it may not be the quickest way to proceed. The method is based on repeated division with remainder.
+
+\smallskip\noindent
+\emph{Step 1}: By permuting rows and columns, we move a nonzero entry with smallest absolute value to the upper left corner. We multiply the first row by $-1$ if necessary, so that this upper left entry $a_{11}$ becomes positive.
+
+Next, we try to clear out the first column. Whenever an operation produces a nonzero entry in the matrix whose absolute value is smaller than $a_{11}$, we go back to Step 1 and start the whole process over. This will spoil the work we have done, but progress is made because $a_{11}$ decreases. We won't need to return to Step 1 infinitely often.
+
+\smallskip\noindent
+\emph{Step 2}: If the first column contains a nonzero entry $a_{i1}$ with $i>1$, we divide by $a_{11}$:
+\[a_{i1}=a_{11}q+r,\]
+where $q$ and $r$ are integers, and the remainder $r$ is in the range $0\le r<a_{11}$. We subtract $q$(row 1) from (row $i$). This changes $a_{i1}$ to $r$. If $r\ne0$, we go back to Step 1. If $r=0$, we have produced a zero in the first column.
+
+\smallskip
+Finitely many repetitions of Steps 1 and 2 result in a matrix in which $a_{i1}=0$ for all $i>1$. Similarly, we may use column operations to clear out the first row, eventually ending up with a matrix in which the only nonzero entry in the first row and the first column is $a_{11}$.
+
+\smallskip\noindent
+\emph{Step 3}: Assume that $a_{11}$ is the only nonzero entry in the first row and column, but that some entry $b$ of $M$ is not divisible by $a_{11}$. We add the column of $A$ that contains $b$ to column 1. This produces an entry $b$ in the first column. We go back to Step 2. Division with remainder produces a smaller nonzero matrix entry, sending us back to Step 1.
+\end{proof}
+
+We are now ready to solve the integer linear system $AX=B$.
+
+\begin{proposition}{14.4.9}
+Let $A$ be an $m\x n$ matrix, and let $P$ and $Q$ be invertible integer matrices such that $A'=Q\inv AP$ has the diagonal form described in Theorem 14.4.6.
+\begin{parts}
+\item The integer solutions of the homogeneous equation $A'X'=0$ are the integer vectors $X'$ whose first $k$ coordinates are zero.
+\item The integer solutions of the homogeneous equation $AX=0$ are those of the form $X=PX'$, where $A'X'=0$.
+% Source PDF 433
+\origpage{421}%
+\item The image $W'$ of multiplication by $A'$ consists of the integer combinations of the vectors $d_1e_1,\dots,d_ke_k$.
+\item The image $W$ of multiplication by $A$ consists of the vectors $Y=QY'$, where $Y'$ is in $W'$.
+\end{parts}
+\end{proposition}
+
+\begin{proof}
+\pt{a} Because $A'$ is diagonal, the equation $A'X'=0$ reads
+\[d_1x_1'=0,\ d_2x_2'=0,\dots,d_kx_k'=0.\]
+In order for $X'$ to solve the diagonal system $A'X'=0$, we must have $x_i'=0$ for $i=1,\dots,r$, and $x_i'$ can be arbitrary if $i>k$,
+
+\smallskip\noindent
+\pt{c} The image of the map $A'$ is generated by the columns of $A'$, and because $A'$ is diagonal, the columns are especially simple: $A_j'=d_je_j$ if $j\le k$, and $A_j'=0$ if $j>k$.
+
+\smallskip\noindent
+\pt{b},\pt{d} We regard $Q$ and $P$ as matrices of changes of basis in $\Z^n$ and $\Z^m$, respectively. The vertical arrows in the diagram 14.4.7 are bijective, so $P$ carries the kernel of $A'$ bijectively to the kernel of $A$, and $Q$ carries the image of $A'$ bijectively to the image of $A$.
+\end{proof}
+
+We go back to example (14.4.4). Looking at the matrix $A'$ we see that the solutions of $A'X'=0$ are the integer multiples of $e_3$. So the solutions of $AX=0$ are the integer multiples of $Pe_3$, which is the third column $(3,-3,1)^\T$ of $P$. The image of $A'$ consists of integer combinations of the vectors $e_1$ and $2e_2$, and the image of $A$ is obtained by multiplying these vectors by $Q$. It happens in this example that $Q=Q\inv$. So the image consists of the integer combinations of the columns of the matrix
+\[QA'=\mat{1&0\\4&-1}\mat{1&0\\0&2}=\mat{1&0\\4&-2}.\]
+Of course, the image of $A$ is also the set of integer combinations of the columns of $A$, but those columns do not form a $\Z$-basis.
+
+The solution we have found isn't unique. A different sequence of row and column operations could produce different bases for the kernel and image. But in our example, the kernel is spanned by one vector, so that vector is unique up to sign.
+
+\subsection*{Submodules of Free Modules}
+
+The theorem on diagonalization of integer matrices can be used to describe homomorphisms between free abelian groups.
+
+\begin{corollary}{14.4.10}
+Let $\ph:V\to W$ be a homomorphism of free abelian groups. There exist bases of $V$ and $W$ such that the matrix of the homomorphism has the diagonal form (14.4.6). \qed
+\end{corollary}
+
+\begin{theorem}{14.4.11}
+Let $W$ be a free abelian group of rank $m$, and let $U$ be a subgroup of $W$. Then $U$ is a free abelian group, and its rank is less than or equal to $m$.
+\end{theorem}
+
+\begin{proof}
+We begin by choosing a basis $\bv C=(w_1,\dots,w_m)$ for $W$ and a set of generators $\B=(u_1,\dots,u_n)$ for $U$. We write $u_j=\tsum_iw_ia_{ij}$, and we let $A=(a_{ij})$. The columns of
+% Source PDF 434
+\origpage{422}%
+the matrix $A$ are the coordinate vectors of the generators $u_j$, when computed with respect to the basis $\bv C$ of $W$. We obtain a commutative diagram of homomorphisms of abelian groups
+\[\begin{tikzcd}[column sep=large,row sep=large]
+\Z^n\arrow[r,"A"]\arrow[d,"\B"'] & \Z^m\arrow[d,"\bv C"]\\
+U\arrow[r,"i"] & W
+\end{tikzcd}\tag{14.4.12}\]
+where $i$ denotes the inclusion of $U$ into $W$. Because $\bv C$ is a basis, the right vertical arrow is bijective, and because $\B$ generates $U$, the left vertical arrow is surjective.
+
+We diagonalize $A$. With the usual notation $A'=Q\inv AP$, we interpret $P$ as the matrix of a change of basis for $\Z^n$, and $Q$ as the matrix of a change of basis in $\Z^m$. Let the new bases be $\bv C'$ and $\B'$. Since our original choices of basis $\bv C$ and the generating set $\B$ were arbitrary, we may replace $\bv C$, $\B$ and $A$ by $\bv C'$, $\B'$ and $A'$ in the above diagram. So we may assume that the matrix $A$ has the diagonal form given in (14.4.6). Then $u_j=d_jw_j$ for $j=1,\dots,k$.
+
+Roughly speaking, this is the proof, but there are still a few points to consider. First, the diagonal matrix $A$ may contain columns of zeros. A column of zeros corresponds to a generator $u_j$ whose coordinate vector with respect to the basis $\bv C$ of $W$ is the zero vector. So $u_j$ is zero too. This vector is useless as a generator, so we throw it out. When we have done this, all diagonal entries will be positive, and we will have $k=n$ and $n\le m$.
+
+If $W$ is the zero subgroup, we will end up throwing out all the generators. As with vector spaces, we must agree that the empty set is a basis for the zero module, or else mention this exceptional case in the statement of the theorem.
+
+We assume that the $m\x n$ matrix $A$ is diagonal, with positive diagonal entries $d_1,\dots,d_n$ and with $n\le m$, and we show that the set $(u_1,\dots,u_n)$ is a basis of $U$. Since this set generates $U$, what has to be proved is that it is independent. We write a linear relation $a_1u_1+\cdots+a_nu_n=0$ in the form $a_1d_1w_1+\cdots+a_nd_nw_n=0$. Since $(w_1,\dots,w_m)$ is a basis, $a_id_i=0$ for each $i$, and since $d_i>0$, $a_i=0$.
+
+The final point is more serious: We needed a finite set of generators of $U$ to get started. How do we know that there is such a set? It is a fact that every subgroup of a finitely generated abelian group is finitely generated. We prove this in Section 14.6. For the moment, the theorem is proved only with the additional hypothesis that $U$ is finitely generated.
+\end{proof}
+
+Suppose that a lattice $L$ in $\R^2$ with basis $\B=(v_1,v_2)$ is a sublattice of the lattice $M$ with the basis $\bv C=(u_1,u_2)$, and let $A$ be the integer matrix such that $\B=\bv CA$. If we change bases in $L$ and $M$, the matrix $A$ will be changed to a matrix $A'=Q\inv AP$, where $P$ and $Q$ are invertible integer matrices. According to Theorem 14.4.6, bases can be chosen so that $A$ is diagonal, with positive diagonal entries $d_1$ and $d_2$. Suppose that this has been done. Then if $\B=(v_1,v_2)$ and $\bv C=(u_1,u_2)$, the equation $\B=\bv CA$ reads $v_1=d_1u_1$ and $v_2=d_2u_2$.
+
+\begin{example}{14.4.13}
+Let $Q=\smat{1&\\3&1}$, $A=\smat{2&-1\\1&2}$, $P=\smat{1&1\\1&2}$, $A'=Q\inv AP=\smat{1&\\&5}$. Let $M$ be the integer lattice with its standard basis $\bv C=(e_1,e_2)$, and let $L$ be the lattice with basis $\B=(v_1,v_2)=\big((2,1)^t,(-1,2)^t\big)$. Its coordinate vectors are the columns of $A$. We
+% Source PDF 435
+\origpage{423}%
+interpret $P$ as the matrix of a change of basis in $L$, and $Q$ as the matrix of change of basis in $M$. In coordinate vector form, the new bases are $\bv C'=(e_1,e_2)Q=\big((1,3)^\T,(0,1)^\T\big)$ and $\B'=(v_1,v_2)P=\big((1,3)^\T,(0,5)^\T\big)$.
+
+The left-hand figure below shows the squares spanned by the two original bases, and the figure on the right shows the parallelograms spanned by the two new bases. The parallelogram spanned by the new basis for $L$ is filled precisely by five translates of the shaded parallelogram, which is the parallelogram spanned by the new basis for $M$. The index is 5. Note that there are five lattice points in the region $\Pi'(v_1,v_2)$. This agrees with Proposition 13.10.3\pt{d}. The figure on the right also makes it clear that the ratio $\Delta(L)/\Delta(M)$ is 5. \qed
+\end{example}
+\bookfig{14.4.14}{fig14_4_14}{Diagonalization, Applied to a Sublattice.}
+
+\section{Generators and Relations}
+
+In this section we turn our attention to modules that are not free. We show how to describe a large class of modules by means of matrices called \emph{presentation matrices}.
+
+Left multiplication by an $m\x n$ $R$-matrix $A$ defines a homomorphism of $R$-modules $R^n\xrightarrow{\,A\,}R^m$. Its image consists of all linear combinations of the columns of $A$ with coefficients in the ring, and we may denote the image by $AR^n$. We say that the quotient module $V=R^m/AR^n$ is \emph{presented} by the matrix $A$. More generally, we call any isomorphism $\sigma:R^m/AR^n\to V$ a \emph{presentation} of a module $V$, and we say that the matrix $A$ is a \emph{presentation matrix} for $V$ if there is such an isomorphism.
+
+For example, the cyclic group $C_5$ of order 5 is presented as a $\Z$-module by the $1\x1$ integer matrix $[5]$, because $C_5$ is isomorphic to $\Z/5\Z$.
+
+We use the canonical map $\pi:R^m\to V=R^m/AR^n$ (14.1.6) to interpret the quotient module $V=R^m/AR^n$, as follows:
+% Source PDF 436
+\origpage{424}%
+
+\begin{proposition}{14.5.1}\leavevmode
+\begin{parts}
+\item $V$ is generated by a set of elements $\B=(v_1,\dots,v_m)$, the images of the standard basis elements of $R^m$.
+\item If $Y=(y_1,\dots,y_m)^\T$ is a column vector in $R^m$, the element $\B Y=v_1y_1+\cdots+v_my_m$ of $V$ is zero if and only if $Y$ is a linear combination of the columns of $A$, with coefficients in $R$ -- if and only if there exists a column vector $X$ with entries in $R$ such that $Y=AX$.
+\end{parts}
+\end{proposition}
+
+\begin{proof}
+The images of the standard basis elements generate $V$ because the map $\pi$ is surjective. Its kernel is the submodule $AR^n$. This submodule consists precisely of the linear combinations of the columns of $A$.
+\end{proof}
+
+\bul If a module $V$ is generated by a set $\B=(v_1,\dots,v_m)$, we call an element $Y$ of $R^m$ such that $\B Y=0$ a \emph{relation vector}, or simply a \emph{relation} among the generators. We may also refer to the equation $v_1y_1+\cdots+v_my_m=0$ as a relation, meaning that the left side yields 0 when it is evaluated in $V$. A set $S$ of relations is a \emph{complete set} if every relation is a linear combination of $S$ with coefficients in the ring.
+
+\begin{example}{14.5.2}
+The $\Z$-module or an abelian group $V$ that is generated by three elements $v_1,v_2,v_3$ with the complete set of relations
+\[\begin{array}{r@{\;}c@{\;}r@{\;}c@{\;}r@{\;}c@{\;}l}
+3v_1&+&2v_2&+&v_3&=&0\\
+8v_1&+&4v_2&+&2v_3&=&0\\
+7v_1&+&6v_2&+&2v_3&=&0\\
+9v_1&+&6v_2&+&v_3&=&0
+\end{array}\tag{14.5.3}\]
+is presented by the matrix
+\[A=\mat{3&8&7&9\\2&4&6&6\\1&2&2&1}.\tag{14.5.4}\]
+Its columns are the coefficients of the relations (14.5.3):
+\[(v_1,v_2,v_3)A=(0,0,0,0).\eqqed\]
+\end{example}
+
+We now describe a theoretical method of finding a presentation of an $R$-module $V$. The method is very simple: We choose a set of generators $\B=(v_1,\dots,v_m)$ for $V$. These generators provide us with a surjective homomorphism $R^m\to V$ that sends a column vector $Y$ to the linear combination $\B Y=v_1y_1+\cdots+v_my_m$. Let us denote the kernel of this map by $W$. It is the \emph{module of relations}; its elements are the relation vectors.
+
+We repeat the procedure, choosing a set of generators $\bv C=(w_1,\dots,w_m)$ for $W$, and we use these generators to define a surjective map $R^n\to W$. But here the generators $w_j$ are elements of $R^m$. They are column vectors. We assemble the coordinate vectors $A_j$ of $w_j$ into an $m\x n$ matrix
+\[A=\mat{\mid&&\mid\\A_1&\cdots&A_m\\\mid&&\mid}.\tag{14.5.5}\]
+% Source PDF 437
+\origpage{425}%
+Then multiplication by $A$ defines a map
+\[R^n\xrightarrow{\ A\ }R^m\]
+that sends $e_j\squig A_j=w_j$. It is the composition of the map $R^n\to W$ with the inclusion $W\subset R^m$. By construction, $W$ is its image, and we denote it by $AR^n$.
+
+Since the map $R^m\to V$ is surjective, the First Isomorphism Theorem tells us that $V$ is isomorphic to $R^m/W=R^m/AR^n$. Therefore the module $V$ is presented by the matrix $A$. Thus the presentation matrix $A$ for a module $V$ is determined by
+\tagline{14.5.6}
+\begin{bullets}
+\item a set of generators for $V$, and
+\item a set of generators for the module of relations $W$.
+\end{bullets}
+Unless the set of generators forms a basis of $V$, in which case $A$ is empty, the number of generators will be equal to the number of rows of $A$.
+
+\medskip
+This construction depends on two assumptions: We must assume that our module $V$ has a finite set of generators. Fair enough: We can't expect to describe a module that is too big, such as an infinite dimensional vector space, in this way. We must also assume that the module $W$ of relations has a finite set of generators. This is a less desireable assumption because $W$ is not given; it is an auxiliary module that was obtained in the course of the construction. We need to examine this point more closely, and we do this in the next section (see (14.6.5)). But except for this point, we can now speak of generators and relations for a finitely generated $R$-module $V$.
+
+\medskip
+Since the presentation matrix depends on the choices (14.5.6), many matrices present the same module, or isomorphic modules. Here are some rules for manipulating a matrix $A$ without changing the isomorphism class of the module it presents:
+
+\begin{proposition}{14.5.7}
+Let $A$ be an $m\x n$ presentation matrix for a module $V$. The following matrices $A'$ present the same module $V$:
+\begin{parts}[label=\textbf{(\roman*)}]
+\item $A'=Q\inv A$, with $Q$ in $GL_m(R)$;
+\item $A'=AP$, with $P$ in $GL_n(R)$;
+\item $A'$ is obtained by deleting a column of zeros;
+\item the $j$th column of $A$ is $e_i$, and $A'$ is obtained from $A$ by deleting (\emph{row $i$}) and (\emph{column $j$}).
+\end{parts}
+\end{proposition}
+
+\noindent The operations \pt{iii} and \pt{iv} can also be done in reverse. One can add a column of zeros, or one can add a new row and column with 1 as their common entry, all other entries being zero.
+
+\begin{proof}
+We refer to the map $R^n\xrightarrow{\,A\,}R^m$ defined by the matrix.
+\begin{parts}[label=\textbf{(\roman*)}]
+\item The change of $A$ to $Q\inv A$ corresponds to a change of basis in $R^m$.
+\item The change of $A$ to $AP$ corresponds to a change of basis in $R^n$.
+\item A column of zeros corresponds to the trivial relation, which can be omitted.
+\item A column of $A$ equal to $e_i$ corresponds to the relation $v_i=0$. The zero element is useless as a generator, and its appearance in any other relation is irrelevant. So we may delete $v_i$ from the generating set and from the relations. Doing so changes the matrix $A$ by deleting the $i$th row and $j$th column. \qedhere
+\end{parts}
+\end{proof}
+% Source PDF 438
+\origpage{426}%
+
+It may be possible to simplify a matrix quite a lot by these rules. For instance, our original example of the integer matrix (14.5.4) reduces as follows:
+\begin{gather*}
+A=\mat{3&8&7&9\\2&4&6&6\\1&2&2&1}\to\mat{0&2&1&6\\0&0&2&4\\1&2&2&1}\to\mat{2&1&6\\0&2&4}\to\mat{2&1&6\\-4&0&-8}\to\\[4pt]
+\to[\,-4\ \ -8\,]\to[\,4\ \ 8\,]\to[\,4\ \ 0\,]\to[4].
+\end{gather*}
+Thus $A$ presents the abelian group $\Z/4\Z$.
+
+By definition, an $m\x n$ matrix presents a module by means of $m$ generators and $n$ relations. But as we see from this example, the numbers $m$ and $n$ depend on choices; they are not uniquely determined by the module.
+
+Another example: The $2\x1$ matrix $\smat{4\\0}$ presents an abelian group $V$ by means of two generators $(v_1,v_2)$ and one relation $4v_1=0$. We can't simplify this matrix. The abelian group that it presents is the direct sum $\Z/4\Z\oplus\Z$ of a cyclic group of order four and an infinite cyclic group (see Section 14.7). On the other hand, as we saw above, the matrix $[\,4\ \ 0\,]$ presents a group with one generator $v_1$ and two relations, the second of which is the trivial relation. It is a cyclic group of order 4.
+
+\section{Noetherian Rings}
+
+In this section we discuss finite generation of the module of relations. For modules over a nasty ring, the module of relations needn't be finitely generated, though $V$ is. Fortunately this doesn't occur with the rings we have been studying, as we show here.
+
+\begin{proposition}{14.6.1}
+The following conditions on an $R$-module $V$ are equivalent:
+\begin{parts}[label=\textbf{(\roman*)}]
+\item Every submodule of $V$ is finitely generated;
+\item \emph{ascending chain condition}: There is no infinite strictly increasing chain $W_1<W_2<\cdots$ of submodules of $V$.
+\end{parts}
+\end{proposition}
+
+\begin{proof}
+Assume that $V$ satisfies the ascending chain condition, and let $W$ be a submodule of $V$. We select a set of generators of $W$ in the following way: If $W=0$, then $W$ is generated by the empty set. If not, we start with a nonzero element $w_1$ of $W$, and we let $W_1$ be the span of $(w_1)$. If $W_1=W$ we stop. If not, we choose an element $w_2$ of $W$ not in $W_1$, and we let $W_2$ be the span of $(w_1,w_2)$. Then $W_1<W_2$. If $W_2<W$, we choose an element $w_3$ not in $W_2$, etc. In this way we obtain a strictly increasing chain $W_1<W_2<\cdots$ of submodules of $W$. Since $V$ satisfies the ascending chain condition, this chain cannot be continued indefinitely. Therefore some $W_k$ is equal to $W$, and then $(w_1,\dots,w_k)$ generates $W$.
+
+The proof of the converse is similar to the proof of Proposition 12.2.13, which states that factoring terminates in a domain if and only if it has no strictly increasing chain of principal ideals. Assume that every submodule of $V$ is finitely generated, and let $W_1\subset W_2\subset\dots$ be an infinite weakly increasing chain of submodules of $V$. We show that this chain is not strictly increasing. Let $U$ denote the union of these submodules. Then $U$ is a submodule of $V$. The proof is the same as the one given for ideals (12.2.15). So $U$ is finitely generated. Let $(u_1,\dots,u_r)$ be a set of generators for $U$. Each $u_\nu$ is in one of the modules $W_i$ and since the
+% Source PDF 439
+\origpage{427}%
+chain is increasing, there is an $i$ such that $W_i$ contains all of the elements $u_1,\dots,u_r$. Then $W_i$ contains the module $U$ generated by $(u_1,\dots,u_k)$: $U\subset W_i\subset W_{i+1}\subset U$. This shows that $U=W_i=W_{i+1}=U$, and that the chain is not strictly increasing.
+\end{proof}
+
+\begin{definition}{14.6.2}
+A ring $R$ is \emph{noetherian} if every ideal of $R$ is finitely generated.
+\end{definition}
+
+\begin{corollary}{14.6.3}
+A ring is noetherian if and only if it satisfies the ascending chain condition: There is no infinite strictly increasing chain $I_1<I_2<\cdots$ of ideals of $R$. \qed
+\end{corollary}
+
+Principal ideal domains are noetherian because every ideal in such a ring is generated by one element. So the rings $\Z$, $\Z[i]$, and $F[x]$, with $F$ a field, are noetherian.
+
+\begin{corollary}{14.6.4}
+Let $R$ be a noetherian ring. Every proper ideal $I$ of $R$ is contained in a maximal ideal.
+\end{corollary}
+
+\begin{proof}
+If $I$ is not maximal itself, then it is properly contained in a proper ideal $I_2$, and if $I_2$ is not maximal, it is properly contained in a proper ideal $I_3$, and so on. By the ascending chain condition (14.6.1), the chain $I<I_2<I_3\cdots$ must be finite. Therefore $I_k$ is maximal for some $k$.
+\end{proof}
+
+\noindent The relevance of the concept of a noetherian ring to the problem of finite generation of a submodule is shown by the following theorem:
+
+\begin{theorem}{14.6.5}
+Let $R$ be a noetherian ring. Every submodule of a finitely generated $R$-module $V$ is finitely generated.
+\end{theorem}
+
+\begin{proof}
+\emph{Case 1}: $V=R^m$. We use induction on $m$. A submodule of $R^1$ is an ideal of $R$ (14.1.3). Since $R$ is noetherian, the theorem is true when $m=1$. Suppose that $m>1$. We consider the projection
+\[\pi:R^m\to R^{m-1}\]
+given by dropping the last entry: $\pi(a_1,\dots,a_m)=(a_1,\dots,a_{m-1})$. Its kernel is the set of vectors of $R^m$ whose first $m-1$ coordinates are zero. Let $W$ be a submodule of $R^m$, and let $\ph:W\to R^{m-1}$ be the restriction of $\pi$ to $W$. The image $\ph(W)$ is a submodule of $R^{m-1}$. It is finitely generated by induction. Also, $\ker\ph=(W\cap\ker\pi)$ is a submodule of $\ker\pi$, which is a module isomorphic to $R^1$. So $\ker\ph$ is finitely generated. Lemma 14.6.6 shows that $W$ is finitely generated.
+
+\smallskip\noindent
+\emph{Case 2}: The general case. Let $V$ be a finitely generated $R$-module. Then there is a surjective map $\ph:R^m\to V$ from a free module to $V$. Given a submodule $W$ of $V$, the Correspondence Theorem tells us that $U=\ph\inv(W)$ is a submodule of the module $R^m$, so it is finitely generated, and $W=\ph(U)$. Therefore $W$ is finitely generated (14.6.6)\pt{a}.
+\end{proof}
+
+\begin{lemma}{14.6.6}
+Let $\ph:V\to V'$ be a homomorphism of $R$-modules.
+\begin{parts}
+\item If $V$ is finitely generated and $\ph$ is surjective, then $V'$ is finitely generated.
+\item If the kernel and the image of $\ph$ are finitely generated, then $V$ is finitely generated.
+% Source PDF 440
+\origpage{428}%
+\item Let $W$ be a submodule of an $R$-module $V$. If both $W$ and $\bb V=V/W$ are finitely generated, then $V$ is finitely generated. If $V$ is finitely generated, so is $\bb V$.
+\end{parts}
+\end{lemma}
+
+\begin{proof}
+\pt{a} Suppose that $\ph$ is surjective and let $(v_1,\dots,v_n)$ be a set of generators for $V$. The set $(v_1',\dots,v_n')$, with $v_i'=\ph(v_i)$, generates $V'$.
+
+\smallskip\noindent
+\pt{b} We follow the proof of the dimension formula for linear transformations (4.1.5). We choose a set of generators $(u_1,\dots,u_k)$ for the kernel and a set of generators $(v_1',\dots,v_m')$ for the image. We also choose elements $v_i$ of $V$ such that $\ph(v_i)=v_i'$, and we show that the set $(u_1,\dots,u_k;v_1,\dots,v_m)$ generates $V$. Let $v$ be any element of $V$. Then $\ph(v)$ is a linear combination of $(v_1',\dots,v_m')$, say $\ph(v)=a_1v_1'+\cdots+a_mv_m'$. Let $x=a_1v_1+\cdots+a_mv_m$. Then $\ph(x)=\ph(v)$, hence $v-x$ is in the kernel of $\ph$. So $v-x$ is a linear combination of $(u_1,\dots,u_k)$, say $v-x=b_1u_1+\cdots+b_ku_k$, and
+\[v=a_1v_1+\cdots+a_mv_m+b_1u_1+\cdots+b_ku_k.\]
+Since $v$ was arbitrary, the set $(u_1,\dots,u_k;v_1,\dots,v_m)$ generates.
+
+\smallskip\noindent
+\pt{c} This follows from \pt{b} and \pt{a} when we replace $\ph$ by the canonical homomorphism $\pi:V\to\bb V$.
+\end{proof}
+
+\noindent This theorem completes the proof of Theorem 14.4.11.
+
+Since principal ideal domains are noetherian, submodules of finitely generated modules over these rings are finitely generated. In fact, most of the rings that we have been studying are noetherian. This follows from another of Hilbert's theorems:
+
+\begin{theorem}{14.6.7}[Hilbert Basis Theorem.]
+Let $R$ be a noetherian ring. The polynomial ring $R[x]$ is noetherian.
+\end{theorem}
+
+\noindent The proof of this theorem is below. It shows by induction that the polynomial ring $R[x_1,\dots,x_n]$ in several variables over a noetherian ring $R$ is noetherian. Therefore the rings $\Z[x_1,\dots,x_n]$ and $F[x_1,\dots,x_n]$, with $F$ a field, are noetherian. Also, quotients of noetherian rings are noetherian:
+
+\begin{proposition}{14.6.8}
+Let $R$ be a noetherian ring, and let $I$ be an ideal of $R$. Any ring that is isomorphic to the quotient ring $\bb R=R/I$ is noetherian.
+\end{proposition}
+
+\begin{proof}
+Let $\bb J$ be an ideal of $\bb R$, and let $\pi:R\to\bb R$ be the canonical map. Let $J=\pi\inv(\bb J)$ be the corresponding ideal of $R$. Since $R$ is noetherian, $J$ is finitely generated, and it follows that $\bb J$ is finitely generated (14.6.6)\pt{a}.
+\end{proof}
+
+\begin{corollary}{14.6.9}
+Let $P$ be a polynomial ring in a finite number of variables over the integers or over a field. Any ring $R$ that is isomorphic to a quotient ring $P/I$ is noetherian. \qed
+\end{corollary}
+
+We turn to the proof of the Hilbert Basis Theorem now.
+
+\begin{lemma}{14.6.10}
+Let $R$ be a ring and let $I$ be an ideal of the polynomial ring $R[x]$. The set $A$ whose elements are the leading coefficients of the nonzero polynomials in $I$, together with the zero element of $R$, is an ideal of $R$, the \emph{ideal of leading coefficients}.
+\end{lemma}
+% Source PDF 441
+\origpage{429}%
+
+\begin{proof}
+We must show that if $\alpha$ and $\beta$ are in $A$, then $\alpha+\beta$ and $r\alpha$ are also in $A$. If any one of the three elements $\alpha$, $\beta$, or $\alpha+\beta$ is zero, then $\alpha+\beta$ is in $A$, so we may assume that these elements are not zero. Then $\alpha$ is the leading coefficient of an element $f$ of $I$, and $\beta$ is the leading coefficient of an element $g$ of $I$. We multiply $f$ or $g$ by a suitable power of $x$ so that their degrees become equal. The polynomial we get is also in $I$. Then $\alpha+\beta$ is the leading coefficient of $f+g$. Since $I$ is an ideal, $f+g$ is in $I$ and $\alpha+\beta$ is in $A$. The proof that $r\alpha$ is in $A$ is similar.
+\end{proof}
+
+\begin{proof}[Proof of the Hilbert Basis Theorem]
+We suppose that $R$ is a noetherian ring, and we let $I$ be an ideal in the polynomial ring $R[x]$. We must show that there is a finite subset $S$ of $I$ that generates this ideal -- a subset such that every element of $I$ can be expressed as a linear combination of its elements, with polynomial coefficients.
+
+Let $A$ be the ideal of leading coefficients of $I$. Since $R$ is noetherian, $A$ has a finite set of generators, say $(\alpha_1,\dots,\alpha_k)$. We choose for each $i=1,\dots,k$ a polynomial $f_i$ in $I$ with leading coefficient $\alpha_i$, and we multiply these polynomials by powers of $x$ as necessary, so that their degrees become equal, say to $n$.
+
+Next, let $P$ denote the set consisting of the polynomials in $R[x]$ of degree less than $n$, together with 0. This is a free $R$-module with basis $(1,x,\dots,x^{n-1})$. The subset $P\cap I$, which consists of the polynomials of degree less than $n$ that are in $I$ together with zero, is an $R$-submodule of $P$. Let's call this submodule $W$. Since $P$ is a finitely generated $R$-module and since $R$ is noetherian, $W$ is a finitely generated $R$-module. We choose generators $(h_1,\dots,h_\ell)$ for $W$. Every polynomial in $I$ of degree less than $n$ is a linear combination of $(h_1,\dots,h_\ell)$, with coefficients in $R$.
+
+We show now that the set $(f_1,\dots,f_k;h_1,\dots,h_\ell)$ generates the ideal $I$. We use induction on the degree $d$ of $g$.
+
+\smallskip\noindent
+\emph{Case 1}: $d<n$. In this case, $g$ is an element of $W$, so it is a linear combination of $(h_1,\dots,h_\ell)$ with coefficients in $R$. We don't need polynomial coefficients here.
+
+\smallskip\noindent
+\emph{Case 2}: $d\ge n$. Let $\beta$ be the leading coefficient of $g$, so $g=\beta x^d+(\textit{lower degree terms})$. Then $\beta$ is an element of the ideal $A$ of leading coefficients, so it is a linear combination $\beta=r_1\alpha_1+\cdots+r_k\alpha_k$ of the leading coefficients $\alpha_i$ of $f_i$, with coefficients in $R$. The polynomial
+\[q=\sum r_ix^{d-n}f_i\]
+is in the ideal generated by $(f_1,\dots,f_k)$. It has degree $d$, and its leading coefficient is $\beta$. Therefore the degree of $g-q$ is less than $d$. By induction, $g-q$ is a polynomial combination of $(f_1,\dots,f_k;h_1,\dots,h_\ell)$. Then $g=q+(g-q)$ is also such a combination.
+\end{proof}
+
+\section{Structure of Abelian Groups}
+
+The Structure Theorem for abelian groups, which is below, asserts that a finite abelian group $V$ is a direct sum of cyclic groups. The work of the proof has been done. We know that there exists a diagonal presentation matrix for $V$. What remains to do is to interpret the meaning of this matrix for the group.
+
+The definition of a direct sum of modules is the same as that of a direct sum of vector spaces.
+% Source PDF 442
+\origpage{430}%
+
+\bul Let $W_1,\dots,W_k$ be submodules of an $R$-module $V$. Their \emph{sum} is the submodule that they generate. It consists of all elements that are sums:
+\[W_1+\cdots+W_k=\{v\in V\mid v=w_1+\cdots+w_k,\text{ with $w_i$ in $W_i$}\}.\tag{14.7.1}\]
+We say that $V$ is the \emph{direct sum} of the submodules $W_1,\dots,W_k$, and we write $V=W_1\oplus\cdots\oplus W_k$, if
+\tagline{14.7.2}
+\begin{bullets}
+\item they \emph{generate}: $V=W_1+\cdots+W_k$, and
+\item they are \emph{independent}: If $w_1+\cdots+w_k=0$, with $w_i$ in $W_i$, then $w_i=0$ for all $i$.
+\end{bullets}
+
+\medskip\noindent
+Thus $V$ is the direct sum of the submodules $W_i$ if every element $v$ in $V$ can be written uniquely in the form $v=w_1+\cdots+w_k$, with $w_i$ in $W_i$. As is true for vector spaces, a module $V$ is the direct sum $W_1\oplus W_2$ of two submodules $W_1$ and $W_2$ if and only if $W_1+W_2=V$ and $W_1\cap W_2=0$ (see (3.6.6)).
+
+\medskip
+The same definitions are used for abelian groups. An abelian group $V$ is the direct sum $W_1\oplus\cdots\oplus W_k$ of the subgroups $W_1,\dots,W_k$ if:
+\begin{bullets}
+\item Every element $v$ of $V$ can be written as a sum $v=w_1+\cdots+w_k$ with $w_i$ in $W_i$, i.e., $V=W_1+\cdots+W_k$.
+\item If a sum $w_1+\cdots+w_k$, with $w_i$ in $W_i$ is zero, then $w_i=0$ for all $i$.
+\end{bullets}
+
+\begin{theorem}{14.7.3}[Structure Theorem for Abelian Groups.]
+A finitely generated abelian group $V$ is a direct sum of cyclic subgroups $C_{d_1},\dots,C_{d_k}$ and a free abelian group $L$:
+\[V=C_{d_1}\oplus\cdots\oplus C_{d_k}\oplus L,\]
+where the order $d_i$ of $C_{d_i}$ is greater than 1, and $d_i$ divides $d_{i+1}$ for $i=1,\dots,k-1$.
+\end{theorem}
+
+\begin{proof}[Proof of the Structure Theorem]
+We choose a presentation matrix $A$ for $V$, determined by a set of generators and a complete set of relations. We can do this because $V$ is finitely generated and because $\Z$ is a Noetherian ring. After a suitable change of generators and relations, $A$ will have the diagonal form given in Theorem 14.4.6. We may eliminate any diagonal entry that is equal to 1, and any column of zeros (see (14.5.7)). The matrix $A$ will then have the shape
+\[A=\left[\begin{array}{@{\,}ccc@{\,}}d_1&&\\&\ddots&\\&&d_k\\ \hline &0&\end{array}\right]\tag{14.7.4}\]
+with $d_1>1$ and $d_1|d_2|\cdots|d_k$. It will be an $m\x k$ matrix, $0\le k\le m$. The meaning of this for our abelian group is that $V$ is generated by a set of $m$ elements $\B=(v_1,\dots,v_m)$, and that
+\[d_1v_1=0,\ \dots,\ d_kv_k=0\tag{14.7.5}\]
+forms a complete set of relations among these generators.
+% Source PDF 443
+\origpage{431}%
+
+Let $C_j$ denote the cyclic subgroup generated by $v_j$, for $j=1,\dots,m$. For $j\le k$, $C_j$ is cyclic of order $d_j$, and for $j>k$, $C_j$ is infinite cyclic. We show that $V$ is the direct sum of these cyclic groups. Since $\B$ generates, $V=C_1+\cdots+C_m$. Suppose given a relation $w_1+\cdots+w_m=0$ with $w_j$ in $C_j$. Since $v_j$ generates $C_j$, $w_j=v_jy_j$ for some integer $y_j$. The relation is $\B Y=v_1y_1+\cdots+v_my_m=0$. Since the columns of $A$ form a complete set of relations, $Y=AX$ for some integer vector $X$, which means that $y_j$ is a multiple of $d_j$ if $j\le k$ and $y_j=0$ if $j>k$. Since $v_jd_j=0$ if $j\le k$, $w_j=0$ if $j\le k$. The relation is trivial, so the cyclic groups $C_j$ are independent. The direct sum of the infinite cyclic groups $C_j$ with $j>k$ is the free abelian group $L$.
+\end{proof}
+
+\noindent A finite abelian group is finitely generated, so as stated above, the Structure Theorem decomposes a finite abelian group into a direct sum of finite cyclic groups, in which the order of each summand divides the next. The free summand will be zero.
+
+\medskip
+It is sometimes convenient to decompose the cyclic groups further, into cyclic groups of prime power order. This decomposition is based on Proposition 2.11.3: If $a$ and $b$ are relatively prime integers, the cyclic group $C_{ab}$ of order $ab$ is isomorphic to the direct sum $C_a\oplus C_b$ of cyclic subgroups of orders $a$ and $b$. Combining this with the Structure Theorem yields the following:
+
+\begin{corollary}{14.7.6}[Structure Theorem (Alternate Form).]
+Every finite abelian group is a direct sum of cyclic groups of prime power orders. \qed
+\end{corollary}
+
+It is also true that the orders of the cyclic subgroups that occur are uniquely determined by the group. If the order of $V$ is a product of distinct primes, there is no problem. For example, if the order is 30, then $V$ must be isomorphic to $C_2\oplus C_3\oplus C_5$ and to $C_{30}$. But is $C_2\oplus C_2\oplus C_4$ isomorphic to $C_4\oplus C_4$? It isn't difficult to show that it is not, by counting elements of orders 1 or 2. The group $C_4\oplus C_4$ contains four such elements, while $C_2\oplus C_2\oplus C_4$ contains eight of them. This counting method always works.
+
+\begin{theorem}{14.7.7}[Uniqueness for the Structure Theorem.]
+Suppose that a finite abelian group $V$ is a direct sum of cyclic groups of prime power orders $d_j=p_j^{r_j}$. The integers $d_j$ are uniquely determined by the group $V$.
+\end{theorem}
+
+\begin{proof}
+Let $p$ be one of the primes that appear in the direct sum decomposition of $V$, and let $c_i$ denote the number of cyclic groups of order $p^i$ in the decomposition. The set of elements whose orders divide $p^i$ is a subgroup of $V$ whose order is a power of $p$, say $p^{\ell_i}$. Let $k$ be the largest index such that $c_k>0$. Then
+\[\begin{array}{@{}r@{\;}l@{}}
+\ell_1&=c_1+\phantom{2}c_2+\phantom{2}c_3+\cdots+\phantom{2}c_k\\
+\ell_2&=c_1+2c_2+2c_3+\cdots+2c_k,\\
+\ell_3&=c_1+2c_2+3c_3+\cdots+3c_k\\
+&\quad\ \cdots\\
+\ell_k&=c_1+2c_2+3c_3+\cdots+kc_k.
+\end{array}\]
+The exponents $\ell_i$ determine the integers $c_i$.
+\end{proof}
+% Source PDF 444
+\origpage{432}%
+\noindent The integers $d_i$ are also uniquely determined when they are chosen, as in Theorem 14.7.3, so that $d_1|\cdots|d_k$.
+
+\section{Application to Linear Operators}
+
+The classification of abelian groups has an analogue for the polynomial ring $R=F[t]$ in one variable over a field $F$. Theorem 14.4.6 about diagonalizing integer matrices carries over because the key ingredient in the proof of Theorem 14.4.6, the division algorithm, is available in $F[t]$. And since the polynomial ring is noetherian, any finitely generated $R$-module $V$ has a presentation matrix (14.2.7).
+
+\begin{theorem}{14.8.1}
+Let $R=F[t]$ be a polynomial ring in one variable over a field $F$ and let $A$ be an $m\x n$ $R$-matrix. There are products $Q$ and $P$ of elementary $R$-matrices such that $A'=Q\inv AP$ is diagonal, each nonzero diagonal entry $d_i$ of $A'$ is a monic polynomial, and $d_1\mid d_2\mid\dots\mid d_k$. \qed
+\end{theorem}
+
+\begin{example}{14.8.2}
+Diagonalization of a matrix of polynomials:
+\begin{gather*}
+A=\mat{t^2-3t+1&t-2\\(t-1)^3&t^2-3t+2}\xrightarrow{\text{row}}\mat{t^2-3t+1&t-2\\t^2-t&0}\xrightarrow{\text{col}}\\[4pt]
+\xrightarrow{\text{col}}\mat{-1&t-2\\t^2-t&0}\xrightarrow{\text{col}}\mat{-1&0\\t^2-t&t^3-3t+2t}\xrightarrow{\text{row}}\mat{1&0\\0&t^3-3t^2+2t}.
+\end{gather*}
+\rem{Note} It is not surprising that we ended up with 1 in the upper left corner in this example. This will happen whenever the greatest common divisor of the matrix entries is 1. \qed
+\end{example}
+
+As is true for the ring of integers, Theorem 14.8.1 provides us with a method to determine the polynomial solutions of a system $AX=B$, when the entries of $A$ and $B$ are polynomial matrices (see Proposition 14.4.9).
+
+\medskip
+We extend the structure theorem to polynomial rings next. To carry along the analogy with abelian groups, we define a \emph{cyclic $R$-module} $C$, where $R$ is any ring, to be a module that is generated by a single element $v$. Then there is a surjective homomorphism $\ph:R\to C$ that sends $r\squig rv$. The kernel of $\ph$, the module of relations, is a submodule of $R$, an ideal $I$. By the First Isomorphism Theorem, $C$ is isomorphic to the $R$-module $R/I$.
+
+When $R=F[t]$, the ideal $I$ will be principal, and $C$ will be isomorphic to $R/(d)$ for some polynomial $d$. The module of relations will be generated by a single element.
+
+\begin{theorem}{14.8.3}[Structure Theorem for Modules over Polynomial Rings.]
+Let $R=F[t]$ be the ring of polynomials in one variable with coefficients in a field $F$.
+\begin{parts}
+\item Let $V$ be a finitely generated module over $R$. Then $V$ is a direct sum of cyclic modules $C_1,C_2,\dots,C_k$ and a free module $L$, where $C_i$ is isomorphic to $R/(d_i)$, the elements $d_1,\dots,d_k$ are monic polynomials of positive degree, and $d_1\mid d_2\mid\dots\mid d_k$.
+\item The same assertion as \pt{a}, except that the condition that $d_i$ divides $d_{i+1}$ is replaced by: Each $d_i$ is a power of a monic irreducible polynomial. \qed
+\end{parts}
+\end{theorem}
+% Source PDF 445
+\origpage{433}%
+\noindent It is also true that the prime powers occurring in \pt{b} are unique, but we won't take the time to prove this.
+
+\medskip
+For example, let $R=\R[t]$, and the \emph{$R$-module} $V$ presented by the matrix $A$ of Example 14.8.2. It is also presented by the diagonal matrix
+\[A'=\mat{1&0\\0&t^3-3t^2+2t}.\]
+and we can drop the first row and column from this matrix (14.5.7). So $V$ is presented by the $1\x1$ matrix $[g]$, where $g(t)=t^3-3t^2+2t=t(t-1)(t-2)$. This means that $V$ is a cyclic module, isomorphic to $C=R/(g)$. Since $g$ has three relatively prime factors, $V$ can be further decomposed. It is isomorphic to a direct sum of cyclic $R$-modules:
+\[R/(g)\approx\big(R/(t)\big)\oplus\big(R/(t-1)\big)\oplus\big(R/(t-2)\big).\tag{14.8.4}\]
+
+We now apply the theory we have developed to study linear operators on vector spaces over a field. This application provides a good example of how abstraction can lead to new insights. The method developed for abelian groups is extended formally to modules over polynomial rings, and is then applied in a concrete new situation. This was not the historical development. The theories for abelian groups and for linear operators were developed independently and were tied together later. But it is striking that the two cases, abelian groups and linear operators, can end up looking so different when the same theory is applied to them.
+
+The key observation that allows us to proceed is that if we are given a linear operator
+\[T:V\to V\tag{14.8.5}\]
+on a vector space over a field $F$, we can use this operator to make $V$ into a module over the polynomial ring $F[t]$. To do so, we must define multiplication of a vector $v$ by a polynomial $f(t)=a_nt^n+\cdots+a_1t+a_0$. We set
+\[f(t)v=a_nT^n(v)+a_{n-1}T^{n-1}(v)+\cdots+a_1T(v)+a_0v\tag{14.8.6}\]
+The right side could also be written as $[f(T)](v)$, where $f(T)$ denotes the linear operator $a_nT^n+a_{n-1}T^{n-1}+\cdots+a_1T+a_0I$. (The brackets have been added to make it clear that it is the operator $f(T)$ that acts on $v$.) With this notation, we obtain the formulas
+\[tv=T(v)\quad\text{and}\quad f(t)v=[f(T)](v).\tag{14.8.7}\]
+The fact that rule (14.8.6) makes $V$ into an $F[t]$-module is easy to verify, and the formulas (14.8.7) may appear tautological. They raise the question of why we need a new symbol $t$. But $f(t)$ is a polynomial, while $f(T)$ is a linear operator.
+
+Conversely, if $V$ is an $F[t]$-module, scalar multiplication of elements of $V$ by a polynomial is defined. In particular, we are given a rule for multiplying by the constant polynomials, the elements of $F$. If we keep the rule for multiplying by constants but forget
+% Source PDF 446
+\origpage{434}%
+for the moment about multiplication by nonconstant polynomials, then the axioms for a module show that $V$ becomes a vector space over $F$ (14.1.1). Next, we can multiply elements of $V$ by the polynomial $t$. Let us denote the operation of multiplication by $t$ on $V$ as $T$. So $T$ is the map
+\[V\xrightarrow{\ T\ }V,\quad\text{defined by}\quad T(v)=tv.\tag{14.8.8}\]
+This map is a linear operator when $V$ is considered as a vector space over $F$. By the distributive law, $t(v+v')=tv+tv'$, therefore $T(v+v')=T(v)+T(v')$. If $c$ is a scalar, then $tcv=ctv$, and therefore $T(cv)=cT(v)$. So an $F[t]$-module $V$ provides us with a linear operator on a vector space. The rules we have described, going from linear operators to modules and back, are inverse operations.
+\[\begin{array}{c}\text{Linear operator on an $F$-vector space and}\\\text{$F[t]$-module are equivalent concepts.}\end{array}\tag{14.8.9}\]
+
+We will want to apply this observation to finite-dimensional vector spaces, but we note in passing the linear operator that corresponds to the free $F[t]$-module of rank 1. When $F[t]$ is considered as a vector space over $F$, the monomials $(1,t,t^2,\dots)$ form a basis, and we can use this basis to identify $F[t]$ with the infinite-dimensional space $Z$, the space of infinite row vectors $(a_0,a_1,a_2,\dots)$ with finitely many entries different from zero that was defined in (3.7.2). Multiplication by $t$ on $F[t]$ corresponds to the \emph{shift operator} $T$:
+\[(a_0,a_1,a_2,\dots)\squig(0,a_0,a_1,a_2,\dots).\]
+The shift operator on the space $Z$ corresponds to the free $F[t]$-module of rank 1.
+
+We now begin our application to linear operators. Given a linear operator $T$ on a vector space $V$ over $F$, we may also view $V$ as an $F[t]$-module. We suppose that $V$ is finite-dimensional as a vector space, say of dimension $n$. Then it is finitely generated as a module, and it has a presentation matrix. There is some danger of confusion here, because there are two matrices around: the presentation matrix for the module $V$, and the matrix of the linear operator $T$. The presentation matrix is an $r\x s$ matrix with polynomial entries, where $r$ is the number of chosen generators for the module and $s$ is the number of relations. The matrix of the linear operator is an $n\x n$ matrix whose entries are scalars, where $n$ is the dimension of $V$. Both matrices contain the information needed to describe the module and the linear operator.
+
+Regarding $V$ as an $F[t]$-module, we can apply Theorem 14.8.3 to conclude that $V$ is a direct sum of cyclic submodules, say
+\[V=W_1\oplus\cdots\oplus W_k,\]
+where $W_i$ is isomorphic to $F[t]/(f_i)$, $f_i$ being a monic polynomial in $F[t]$. When $V$ is finite-dimensional, the free summand is zero.
+
+To interpret the meaning of the direct sum decomposition for the linear operator $T$, we choose bases $\B_i$ for the subspaces $W_i$. Then with respect to the basis $\B=(\B_1,\dots,\B_k)$, the matrix of $T$ has a block form (4.4.4), where the blocks are the matrices of $T$ restricted to the invariant subspaces $W_i$. Perhaps it will be enough to examine the operator that corresponds to a cyclic module.
+% Source PDF 447
+\origpage{435}%
+
+Let $W$ be a cyclic $F[t]$-module, generated as a module by a single element that we label as $w_0$. Since every ideal of $F[t]$ is principal, $W$ will be isomorphic to $F[t]/(f)$, where $f=t^n+a_{n-1}t^{n-1}+\cdots+a_1t+a_0$ is a monic polynomial in $F[t]$. The isomorphism $F[t]/(f)\to W$ will send $1\squig w_0$. The set $(1,t,\dots,t^{n-1})$ is a basis of $F[t]/(f)$ (11.5.5), so the set $(w_0,tw_0,t^2w_0,\dots t^{n-1}w_0)$ is a basis of $W$ as vector space.
+
+The corresponding linear operator $T:W\to W$ is multiplication by $t$. Written in terms of $T$, the basis of $W$ is $(w_0,w_1,\dots w_{n-1})$, with $w_j=T^jw_0$. Then
+\begin{gather*}
+T(w_0)=w_1,\quad T(w_1)=w_2\ ,\dots,\quad T(w_{n-2})=w_{n-1},\ \text{ and}\\[2pt]
+\begin{aligned}
+[f(T)]w_0&=T^nw_0+a_{n-1}T^{n-1}w_0+\cdots+a_1Tw_0+a_0w_0=0.\\
+&=Tw_{n-1}+a_{n-1}w_{n-1}+\cdots+a_1w_1+a_0w_0=0.
+\end{aligned}
+\end{gather*}
+This determines the matrix of $T$. It has the form illustrated below for small values of $n$:
+\[[-a_0],\ \mat{0&-a_0\\1&-a_1},\ \mat{0&0&-a_0\\1&0&-a_1\\0&1&-a_2},\dots,\tag{14.8.10}\]
+The characteristic polynomial of this matrix is $f(t)$.
+
+\begin{theorem}{14.8.11}
+Let $T$ be a linear operator on a finite-dimensional vector space $V$ over a field $F$. There is a basis for $V$ with respect to which the matrix of $T$ is made up of blocks of the type shown above. \qed
+\end{theorem}
+
+\noindent This form for the matrix of a linear operator is called a \emph{rational canonical form}. It is the best available for an arbitrary field.
+
+\begin{example}{14.8.12}
+Let $F=\R$. The matrix $A$ shown below is in rational canonical form. Its characteristic polynomial is $t^3-1$. Since this is a product of relatively prime polynomials: $t^3-1=(t-1)(t^2+t+1)$, the cyclic $\R[t]$-module that it presents is a direct sum of cyclic modules. The matrix $A'$ is another rational canonical form that describes the same module. Over the complex numbers, $A$ is diagonalizable. Its diagonal form is $A''$, where $\omega=e^{2\pi i/3}$.
+\[A=\mat{0&0&1\\1&0&0\\0&1&0},\ A'=\amat{c|cc}{1&&\\ \hline &0&-1\\&1&-1},\ A''=\mat{1&&\\&\omega&\\&&\omega^2}\tag{14.8.13}\]
+\null\hfill\qed
+\end{example}
+
+Various relations between properties of an $F[t]$-module and the corresponding linear operator are summed up in the table below.
+\[\begin{array}{l@{\quad}l}
+\text{\textbf{$F[t]$-module}}&\text{\textbf{Linear operator} $T$}\\
+\text{multiplication by $t$}&\text{operation of $T$}\\
+\text{free module of rank 1}&\text{shift operator}\\
+\text{submodule}&\text{$T$-invariant subspace}\\
+\text{direct sum of submodules}&\text{direct sum of $T$-invariant subspaces}\\
+\text{cyclic module generated by $w$}&\text{subspace spanned by }w,T(w),T^2(w),\dots
+\end{array}\tag{14.8.14}\]
+% Source PDF 448
+\origpage{436}%
+
+\section{Polynomial Rings in Several Variables}
+
+Modules over a ring become increasingly complicated with increasing complication of the ring, and it can be difficult to determine whether or not an explicitly presented module is free. In this section we describe, without proof, a theorem that characterizes free modules over polynomial rings in several variables. This theorem was proved by Quillen and Suslin in 1976.
+
+Let $R=\C[x_1,\dots,x_k]$ be the polynomial ring in $k$ variables, and let $V$ be a finitely generated $R$-module. Let $A$ be a presentation matrix for $V$. The entries of $A$ will be polynomials $a_{ij}(x)$, and if $A$ is an $m\x n$ matrix, then $V$ is isomorphic to the cokernel $R^m/AR^n$ of multiplication by $A$ on $R$-vectors.
+
+When we evaluate the matrix entries $a_{ij}(x)$ at a point $(c_1,\dots,c_k)$ of $\C^k$, we obtain a complex matrix $A(c)$ whose $i,j$-entry is $a_{ij}(c)$.
+
+\begin{theorem}{14.9.1}
+Let $V$ be a finitely generated module over the polynomial ring $\C[x_1,\dots,x_k]$, and let $A$ be an $m\x n$ presentation matrix for $V$. Denote by $A(c)$ the evaluation of $A$ at a point $c$ of $\C^k$. Then $V$ is a free module of rank $r$ if and only if the matrix $A(c)$ has rank $m-r$ at every point $c$.
+\end{theorem}
+
+\noindent The proof of this theorem requires too much background to give here. However, we can use it to determine whether or not a given module is free. For example, let $V$ be the module over $\C[x,y]$ presented by the $4\x2$ matrix
+\[A=\mat{1&x\\y&x+3\\x&y\\x^2&y^2}\tag{14.9.2}\]
+So $V$ has four generators, say $v_1,\dots,v_4$, and two relations:
+\[v_1+yv_2+xv_3+x^2v_4=0\quad\text{and}\quad xv_1+(x+3)v_2+yv_3+y^2v_4=0.\]
+It isn't very hard to show that $A(c)$ has rank 2 for every point $c$ in $\C^2$. Theorem 14.9.1 tells us that $V$ is a free module of rank 2.
+
+One can get an intuitive understanding for this theorem by considering the vector space $W(c)$ spanned by the columns of the matrix $A(c)$. It is a subspace of $\C^m$. As $c$ varies in the space $\C^k$, the matrix $A(c)$ varies continuously. Therefore the subspace $W(c)$ will also vary continuously, provided that its dimension does not jump around. Continuous families of vector spaces of constant dimension, parametrized by a topological space $\C^k$, are called \emph{vector bundles} over $\C^k$. The module $V$ is free if and only if the family of vector spaces $W(c)$ forms a vector bundle.
+
+\epigraph{``Par une d\'eformation coutumi\`ere aux math\'ematiciens,\\ je me'en tenais au point de vue trop restreint.}{Jean-Louis Verdier}
+% Source PDF 449
+\origpage{437}%
+
+\exercises
+
+\exsec1{Modules}
+\begin{exlist}
+\exer{1.1} Let $R$ be a ring, and let $V$ denote the $R$-module $R$. Determine all homomorphisms $\ph:V\to V$.
+\exer{1.2} Let $V$ be an abelian group. Prove that if $V$ has a structure of $\Q$-module with its given law of composition as addition, then that structure is uniquely determined.
+\exer{1.3} Let $R=\Z[\alpha]$ be the ring generated over $\Z$ by an algebraic integer $\alpha$. Prove that for any integer $m$, $R/mR$ is finite, and determine its order.
+\exer{1.4} A module is called \emph{simple} if it is not the zero module and if it has no proper submodule.
+\begin{parts}
+\item Prove that any simple $R$-module is isomorphic to an $R$-module of the form $R/M$, where $M$ is a maximal ideal.
+\item Prove \emph{Schur's Lemma}: Let $\ph:S\to S'$ be a homomorphism of simple modules. Then $\ph$ is either zero, or an isomorphism.
+\end{parts}
+\end{exlist}
+
+\exsec2{Free Modules}
+\begin{exlist}
+\exer{2.1} Let $R=\C[x,y]$, and let $M$ be the ideal of $R$ generated by the two elements $x$ and $y$. Is $M$ a free $R$-module?
+\exer{2.2} Prove that a ring $R$ having the property that every finitely generated $R$-module is free is either a field or the zero ring.
+\exer{2.3} Let $A$ be the matrix of a homomorphism $\ph:\Z^n\to\Z^m$ of free $\Z$-modules.
+\begin{parts}
+\item Prove that $\ph$ is injective if and only if the rank of $A$, as a real matrix, is $n$.
+\item Prove that $\ph$ is surjective if and only if the greatest common divisor of the determinants of the $m\x m$ minors of $A$ is 1.
+\end{parts}
+\exer{2.4} Let $I$ be an ideal of a ring $R$.
+\begin{parts}
+\item Under what circumstances is $I$ a free $R$-module?
+\item Under what circumstances is the quotient ring $R/I$ a free $R$-module?
+\end{parts}
+\end{exlist}
+
+\exsec3{Identities}
+\begin{exlist}
+\exer{3.1} Let $\tilde f$ denote the function on $\C^n$ defined by evaluation of a (formal) complex polynomial $f(x_1,\dots,x_n)$. Prove that if $\tilde f$ is the zero function, then $f$ is the zero polynomial.
+\exer{3.2} It might be convenient to verify an identity only for the real numbers. Would this suffice?
+\exer{3.3} Let $A$ and $B$ be $m\x m$ and $n\x n$ $R$-matrices, respectively. Use permanence of identities to prove that trace of the linear operator $f(M)=AMB$ on the space $R^{m\x n}$ is the product $(\trace A)(\trace B)$.
+\exer{3.4} In each case, decide whether or not permanence of identities allows the result to be carried over from the complex numbers to an arbitrary commutative ring.
+\begin{parts}
+\item the associative law for matrix multiplication,
+\item the Cayley-Hamilton Theorem,
+% Source PDF 450
+\origpage{438}%
+\item Cramer's Rule,
+\item the product rule, quotient rule, and chain rule for differentiation of polynomials,
+\item the fact that a polynomial of degree $n$ has at most $n$ roots,
+\item Taylor expansion of a polynomial.
+\end{parts}
+\end{exlist}
+
+\exsec4{Diagonalizing Integer Matrices}
+\begin{exlist}
+\exer{4.1}
+\begin{parts}
+\item Reduce each matrix to diagonal form by integer row and column operations.
+\[\mat{3&1\\-1&2},\ \mat{4&7&2\\2&4&6},\ \mat{3&1&-4\\2&-3&1\\-4&6&-2}\]
+\item For the first matrix, let $V=\Z^2$ and let $L=AV$. Draw the sublattice $L$, and find bases of $V$ and $L$ that exhibit the diagonalization.
+\item Determine integer matrices $Q\inv$ and $P$ that diagonalize the second matrix.
+\end{parts}
+\exer{4.2} Let $d_1,d_2,\dots$ be the integers referred to in Theorem 14.4.6. Prove that $d_1$ is the greatest common divisor of the entries $a_{ij}$ of $A$.
+\exer{4.3} Determine all integer solutions to the system of equations $AX=0$, when $A=\smat{4&7&2\\2&4&6}$. Find a basis for the space of integer column vectors $B$ such that $AX=B$ has a solution.
+\exer{4.4} Find a basis for the $\Z$-module of integer solutions of the system of equations $x+2y+3z=0$, $x+4y+9z=0$.
+\exer{4.5} Let $\alpha$, $\beta$, $\gamma$ be complex numbers. Under what conditions is the set of integer linear combinations $\{\ell\alpha+m\beta+n\gamma\mid\ell,m,n,\in\Z\}$ a lattice in the complex plane?
+\exer{4.6} Let $\ph:\Z^k\to\Z^k$ be a homomorphism given by multiplication by an integer matrix $A$. Show that the image of $\ph$ is of finite index if and only if $A$ is nonsingular and that if so, then the index is equal to $|\det A|$.
+\exer{4.7} Let $A=(a_1,\dots,a_n)^\T$ be an integer column vector, and let $d$ be the greatest common divisor of $a_1,\dots,a_n$. Prove that there is a matrix $P\in GL_n(\Z)$ such that $PA=(d,0,\dots,0)^\T$.
+\exer{4.8} Use invertible row and column operations in the ring $\Z[i]$ of Gauss integers to diagonalize the matrix $\smat{3&2+i\\2-i&9}$.
+\exer{4.9} Use diagonalization to prove that if $L\subset M$ are lattices, then $[M:L]=\dfrac{\Delta(L)}{\Delta(M)}$.
+\end{exlist}
+
+\exsec5{Generators and Relations}
+\begin{exlist}
+\exer{5.1} Let $R=\Z[\delta]$, where $\delta=\sqrt{-5}$. Determine a presentation matrix as $R$-module for the ideal $(2,1+\delta)$.
+\exer{5.2} Identify the abelian group presented by the matrix $\smat{3&1&2\\1&1&1\\2&3&6}$.
+\end{exlist}
+% Source PDF 451
+\origpage{439}%
+
+\exsec6{Noetherian Rings}
+\begin{exlist}
+\exer{6.1} Let $V\subset\C^n$ be the locus of common zeros of an infinite set of polynomials $f_1,f_2,f_3,\dots$. Prove that there is a finite subset of these polynomials whose zeros define the same locus.
+\exer{6.2} Find an example of a ring $R$ and an ideal $I$ of $R$ that is not finitely generated.
+\end{exlist}
+
+\exsec7{Structure of Abelian Groups}
+\begin{exlist}
+\exer{7.1} Find a direct sum of cyclic groups isomorphic to the abelian group presented by the matrix $\smat{2&2&2\\2&2&0\\2&0&2}$.
+\exer{7.2} Write the abelian group generated by $x$ and $y$, with the relation $3x+4y=0$ as a direct sum of cyclic groups.
+\exer{7.3} Find an isomorphic direct product of cyclic groups, when $V$ is the abelian group generated by $x,y,z$, with the given relations.
+\begin{parts}
+\item $3x+2y+8z=0,\ 2x+4z=0$
+\item $x+y=0,\ 2x=0,\ 4x+2z=0,\ 4x+2y+2z=0$
+\item $2x+y=0,\ x-y+3z=0$
+\item $7x+5y+2z=0,\ 3x+3y=0,\ 13x+11y+2z=0$
+\end{parts}
+\exer{7.4} In each case, identify the abelian group that has the given presentation matrix:
+\[\mat{2\\1},\ \mat{0\\5},\ [\,2\ \ 0\ \ 0\,],\ \mat{1&0\\0&1\\0&0},\ \mat{2&3\\1&2},\ \mat{2&4\\1&4},\ \mat{2&4\\6&4},\ \mat{4&6\\2&3}.\]
+\exer{7.5} Determine the number of isomorphism classes of abelian groups of order 400.
+\exer{7.6}
+\begin{parts}
+\item Let $a$ and $b$ be relatively prime positive integers. By manipulating the diagonal matrix with diagonal entries $a$ and $b$, prove that the cyclic group $C_{ab}$ is isomorphic to the product $C_a\oplus C_b$.
+\item What can you say if the assumption that $a$ and $b$ are relatively prime is dropped?
+\end{parts}
+\exer{7.7} Let $R=\Z[i]$ and let $V$ be the $R$-module generated by elements $v_1$ and $v_2$ with relations $(1+i)v_1+(2-i)v_2=0$, $3v_1+5iv_2=0$. Write this module as a direct sum of cyclic modules.
+\exer{7.8} Let $F=\F_p$. For which prime integers $p$ does the additive group $F^1$ have a structure of $\Z[i]$-module? How about $F^2$?
+\exer{7.9} Show that the following concepts are equivalent:
+\begin{bullets}
+\item $R$-module, where $R=\Z[i]$,
+\item abelian group $V$, with a homomorphism $\ph:V\to V$ such that $\ph\circ\ph=-\mathit{identity}$.
+\end{bullets}
+\end{exlist}
+
+\exsec8{Application to Linear Operators}
+\begin{exlist}
+\exer{8.1} Let $T$ be the linear operator on $\C^2$ whose matrix is $\smat{2&1\\0&1}$. Is the corresponding $\C[t]$-module cyclic?
+% Source PDF 452
+\origpage{440}%
+\exer{8.2} Let $M$ be a $\C[t]$-module the form $\C[t]/(t-\alpha)^n$. Show that there is a $\C$-basis for $M$, such that the matrix of the corresponding linear operator is a Jordan block.
+\exer{8.3} Let $R=F[x]$ be the polynomial ring in one variable over a field $F$, and let $V$ be the $R$-module generated by an element $v$ that satisfies the relation $(t^3+3t+2)v=0$. Choose a basis for $V$ as $F$-vector space, and determine the matrix of the operator of multiplication by $t$ with respect to this basis.
+\exer{8.4} Let $V$ be an $F[t]$-module, and let $\B=(v_1,\dots,v_n)$ be a basis for $V$ as $F$-vector space. Let $B$ be the matrix of $T$ with respect to this basis. Prove that $A=tI-B$ is a presentation matrix for the module.
+\exer{8.5} Prove that the characteristic polynomial of the matrix (14.8.10) is $f(t)$.
+\exer{8.6} Classify finitely generated modules over the ring $\C[\epsilon]$, where $\epsilon^2=0$.
+\end{exlist}
+
+\exsec9{Polynomial Rings in Several Variables}
+\begin{exlist}
+\exer{9.1} Determine whether or not the modules over $\C[x,y]$ presented by the following matrices are free.
+\[\pt{a}\,\mat{x^2+1&x\\x^2y+x+y&xy+1},\ \pt{b}\,\mat{xy-1\\x^2-y^2\\y},\ \pt{c}\,\mat{x-1&x\\y&y+1\\x&y\\x^2&2y}\]
+\exer{9.2} Prove that the module presented by (14.9.2) is free by exhibiting a basis.
+\exer{9.3} Following the model of the polynomial ring in one variable, describe modules over the ring $\C[x,y]$ in terms of complex vector spaces with additional structure.
+\exer{9.4} Prove the easy half of the theorem of Quillen and Suslin: If $V$ is free, then the rank of $A(c)$ is constant.
+\exer{9.5} Let $R=\Z[\sqrt{-5}]$, and let $V$ be the module presented by the matrix $A=\smat{2\\1+\delta}$. Prove that the residue of $A$ in $R/P$ has rank 1 for every prime ideal $P$ of $R$, but that $V$ is not a free module.
+\end{exlist}
+
+\exmisc
+\begin{exlist}
+\exer{M.1} In how many ways can the additive group $\Z/5\Z$ be given the structure of a module over the Gauss integers?
+\exer{M.2} Classify finitely generated modules over the ring $\Z/(6)$.
+\exer{M.3} Let $A$ be a finite abelian group, and let $\ph:A\to\C^{\x}$ be a homomorphism that is not the trivial homomorphism. Prove that $\tsum_{a\in A}\ph(a)=0$.
+\exer{M.4} When an integer $2\x2$ matrix $A$ is diagonalized by $Q\inv AP$, how unique are the matrices $P$ and $Q$?
+\exer{M.5} Which matrices $A$ in $GL_2(\R)$ stabilize some lattice $L$ in $\R^2$?
+% Source PDF 453
+\origpage{441}%
+\exer{M.6}
+\begin{parts}
+\item Describe the orbits of right multiplication by $G=GL_2(\Z)$ on the space of $2\x2$ integer matrices.
+\item Show that for any integer matrix $A$, there is an invertible integer matrix $P$ such that $AP$ has the following \emph{Hermitian normal form}:
+\[\mat{d_1&0&0&0&\cdots\\a_2&d_2&0&0&\\a_3&b_3&d_3&0&\\\vdots&&&&\ddots},\]
+where the entries are nonnegative, $a_2<d_2$, $a_3,b_3<d_3$, etc.
+\end{parts}
+\exer{M.7} Let $S$ be a subring of the polynomial ring $R=\C[t]$ that contains $\C$ and is not equal to $\C$. Prove that $R$ is a finitely generated S-module.
+\exer[*]{M.8}
+\begin{parts}
+\item Let $\alpha$ be a complex number, and let $\Z[\alpha]$ be the subring of $\C$ generated by $\alpha$. Prove that $\alpha$ is an algebraic integer if and only if $\Z[\alpha]$ is a finitely generated abelian group.
+\item Prove that if $\alpha$ and $\beta$ are algebraic integers, then the subring $\Z[\alpha,\beta]$ of $\C$ that they generate is a finitely generated abelian group.
+\item Prove that the algebraic integers form a subring of $\C$.
+\end{parts}
+\exer[*]{M.9} Consider the Euclidean space $\R^k$, with dot product $(v\cdot w)$. A \emph{lattice} $L$ in $V$ is a discrete subgroup of $V^+$ that contains $k$ independent vectors. If $L$ is a lattice, define $L^*=\{w\mid(v\cdot w)\in\Z\text{ for all }v\in L\}$.
+\begin{parts}
+\item Show that $L$ has a lattice basis $\B=(v_1,\dots,v_k)$, a set of $k$ vectors that spans $L$ as $\Z$-module.
+\item Show that $L^*$ is a lattice, and describe how one can determine a lattice basis for $L^*$ in terms of $\B$.
+\item Under what conditions is $L$ a sublattice of $L^*$?
+\item Suppose that $L\subset L^*$. Find a formula for the index $[L^*:L]$.
+\end{parts}
+\exer[*]{M.10}
+\begin{parts}
+\item Prove that the multiplicative group $\Q^{\x}$ of rational numbers is isomorphic to the direct sum of a cyclic group of order 2 and a free abelian group with countably many generators.
+\item Prove that the additive group $\Q^+$ of rational numbers is not a direct sum of two proper subgroups.
+\item Prove that the quotient group $\Q^+/\Z^+$ is not a direct sum of cyclic groups.
+\end{parts}
+\end{exlist}

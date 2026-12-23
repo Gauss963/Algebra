@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=.8cm,y=.8cm]
+  \draw[construction,solid] (-2,0)--(2,0) (0,-2)--(0,2);
+  \draw[profile,line width=1.3pt] plot[domain=-1.515:1.515,samples=81,smooth] ({\x*\x-1},{\x*\x*\x-\x});
+  \node at (0,-2.7) {a node};
+  \begin{scope}[xshift=4.9cm]
+    \draw[construction,solid] (-2,0)--(2,0) (0,-2)--(0,2);
+    \draw[profile,line width=1.3pt] plot[domain=0:1.255,samples=41,smooth] ({\x*\x},{\x*\x*\x})
+      plot[domain=0:1.255,samples=41,smooth] ({\x*\x},{-\x*\x*\x});
+    \node at (0,-2.7) {a cusp};
+  \end{scope}
+\end{tikzpicture}

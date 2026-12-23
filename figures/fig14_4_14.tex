@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=.6cm,y=.6cm]
+  \newcommand{\latstar}[1]{\foreach \t in {90,30,-30} \draw[ForceRed,line width=.9pt] #1 +(\t:2.6pt)--+(\t+180:2.6pt);}
+  \newcommand{\latpts}{\foreach \b in {0,...,9} \foreach \a in {0,...,7} {%
+      \pgfmathparse{int(mod(\a-2*\b+19,5))}%
+      \ifnum\pgfmathresult=0 \latstar{(\a,\b)}\else \fill (\a,\b) circle[radius=.8pt]; \fi}}
+  \path[section hatch,draw=BodyBlue] (3,1) rectangle (4,2);
+  \draw[profile,thin] (3,1)--(5,2)--(4,4)--(2,3)--cycle;
+  \latpts
+  \begin{scope}[xshift=5.65cm]
+    \path[section hatch,draw=BodyBlue] (3,1)--(4,4)--(4,5)--(3,2)--cycle;
+    \draw[profile,thin] (3,1)--(4,4)--(4,9)--(3,6)--cycle;
+    \latpts
+  \end{scope}
+\end{tikzpicture}

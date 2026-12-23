@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=.0118cm,y=.0118cm]
+  \coordinate (O) at (0,0); \coordinate (A) at (69,100); \coordinate (D) at (-223.6,154.3);
+  \coordinate (S) at ($(A)+(D)$);
+  \foreach \p in {O,A,D,S} \draw[construction,solid] (\p) circle[radius=121.5];
+  \foreach \p in {($.5*(D)$),($.5*(S)$),($(A)+.5*(D)$)} \draw[construction,solid] \p circle[radius=60.75];
+  \draw[profile] (O)--(A)--(S)--(D)--cycle;
+  \foreach \p in {(O),(A),(D),(S),($.5*(D)$),($.5*(S)$),($(A)+.5*(D)$)} \fill \p circle[radius=1.6pt];
+  \node[below] at (O) {$0$}; \node[above] at (A) {$\alpha$};
+  \node[below left=-1pt] at (D) {$\alpha\delta$}; \node[above right=-1pt] at (S) {$\alpha+\alpha\delta$};
+\end{tikzpicture}

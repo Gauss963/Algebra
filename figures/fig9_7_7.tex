@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=.0135cm,y=-.0135cm]
+\draw (1266,945)--(1347,1032)--(1347,1266)--(1266,1179)--cycle;
+\foreach \cx in {1306,1617}{
+\begin{scope}\clip (\cx,1100) ellipse (23 and 35);
+\foreach \k in {-60,-50,...,60} \draw[thin] ({\cx-40},{1100+\k-36})--({\cx+40},{1100+\k+36});
+\end{scope}
+\draw (\cx,1100) ellipse (23 and 35);
+\fill (\cx,1100) circle[radius=1.1pt];}
+\node[font=\footnotesize,fill=white,inner sep=.6pt] at (1299,1087) {$0$};
+\node[font=\footnotesize,fill=white,inner sep=.6pt] at (1611,1087) {$I$};
+\node[font=\small] at (1297,1182) {$L$};
+\node[font=\small] at (1636,1191) {$G$};
+\draw[-{Stealth[length=5pt]}] (1396,1100)--(1491,1100) node[midway,above,font=\small] {exponential};
+\draw (1722,983)--(1577,983) .. controls (1530,1000) and (1530,1200) .. (1577,1222)--(1722,1222) .. controls (1677,1190) and (1677,1010) .. (1722,983);
+\end{tikzpicture}%

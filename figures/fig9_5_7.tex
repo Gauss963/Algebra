@@ -1,0 +1,7 @@
+\begin{tikzpicture}[scale=1.15]
+% unit = radius of the unit circle; spiral e^{t alpha}, dotted spiral, unit circle, positive real axis
+\draw (0,0)--(3.35,0);
+\draw[densely dashed] (0,0) circle (1);
+\draw[domain=-1500:500,samples=500,smooth] plot ({exp(\x*.00255)*cos(\x)},{exp(\x*.00255)*sin(\x)});
+\draw[dotted,thick,domain=-250:70,samples=120,smooth] plot ({exp(\x*.0174)*cos(\x)},{exp(\x*.0174)*sin(\x)});
+\end{tikzpicture}%

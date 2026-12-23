@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=.0165cm,y=-.0165cm]
+\draw (1327,328) circle (125) (1665,328) circle (125);
+\filldraw[thick,fill=black!18] (1327,305) ellipse (123 and 41);
+\draw[thick] (1267,297) .. controls (1280,308) .. (1293,315) .. controls (1305,317) .. (1317,328);
+\fill (1267,297) circle[radius=1.5pt] node[above=-1pt] {$P$};
+\fill (1293,315) circle[radius=1.5pt];
+\node at (1313,301) {$\scriptstyle P(t)$};
+\node at (1395,305) {$C$};
+\filldraw[thick,fill=black!18] (1658,229) ellipse (50 and 16);
+\foreach \r in {.8,.62,.45,.28} \draw ({1658},229) ellipse ({50*\r} and {16*\r});
+\draw[thick] (1658,229) .. controls (1650,240) .. (1647,254) .. controls (1645,268) .. (1632,280);
+\fill (1658,229) circle[radius=1.2pt] (1647,254) circle[radius=1.5pt] node[right,yshift=-2pt] {$\scriptstyle Q(t)$};
+\end{tikzpicture}%

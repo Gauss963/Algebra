@@ -1,0 +1,23 @@
+\begin{tikzpicture}[font=\small]
+  \coordinate (a) at (0,0);
+  \coordinate (b) at (103.5:2);
+  \coordinate (p) at (5.6,0);
+  \draw[construction] (-1.75,0)--(8.4,0);
+  \draw[construction] (-1.75,1.732)--(8.4,1.732);
+  \draw[construction] (-120:1.25)--(60:3.2);
+  \draw[profile,thin] (141:2) arc[start angle=141,end angle=13,radius=2];
+  \draw[profile,thin] (p)++(-120:1.25)--++(60:4.5) node[above right,black]{$\ell$};
+  \draw[profile] (a)--(b);
+  \draw[profile] (p)--+(60:2);
+  \draw[decorate,decoration={brace,amplitude=5pt,raise=3pt}] (a)--(b);
+  \draw[decorate,decoration={brace,amplitude=5pt,raise=3pt,mirror}] (p)--+(60:2);
+  \draw[->] (-.95,.9)--(-.62,.9);
+  \node[left] at (-.95,.9) {given length};
+  \node[right,align=left] at (6.55,.8) {length marked\\off on $\ell$};
+  \fill (a) circle[radius=1.6pt] (b) circle[radius=1.6pt] (p) circle[radius=1.6pt];
+  \node[below right] at (p) {$p$};
+  \node[below] at (3.5,0) {1};
+  \node[right] at (60:2.85) {2};
+  \node[right] at (22:2.02) {3};
+  \node[above] at (3.5,1.732) {4};
+\end{tikzpicture}

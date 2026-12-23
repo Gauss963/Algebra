@@ -1,0 +1,1036 @@
+\chapter{Bilinear Forms}
+% Source PDF 241
+\origpage{229}%
+\epigraph{I presume that to the uninitiated\\the formulae will appear cold and cheerless.}{Benjamin Pierce}
+
+\section{Bilinear Forms}
+
+The dot product $(X\cdot Y)=X^\T Y=x_1y_1+\cdots+x_ny_n$ on $\R^n$ was discussed in Chapter 5. It is \emph{symmetric:} $(Y\cdot X)=(X\cdot Y)$, and \emph{positive definite:} $(X\cdot X)>0$ for every $X\ne0$. We examine several analogues of dot product in this chapter. The most important ones are symmetric forms and Hermitian forms. All vector spaces in this chapter are assumed to be finite-dimensional.
+
+Let $V$ be a real vector space. A \emph{bilinear form} on $V$ is a real-valued function of two vector variables -- a map $V\x V\to\R$. Given a pair $v,w$ of vectors, the form returns a real number that will usually be denoted by $\ang{v,w}$. A bilinear form is required to be linear in each variable:
+\[\begin{aligned}\ang{rv_1,w_1}&=r\ang{v_1,w_1}&&\text{and}&\ang{v_1+v_2,w_1}&=\ang{v_1,w_1}+\ang{v_2,w_1}\\
+\ang{v_1,rw_1}&=r\ang{v_1,w_1}&&\text{and}&\ang{v_1,w_1+w_2}&=\ang{v_1,w_1}+\ang{v_1,w_2}\end{aligned}\tag{8.1.1}\]
+for all $v_i$ and $w_i$ in $V$ and all real numbers $r$. Another way to say this is that the form is compatible with linear combinations in each variable:
+\[\begin{aligned}\bigl\langle\tsum x_iv_i,w\bigr\rangle&=\tsum x_i\ang{v_i,w}\\\bigl\langle v,\tsum w_jy_j\bigr\rangle&=\tsum\ang{v,w_j}y_j\end{aligned}\tag{8.1.2}\]
+for all vectors $v_i$ and $w_i$ and all real numbers $x_i$ and $y_i$. (It is often convenient to bring scalars in the second variable out to the right side.)
+
+The form on $\R^n$ defined by
+\[\ang{X,Y}=X^\T AY,\tag{8.1.3}\]
+where $A$ is an $n\x n$ matrix, is an example of a bilinear form. The dot product is the case $A=I$, and when one is working with real column vectors, one always assumes that the form is dot product unless a different form has been specified.
+% Source PDF 242
+\origpage{230}%
+
+If a basis $\B=(v_1,\dots,v_n)$ of $V$ is given, a bilinear form $\form$ can be related to a form of the type (8.1.3) by the \emph{matrix of the form}. This matrix is simply $A=(a_{ij})$, where
+\[a_{ij}=\ang{v_i,v_j}.\tag{8.1.4}\]
+
+\begin{proposition}{8.1.5}
+Let $\form$ be a bilinear form on a vector space $V$, let $\B=(v_1,\dots,v_n)$ be a basis of $V$, and let $A$ be the matrix of the form with respect to that basis. If $X$ and $Y$ are the coordinate vectors of the vectors $v$ and $w$, respectively, then
+\[\ang{v,w}=X^\T AY.\]
+\end{proposition}
+
+\begin{proof}
+If $v=\B X$ and $w=\B Y$, then
+\[\ang{v,w}=\Bigl\langle\sum_iv_ix_i,\sum_jv_jy_j\Bigr\rangle=\sum_{i,j}x_i\ang{v_i,v_j}y_j=\sum_{i,j}x_ia_{ij}y_j=X^\T AY.\qedhere\]
+\end{proof}
+
+A bilinear form is \emph{symmetric} if $\ang{v,w}=\ang{w,v}$ for all $v$ and $w$ in $V$, and \emph{skew-symmetric} if $\ang{v,w}=-\ang{w,v}$ for all $v$ and $w$ in $V$. When we refer to a symmetric form, we mean a bilinear symmetric form, and similarly, reference to a skew-symmetric form implies bilinearity.
+
+\begin{lemma}{8.1.6}
+\begin{parts}
+\item Let $A$ be an $n\x n$ matrix. The form $X^\T AY$ is symmetric: $X^\T AY=Y^\T AX$ for all $X$ and $Y$, if and only if the matrix $A$ is symmetric: $A^\T=A$.
+\item A bilinear form $\form$ is symmetric if and only if its matrix with respect to an arbitrary basis is a symmetric matrix.
+\end{parts}
+\end{lemma}
+
+\noindent The analogous statements are true when the word \emph{symmetric} is replaced by \emph{skew-symmetric}.
+
+\begin{proof}
+\pt a Assume that $A=(a_{ij})$ is a symmetric matrix. Thinking of $X^\T AY$ as a $1\x1$ matrix, it is equal to its transpose. Then $X^\T AY=(X^\T AY)^\T=Y^\T A^\T X=Y^\T AX$. Thus the form is symmetric. To derive the other implication, we note that $e_i{}^\T Ae_j=a_{ij}$, while $e_j^\T Ae_i=a_{ji}$. In order for the form to be symmetric, we must have $a_{ij}=a_{ji}$.
+
+\smallskip\noindent\pt b This follows from \pt a because $\ang{v,w}=X^\T AY$.
+\end{proof}
+
+\noindent The effect of a change of basis on the matrix of a form is determined in the usual way.
+
+\begin{proposition}{8.1.7}
+Let $\form$ be a bilinear form on a real vector space $V$, and let $A$ and $A'$ be the matrices of the form with respect to two bases $\B$ and $\B'$. If $P$ is the matrix of change of basis, so that $\B'=\B P$, then
+\[A'=P^\T AP.\]
+\end{proposition}
+
+\begin{proof}
+Let $X$ and $X'$ be the coordinate vectors of a vector $v$ with respect to the bases $\B$ and $\B'$. Then $v=\B X=\B'X'$, and $PX'=X$. With analogous notation, $w=\B Y=\B'Y'$,
+\[\ang{v,w}=X^\T AY=(PX')^\T A(PY')=X'^\T(P^\T AP)Y'.\]
+This identifies $P^\T AP$ as the matrix of the form with respect to the basis $\B'$.
+\end{proof}
+% Source PDF 243
+\origpage{231}%
+
+\begin{corollary}{8.1.8}
+Let $A$ be the matrix of a bilinear form with respect to a basis. The matrices that represent the same form with respect to different bases are the matrices $P^\T AP$, where $P$ can be any invertible matrix. \qed
+\end{corollary}
+
+\rem{Note} There is an important observation to be made here. When a basis is given, both linear operators and bilinear forms are described by matrices. It may be tempting to think that the theories of linear operators and of bilinear forms are equivalent in some way. They are not equivalent. When one makes a change of basis, the matrix of the bilinear form $X^\T AY$ changes to $P^\T AP$, while the matrix of the linear operator $Y=AX$ changes to $P\inv AP$. The matrices obtained with respect to the new basis will most often be different. \qed
+
+\section{Symmetric Forms}
+
+Let $V$ be a real vector space. A symmetric form on $V$ is \emph{positive definite} if $\ang{v,v}>0$ for all nonzero vectors $v$, and \emph{positive semi-definite} if $\ang{v,v}\ge0$ for all nonzero vectors $v$. \emph{Negative definite} and \emph{negative semidefinite} forms are defined analogously. Dot product is a symmetric, positive definite form on $\R^n$.
+
+A symmetric form that is not positive definite is called \emph{indefinite}. The \emph{Lorentz form}
+\[\ang{X,Y}=x_1y_1+x_2y_2+x_3y_3-x_4y_4\tag{8.2.1}\]
+is an indefinite symmetric form on ``space--time'' $\R^4$, where $x_4$ is the ``time'' coordinate, and the speed of light is normalized to 1. Its matrix with respect to the standard basis of $\R^4$ is
+\[\mat{1\\&1\\&&1\\&&&-1}.\tag{8.2.2}\]
+
+As an introduction to the study of symmetric forms, we ask what happens to dot product when we change coordinates. The effect of the change of basis from the standard basis $\bv E$ to a new basis $\B'$ is given by Proposition 8.1.7. If $\B'=\bv EP$, the matrix $I$ of dot product changes to $A'=P^\T IP=P^\T P$, or in terms of the form, if $PX'=X$ and $PY'=Y$, then
+\[X^\T Y=X'^\T A'Y',\quad\text{where}\quad A'=P^\T P.\tag{8.2.3}\]
+If the change of basis is orthogonal, then $P^\T P$ is the identity matrix, and $(X\cdot Y)=(X'\cdot Y')$. But under a general change of basis, the formula for dot product changes as indicated.
+
+This raises a question: Which of the bilinear forms $X^\T AY$ are equivalent to dot product, in the sense that they represent dot product with respect to some basis of $\R^n$? Formula (8.2.3) gives a theoretical answer:
+
+\begin{corollary}{8.2.4}
+The matrices $A$ that represent a form $\ang{X,Y}=X^\T AY$ equivalent to dot product are those that can be written as a product $P^\T P$, for some invertible matrix $P$. \qed
+\end{corollary}
+
+\noindent This answer won't be satisfactory until we can decide which matrices $A$ can be written as such a product. One condition that $A$ must satisfy is very simple: It must be
+% Source PDF 244
+\origpage{232}%
+symmetric, because $P^\T P$ is always a symmetric matrix. Another condition comes from the fact that dot product is positive definite.
+
+In analogy with the terminology for symmetric forms, a symmetric real matrix $A$ is called \emph{positive definite} if $X^\T AX>0$ for all nonzero column vectors $X$. If the form $X^\T AY$ is equivalent to dot product, the matrix $A$ will be positive definite.
+
+The two conditions, symmetry and positive definiteness, characterize matrices that represent dot product.
+
+\begin{theorem}{8.2.5}
+The following properties of a real $n\x n$ matrix $A$ are equivalent:
+\begin{parts}[label=\textbf{(\roman*)}]
+\item The form $X^\T AY$ represents dot product, with respect to some basis of $\R^n$.
+\item There is an invertible matrix $P$ such that $A=P^\T P$.
+\item The matrix $A$ is symmetric and positive definite.
+\end{parts}
+\end{theorem}
+
+We have seen that (i) and (ii) are equivalent (Corollary 8.2.4) and that (i) implies (iii). We will prove that (iii) implies (i) in Section 8.4 (see (8.4.18)).
+
+\section{Hermitian Forms}
+
+The most useful way to extend the concept of symmetric forms to complex vector spaces is to Hermitian forms. A \emph{Hermitian form} on a complex vector space $V$ is a map $V\x V\to\C$, denoted by $\ang{v,w}$, that is conjugate linear in the first variable, linear in the second variable, and Hermitian symmetric:
+\[\begin{aligned}\ang{cv_1,w_1}&=\bb c\ang{v_1,w_1}&&\text{and}&\ang{v_1+v_2,w_1}&=\ang{v_1,w_1}+\ang{v_2,w_1}\\
+\ang{v_1,cw_1}&=c\ang{v_1,w_1}&&\text{and}&\ang{v_1,w_1+w_2}&=\ang{v_1,w_1}+\ang{v_1,w_2}\\
+&&\ang{w_1,v_1}&=\bb{\ang{v_1,w_1}}\end{aligned}\tag{8.3.1}\]
+for all $v_i$ and $w_i$ in $V$, and all complex numbers $c$, where the overline denotes complex conjugation. As with bilinear forms (8.1.2), this condition can be expressed in terms of linear combinations in the variables:
+\[\begin{aligned}\bigl\langle\tsum x_iv_i,w\bigr\rangle&=\tsum\bb x_i\ang{v_i,w}\\\bigl\langle v,\tsum w_jy_j\bigr\rangle&=\tsum\ang{v,w_j}y_j\end{aligned}\tag{8.3.2}\]
+for any vectors $v_i$ and $w_j$ and any complex numbers $x_i$ and $y_j$. Because of Hermitian symmetry, $\ang{v,v}=\bb{\ang{v,v}}$, and therefore $\ang{v,v}$ is a real number, for all vectors $v$.
+
+The \emph{standard Hermitian form} on $\C^n$ is the form
+\[\ang{X,Y}=X^*Y=\bb x_1y_1+\cdots+\bb x_ny_n,\tag{8.3.3}\]
+where the notation $X^*$ stands for the conjugate transpose $(\bb x_1,\dots,\bb x_n)$ of $X=(x_1,\dots,x_n)^\T$. When working with $\C^n$, one always assumes that the form is the standard Hermitian form, unless another form has been specified.
+
+The reason that the complication caused by complex conjugation is introduced is that $\ang{X,X}$ becomes a positive real number for every nonzero complex vector $X$. If we use the bijective correspondence of complex $n$-dimensional vectors with real $2n$-dimensional vectors, by
+% Source PDF 245
+\origpage{233}%
+\[(x_1,\dots,x_n)^\T\longleftrightarrow(a_1,b_1,\dots,a_n,b_n)^\T,\tag{8.3.4}\]
+where $x_\nu=a_\nu+b_\nu i$, then $\bb x_\nu=a_\nu-b_\nu i$ and
+\[\ang{X,X}=\bb x_1x_1+\cdots+\bb x_nx_n=a_1^2+b_1^2+\cdots+a_n^2+b_n^2.\]
+Thus $\ang{X,X}$ is the square length of the corresponding real vector, a positive real number.
+
+For arbitrary vectors $X$ and $Y$, the symmetry property of dot product is replaced by \emph{Hermitian symmetry}: $\ang{Y,X}=\bb{\ang{X,Y}}$. Bear in mind that when $X\ne Y$, $\ang{X,Y}$ is likely to be a complex number, whereas dot product of the corresponding real vectors would be real. Though elements of $\C^n$ correspond bijectively to elements of $\R^{2n}$, as above, these two vector spaces aren't equivalent, because scalar multiplication by a complex number isn't defined on $\R^{2n}$.
+
+\medskip
+The \emph{adjoint} $A^*$ of a complex matrix $A=(a_{ij})$ is the complex conjugate of the transpose matrix $A^\T$, a notation that was used above for column vectors. So the $i,j$ entry of $A^*$ is $\bb a_{ji}$. For example, $\smat{1&1+i\\2&i}^*=\smat{1&2\\1-i&-i}$.
+
+Here are some rules for computing with adjoint matrices:
+\[(cA)^*=\bb cA^*,\quad(A+B)^*=A^*+B^*,\quad(AB)^*=B^*A^*,\quad A^{**}=A.\tag{8.3.5}\]
+
+A square matrix $A$ is \emph{Hermitian} (or \emph{self-adjoint}) if
+\[A^*=A.\tag{8.3.6}\]
+The entries of a Hermitian matrix $A$ satisfy the relation $a_{ji}=\bb a_{ij}$. Its diagonal entries are real and the entries below the diagonal are the complex conjugates of those above it:
+\[A=\mat{r_1&&a_{ij}\\&\ddots\\\bb a_{ij}&&r_n},\quad r_i\in\R,\quad a_{ij}\in\C.\tag{8.3.7}\]
+For example, $\smat{2&i\\-i&3}$ is a Hermitian matrix. A real matrix is Hermitian if and only if it is symmetric.
+
+The matrix of a Hermitian form with respect to a basis $\B=(v_1,\dots,v_n)$ is defined as for bilinear forms. It is $A=(a_{ij})$, where $a_{ij}=\ang{v_i,v_j}$. The matrix of the standard Hermitian form on $\C^n$ is the identity matrix.
+
+\begin{proposition}{8.3.8}
+Let $A$ be the matrix of a Hermitian form $\form$ on a complex vector space $V$, with respect to a basis $\B$. If $X$ and $Y$ are the coordinate vectors of the vectors $v$ and $w$, respectively, then $\ang{v,w}=X^*AY$ and $A$ is a Hermitian matrix. Conversely, if $A$ is a Hermitian matrix, then the form on $\C^n$ defined by $\ang{X,Y}=X^*AY$ is a Hermitian form.
+\end{proposition}
+
+\noindent The proof is analogous to that of Proposition 8.1.5. \qed
+% Source PDF 246
+\origpage{234}%
+
+Recall that if the form is Hermitian, $\ang{v,v}$ is a real number. A Hermitian form is \emph{positive definite} if $\ang{v,v}$ is positive for every nonzero vector $v$, and a Hermitian matrix is positive definite if $X^*AX$ is positive for every nonzero complex column vector $X$. A Hermitian form is positive definite if and only if its matrix with respect to an arbitrary basis is positive definite.
+
+The rule for a change of basis $\B'=\B P$ in the matrix of a Hermitian form is determined, as usual, by substituting $PX'=X$ and $PY'=Y$:
+\[X^*AY=(PX')^*A(PY')=X'^*(P^*AP)Y'.\]
+The matrix of the form with respect to the new basis is
+\[A'=P^*AP.\tag{8.3.9}\]
+
+\begin{corollary}{8.3.10}
+\begin{parts}
+\item Let $A$ be the matrix of a Hermitian form with respect to a basis. The matrices that represent the same form with respect to different bases are those of the form $A'=P^*AP$, where $P$ can be any invertible complex matrix.
+\item A change of basis $\B'=\bv EP$ in $\C^n$ changes the standard Hermitian form $X^*Y$ to $X'^*A'Y'$, where $A'=P^*P$. \qed
+\end{parts}
+\end{corollary}
+
+The next theorem gives the first of the many special properties of Hermitian matrices.
+
+\begin{theorem}{8.3.11}
+The eigenvalues, the trace, and the determinant of a Hermitian matrix $A$ are real numbers.
+\end{theorem}
+
+\begin{proof}
+Since the trace and determinant can be expressed in terms of the eigenvalues, it suffices to show that the eigenvalues of a Hermitian matrix $A$ are real. Let $X$ be an eigenvector of $A$ with eigenvalue $\lambda$. Then
+\[X^*AX=X^*(AX)=X^*(\lambda X)=\lambda X^*X.\]
+We note that $(\lambda X)^*=\bb\lambda X^*$. Since $A^*=A$,
+\[X^*AX=(X^*A)X=(X^*A^*)X=(AX)^*X=(\lambda X)^*X=\bb\lambda X^*X.\]
+So $\lambda X^*X=\bb\lambda X^*X$. Since $X^*X$ is a positive real number, it is not zero. Therefore $\lambda=\bb\lambda$, which means that $\lambda$ is real.
+\end{proof}
+
+\noindent Please go over this proof carefully. It is simple, but so tricky that it seems hard to trust. Here is a startling corollary:
+
+\begin{corollary}{8.3.12}
+The eigenvalues of a real symmetric matrix are real numbers.
+\end{corollary}
+
+\begin{proof}
+When a real symmetric matrix is regarded as a complex matrix, it is Hermitian, so the corollary follows from the theorem.
+\end{proof}
+
+\noindent This corollary would be difficult to prove without going over to complex matrices, though it can be checked directly for a real symmetric $2\x2$ matrix.
+% Source PDF 247
+\origpage{235}%
+
+A matrix $P$ such that
+\[P^*P=I,\quad\bigl(\text{or}\quad P^*=P\inv\bigr)\tag{8.3.13}\]
+is called a \emph{unitary} matrix. A matrix $P$ is unitary if and only if its columns $P_1,\dots,P_n$ are orthonormal with respect to the standard Hermitian form, i.e., if and only if $P_i^*P_i=1$ and $P_i^*P_j=0$ when $i\ne j$. For example, the matrix $\frac1{\sqrt2}\smat{1&-i\\1&i}$ is unitary.
+
+The unitary matrices form a subgroup of the complex general linear group called the \emph{unitary group}. It is denoted by $U_n$:
+\[U_n=\{P\mid P^*P=I\}.\tag{8.3.14}\]
+We have seen that a change of basis in $\R^n$ preserves dot product if and only if the change of basis matrix is orthogonal 5.1.14. Similarly, a change of basis in $\C^n$ preserves the standard Hermitian form $X^*Y$ if and only if the change of basis matrix is unitary. (see (8.3.10)(b)).
+
+\section{Orthogonality}
+
+In this section we describe, at the same time, symmetric (bilinear) forms on a real vector space and Hermitian forms on a complex vector space. Throughout the section, we assume that we are given either a finite-dimensional real vector space $V$ with a symmetric form, or a finite-dimensional complex vector space $V$ with a Hermitian form. We won't assume that the given form is positive definite. Reference to a symmetric form indicates that $V$ is a real vector space, while reference to a Hermitian form indicates that $V$ is a complex vector space. Though everything we do applies to both cases, it may be best for you to think of a symmetric form on a real vector space when reading this for the first time.
+
+In order to include Hermitian forms, bars will have to be put over some symbols. Since complex conjugation is the identity operation on the real numbers, we can ignore bars when considering symmetric forms. Also, the adjoint of a real matrix is equal to its transpose. When a matrix $A$ is real, $A^*$ is the transpose of $A$.
+
+\medskip
+We assume given a symmetric or Hermitian form on a finite-dimensional vector space $V$. The basic concept used to study the form is orthogonality.
+
+\bul Two vectors $v$ and $w$ are \emph{orthogonal} (written $v\bot w$) if
+\[\ang{v,w}=0.\]
+
+\noindent This extends the definition given before when the form is dot product. Note that $v\bot w$ if and only if $w\bot v$.
+
+What orthogonality of real vectors means geometrically depends on the form and also on a basis. One peculiar thing is that, when the form is indefinite, a nonzero vector $v$ may be self-orthogonal: $\ang{v,v}=0$. Rather than trying to understand the geometric meaning of orthogonality for each symmetric form, it is best to work algebraically with the definition of orthogonality, $\ang{v,w}=0$, and let it go at that.
+% Source PDF 248
+\origpage{236}%
+
+If $W$ is a subspace of $V$, we may \emph{restrict} the form on $V$ to $W$, which means simply that we take the same form but look at it only when the vectors are in $W$. It is obvious that if the form on $V$ is symmetric, Hermitian, or positive definite, then its restriction to $W$ will have the same property.
+
+\bul The \emph{orthogonal space} to a subspace $W$ of $V$, often denoted by $W^\bot$, is the subspace of vectors $v$ that are orthogonal to every vector in $W$, or symbolically, such that $v\bot W$:
+\[W^\bot=\{v\in V\mid\ang{v,w}=0\text{ for all $w$ in $W$}\}.\tag{8.4.1}\]
+
+\bul An \emph{orthogonal basis} $\B=(v_1,\dots,v_n)$ of $V$ is a basis whose vectors are mutually orthogonal: $\ang{v_i,v_j}=0$ for all indices $i$ and $j$ with $i\ne j$. The matrix of the form with respect to an orthogonal basis will be a diagonal matrix, and the form will be nondegenerate (see below) if and only if the diagonal entries $\ang{v_i,v_i}$ of the matrix are nonzero (see (8.4.4)(b)).
+
+\bul A \emph{null vector} $v$ in $V$ is a vector orthogonal to every vector in $V$, and the \emph{nullspace} $N$ of the form is the set of null vectors. The nullspace can be described as the orthogonal space to the whole space $V$:
+\[N=\{v\mid v\bot V\}=V^\bot.\]
+
+\bul The form on $V$ is \emph{nondegenerate} if its nullspace is the zero space $\{0\}$. This means that for every nonzero vector $v$, there is a vector $v'$ such that $\ang{v,v'}\ne0$. A form that isn't nondegenerate is \emph{degenerate}. The most interesting forms are nondegenerate.
+
+\bul The form on $V$ is \emph{nondegenerate on a subspace} $W$ if its restriction to $W$ is a nondegenerate form, which means that for every nonzero vector $w$ in $W$, there is a vector $w'$, \emph{also in} $W$, such that $\ang{w,w'}\ne0$. A form may be degenerate on a subspace, though it is nondegenerate on the whole space, and vice versa.
+
+\begin{lemma}{8.4.2}
+The form is nondegenerate on $W$ if and only if $W\cap W^\bot=\{0\}$. \qed
+\end{lemma}
+
+There is an important criterion for equality of vectors in terms of a nondegenerate form.
+
+\begin{proposition}{8.4.3}
+Let $\form$ be a nondegenerate symmetric or Hermitian form on $V$, and let $v$ and $v'$ be vectors in $V$. If $\ang{v,w}=\ang{v',w}$ for all vectors $w$ in $V$, then $v=v'$.
+\end{proposition}
+
+\begin{proof}
+If $\ang{v,w}=\ang{v',w}$, then $v-v'$ is orthogonal to $w$. If this is true for all $w$ in $V$, then $v-v'$ is a null vector, and because the form is nondegenerate, $v-v'=0$.
+\end{proof}
+
+\begin{proposition}{8.4.4}
+Let $\form$ be a symmetric form on a real vector space or a Hermitian form on a complex vector space, and let $A$ be its matrix with respect to a basis.
+\begin{parts}
+\item A vector $v$ is a null vector if and only if its coordinate vector $Y$ solves the homogeneous equation $AY=0$.
+\item The form is nondegenerate if and only if the matrix $A$ is invertible.
+\end{parts}
+\end{proposition}
+
+\begin{proof}
+Via the basis, the form corresponds to the form $X^*AY$, so we may as well work with that form. If $Y$ is a vector such that $AY=0$, then $X^*AY=0$ for all $X$, which means that $Y$
+% Source PDF 249
+\origpage{237}%
+is orthogonal to every vector, i.e., it is a null vector. Conversely, if $AY\ne0$, then $AY$ has a nonzero coordinate. The matrix product $e_i^*AY$ picks out the $i$th coordinate of $AY$. So one of those products is not zero, and therefore $Y$ is not a null vector. This proves \pt a. Because $A$ is invertible if and only if the equation $AY=0$ has no nontrivial solution, \pt b follows.
+\end{proof}
+
+\begin{theorem}{8.4.5}
+Let $\form$ be a symmetric form on a real vector space $V$ or a Hermitian form on a complex vector space $V$, and let $W$ be a subspace of $V$.
+\begin{parts}
+\item The form is nondegenerate on $W$ if and only if $V$ is the direct sum $W\oplus W^\bot$.
+\item If the form is nondegenerate on $V$ and on $W$, then it is nondegenerate on $W^\bot$.
+\end{parts}
+\end{theorem}
+
+When a vector space $V$ is a direct sum $W_1\oplus\cdots\oplus W_k$ and $W_i$ is orthogonal to $W_j$ for $i\ne j$, $V$ is said to be the \emph{orthogonal sum} of the subspaces. The theorem asserts that if the form is nondegenerate on $W$, then $V$ is the orthogonal sum of $W$ and $W^\bot$.
+
+\begin{proof}[Proof of Theorem 8.4.5]
+\pt a The conditions for a direct sum are $W\cap W^\bot=\{0\}$ and $V=W+W^\bot$ (3.6.6)\pt c. The first condition simply restates the hypothesis that the form be nondegenerate on the subspace. So if $V$ is the direct sum, the form is nondegenerate. We must show that if the form is nondegenerate on $W$, then every vector $v$ in $V$ can be expressed as a sum $v=w+u$, with $w$ in $W$ and $u$ in $W^\bot$.
+
+We extend a basis $(w_1,\dots,w_k)$ of $W$ to a basis $\B=(w_1,\dots,w_k;v_1,\dots,v_{n-k})$ of $V$, and we write the matrix of the form with respect to this basis in block form
+\[M=\mat{A&B\\C&D},\tag{8.4.6}\]
+where $A$ is the upper left $k\x k$ submatrix.
+
+The entries of the block $A$ are $\ang{w_i,w_j}$ for $i,j=1,\dots,k$, so $A$ is the matrix of the form restricted to $W$. Since the form is nondegenerate on $W$, $A$ is invertible. The entries of the block $B$ are $\ang{w_i,v_j}$ for $i=1,\dots,k$ and $j=1,\dots,n-k$. If we can choose the vectors $v_1,\dots,v_{n-k}$ so that $B$ becomes zero, those vectors will be orthogonal to the basis of $W$, so they will be in the orthogonal space $W^\bot$. Then since $\B$ is a basis of $V$, it will follow that $V=W+W^\bot$, which is what we want to show.
+
+To achieve $B=0$, we change basis using a matrix with a block form
+\[P=\mat{I&Q\\0&I},\tag{8.4.7}\]
+where the block $Q$ remains to be determined. The new basis $\B'=\B P$ will have the form $(w_1,\dots,w_k;v_1',\dots,v_{n-k}')$. The basis of $W$ will not change. The matrix of the form with respect to the new basis will be
+\[M'=P^*MP=\mat{I&0\\Q^*&I}\mat{A&B\\C&D}\mat{I&Q\\0&I}=\mat{A&AQ+B\\\cdot&\cdot}.\tag{8.4.8}\]
+We don't need to compute the other entries. When we set $Q=-A\inv B$, the upper right block of $M'$ becomes zero, as desired.
+% Source PDF 250
+\origpage{238}%
+
+\smallskip\noindent\pt b Suppose that the form is nondegenerate on $V$ and on $W$. \pt a shows that $V=W\oplus W^\bot$. If we choose a basis for $V$ by appending bases for $W$ and $W^\bot$, the matrix of the form on $V$ will be a diagonal block matrix, where the blocks are the matrices of the form restricted to $W$ and to $W^\bot$. The matrix of the form on $V$ is invertible (8.4.4), so the blocks are invertible. It follows that the form is nondegenerate on $W^\bot$.
+\end{proof}
+
+\begin{lemma}{8.4.9}
+If a symmetric or Hermitian form is not identically zero, there is a vector $v$ in $V$ such that $\ang{v,v}\ne0$.
+\end{lemma}
+
+\begin{proof}
+If the form is not identically zero, there will be vectors $x$ and $y$ such that $\ang{x,y}$ is not zero. If the form is Hermitian, we replace $y$ by $cy$ where $c$ is a nonzero complex number, to make $\ang{x,y}$ real and still not zero. Then $\ang{y,x}=\ang{x,y}$. We expand:
+\[\ang{x+y,x+y}=\ang{x,x}+2\ang{x,y}+\ang{y,y}.\]
+Since the term $2\ang{x,y}$ isn't zero, at least one of the three other terms in the equation isn't zero.
+\end{proof}
+
+\begin{theorem}{8.4.10}
+Let $\form$ be a symmetric form on a real vector space $V$ or a Hermitian form on a complex vector space $V$. There exists an orthogonal basis for $V$.
+\end{theorem}
+
+\begin{proof}
+\emph{Case 1:} The form is identically zero. Then every basis is orthogonal.
+
+\smallskip\noindent\emph{Case 2:} The form is not identically zero. By induction on dimension, we may assume that there is an orthogonal basis for the restriction of the form to any proper subspace of $V$. We apply Lemma 8.4.9 and choose a vector $v_1$ with $\ang{v_1,v_1}\ne0$ as the first vector in our basis. Let $W$ be the span of $(v_1)$. The matrix of the form restricted to $W$ is the $1\x1$ matrix whose entry is $\ang{v_1,v_1}$. It is an invertible matrix, so the form is nondegenerate on $W$. By Theorem 8.4.5, $V=W\oplus W^\bot$. By our induction assumption, $W^\bot$ has an orthogonal basis, say $(v_2,\dots,v_n)$. Then $(v_1,v_2,\dots,v_n)$ will be an orthogonal basis of $V$.
+\end{proof}
+
+\subsection*{Orthogonal Projection}
+
+Suppose that our given form is nondegenerate on a subspace $W$. Theorem 8.4.5 tells us that $V$ is the direct sum $W\oplus W^\bot$. Every vector $v$ in $V$ can be written uniquely in the form $v=w+u$, with $w$ in $W$ and $u$ in $W^\bot$. The \emph{orthogonal projection} from $V$ to $W$ is the map $\pi:V\to W$ defined by $\pi(v)=w$. The decomposition $v=w+u$ is compatible with sums of vectors and with scalar multiplication, so $\pi$ is a linear transformation.
+
+The orthogonal projection is the unique linear transformation from $V$ to $W$ such that $\pi(w)=w$ if $w$ is in $W$ and $\pi(u)=0$ if $u$ is in $W^\bot$.
+
+\rem{Note} If the form is degenerate on a subspace $W$, the orthogonal projection to $W$ doesn't exist. The reason is that $W\cap W^\bot$ will contain a nonzero element $x$, and it will be impossible to have both $\pi(x)=x$ and $\pi(x)=0$. \qed
+
+The next theorem provides a very important formula for orthogonal projection.
+% Source PDF 251
+\origpage{239}%
+
+\begin{theorem}{8.4.11}[Projection Formula.]
+Let $\form$ be a symmetric form on a real vector space $V$ or a Hermitian form on a complex vector space $V$, and let $W$ be a subspace of $V$ on which the form is nondegenerate. If $(w_1,\dots,w_k)$ is an orthogonal basis for $W$, the orthogonal projection $\pi:V\to W$ is given by the formula $\pi(v)=w_1c_1+\cdots+w_kc_k$, where
+\[c_i=\frac{\ang{w_i,v}}{\ang{w_i,w_i}}.\]
+\end{theorem}
+
+\begin{proof}
+Because the form is nondegenerate on $W$ and its matrix with respect to an orthogonal basis is diagonal, $\ang{w_i,w_i}\ne0$. The formula makes sense. Given a vector $v$, let $w$ denote the vector $w_1c_1+\cdots+w_kc_k$, with $c_i$ as above. This is an element of $W$, so if we show that $v-w=u$ is in $W^\bot$, it will follow that $\pi(v)=w$, as the theorem asserts. To show that $u$ is in $W^\bot$, we show that $\ang{w_i,u}=0$ for $i=1,\dots,k$. We remember that $\ang{w_i,w_j}=0$ if $i\ne j$. Then
+\begin{align*}\ang{w_i,u}&=\ang{w_i,v}-\ang{w_i,w}=\ang{w_i,v}-\bigl(\ang{w_i,w_1}c_1+\cdots+\ang{w_i,w_k}c_k\bigr)\\
+&=\ang{w_i,v}-\ang{w_i,w_i}c_i=0.\qedhere\end{align*}
+\end{proof}
+
+\rem{Warning} This projection formula is not correct unless the basis is orthogonal.
+
+\begin{example}{8.4.12}
+Let $V$ be the space $\R^3$ of column vectors, and let $\ang{v,w}$ denote the dot product form. Let $W$ be the subspace spanned by the vector $w_1$ whose coordinate vector is $(1,1,1)^\T$. Let $(x_1,x_2,x_3)^\T$ be the coordinate vector of a vector $v$. Then $\ang{w_1,v}=x_1+x_2+x_3$. The projection formula reads $\pi(v)=w_1c$, where $c=(x_1+x_2+x_3)/3$. \qed
+\end{example}
+
+If a form is nondegenerate on the whole space $V$, the orthogonal projection from $V$ to $V$ will be the identity map. The projection formula is interesting in this case too, because it can be used to compute the coordinates of a vector $v$ with respect to an orthogonal basis.
+
+\begin{corollary}{8.4.13}
+Let $\form$ be a nondegenerate symmetric form on a real vector space $V$ or a nondegenerate Hermitian form on a complex vector space $V$, let $(v_1,\dots,v_n)$ be an orthogonal basis for $V$, and let $v$ be any vector. Then $v=v_1c_1+\cdots+v_nc_n$, where
+\[c_i=\frac{\ang{v_i,v}}{\ang{v_i,v_i}}.\eqqed\]
+\end{corollary}
+
+\begin{example}{8.4.14}
+Let $\B=(v_1,v_2,v_3)$ be the orthogonal basis of $\R^3$ whose coordinate vectors are
+\[\mat{1\\1\\1},\mat{1\\-1\\0},\mat{1\\1\\-2}.\]
+Let $v$ be a vector with coordinate vector $(x_1,x_2,x_3)^\T$. Then $v=v_1c_1+v_2c_2+v_3c_3$ and
+\[c_1=(x_1+x_2+x_3)/3,\quad c_2=(x_1-x_2)/2,\quad c_3=(x_1+x_2-2x_3)/6.\eqqed\]
+\end{example}
+
+Next, we consider scaling of the vectors that make up an orthogonal basis.
+% Source PDF 252
+\origpage{240}%
+
+\begin{corollary}{8.4.15}
+Let $\form$ be a symmetric form on a real vector space $V$ or a Hermitian form on a complex vector space $V$.
+\begin{parts}
+\item There is an orthogonal basis $\B=(v_1,\dots,v_n)$ for $V$ with the property that for each $i$, $\ang{v_i,v_i}$ is equal to $1$, $-1$, or $0$.
+\item \emph{Matrix form}: If $A$ is a real symmetric $n\x n$ matrix, there is an invertible real matrix $P$ such that $P^\T AP$ is a diagonal matrix, each of whose diagonal entries is $1$, $-1$, or $0$. If $A$ is a complex Hermitian $n\x n$ matrix, there is an invertible complex matrix $P$ such that $P^*AP$ is a diagonal matrix, each of whose diagonal entries is $1$, $-1$, or $0$.
+\end{parts}
+\end{corollary}
+
+\begin{proof}
+\pt a Let $(v_1,\dots,v_n)$ be an orthogonal basis. If $v$ is a vector, then for any nonzero \emph{real} number $c$, $\ang{cv,cv}=c^2\ang{v,v}$, and $c^2$ can be any positive real number. So if we multiply $v_i$ by a scalar, we can adjust the real number $\ang{v_i,v_i}$ by an arbitrary positive real number. This proves \pt a. Part \pt b follows in the usual way, by applying \pt a to the form $X^*AY$.
+\end{proof}
+
+If we arrange an orthogonal basis that has been scaled suitably, the matrix of the form will have a block decomposition
+\[A=\mat{I_p\\&-I_m\\&&0_z},\tag{8.4.16}\]
+where $p$, $m$, and $z$ are the numbers of 1's, $-1$'s, and 0's on the diagonal, and $p+m+z=n$. The form is nondegenerate if and only if $z=0$.
+
+If the form is nondegenerate, the pair of integers $(p,m)$ is called the \emph{signature} of the form. \emph{Sylvester's Law} (see Exercise 4.21) asserts that the signature does not depend on the choice of the orthogonal basis.
+
+The notation $I_{p,m}$ is often used to denote the diagonal matrix
+\[I_{p,m}=\mat{I_p\\&-I_m}.\tag{8.4.17}\]
+With this notation, the matrix (8.2.2) that represents the Lorentz form is $I_{3,1}$.
+
+The form is positive definite if and only if $m$ and $z$ are both zero. Then the normalized basis has the property that $\ang{v_i,v_i}=1$ for each $i$, and $\ang{v_i,v_j}=0$ when $i\ne j$. This is called an \emph{orthonormal basis}, in agreement with the terminology introduced before, for bases of $\R^n$ (5.1.8). An orthonormal basis $\B$ refers the form back to dot product on $\R^n$ or to the standard Hermitian form on $\C^n$. That is, if $v=\B X$ and $w=\B Y$, then $\ang{v,w}=X^*Y$. An orthonormal basis exists if and only if the form is positive definite.
+
+\rem{Note} If $\B$ is an orthonormal basis for a subspace $W$ of $V$, the projection from $V$ to $W$ is given by the formula $\pi(v)=w_1c_1+\cdots w_kc_k$, where $c_i=\ang{w_i,v}$. The projection formula is simpler because the denominators $\ang{w_i,w_i}$ in (8.4.11) are equal to 1. However, normalizing the vectors requires extracting a square root, and because of this, it is sometimes preferable to work with an orthogonal basis without normalizing. \qed
+
+The proof of the remaining implication (iii) $\Rightarrow$ (i) of Theorem 8.2.5 follows from this discussion:
+% Source PDF 253
+\origpage{241}%
+
+\begin{corollary}{8.4.18}
+If a real matrix $A$ is symmetric and positive definite, then the form $X^\T AY$ represents dot product with respect to some basis of $\R^n$.
+\end{corollary}
+
+When a positive definite symmetric or Hermitian form is given, the projection formula provides an inductive method, called the \emph{Gram-Schmidt procedure}, to produce an orthonormal basis, starting with an arbitrary basis $(v_1,\dots,v_n)$. The procedure is as follows: Let $V_k$ denote the space spanned by the basis vectors $(v_1,\dots,v_k)$. Suppose that, for some $k\le n$, we have found an orthonormal basis $(w_1,\dots,w_{k-1})$ for $V_{k-1}$. Let $\pi$ denote the orthogonal projection from $V$ to $V_{k-1}$. Then $\pi(v_k)=w_1c_1+\cdots+w_{k-1}c_{k-1}$, where $c_i=\ang{w_i,v_k}$, and $w_k=v_k-\pi(v_k)$ is orthogonal to $V_{k-1}$. When we normalize $\ang{w_k,w_k}$ to 1, the set $(w_1,\dots,w_k)$ will be an orthonormal basis for $V_k$. \qed
+
+The last topic of this section is a criterion for a symmetric form to be positive definite in terms of its matrix with respect to an arbitrary basis. Let $A=(a_{ij})$ be the matrix of a symmetric form with respect to a basis $\B=(v_1,\dots,v_n)$ of $V$, and let $A_k$ denote the $k\x k$ minor made up of the matrix entries $a_{ij}$ with $i,j\le k$:
+\[A_1=[a_{11}],\ A_2=\mat{a_{11}&a_{12}\\a_{21}&a_{22}},\ \dots,\ A_n=A.\]
+
+\begin{theorem}{8.4.19}
+The form and the matrix are positive definite if and only if $\det A_k>0$ for $k=1,\dots,n$.
+\end{theorem}
+
+\noindent We leave the proof as an exercise. \qed
+
+For example, the matrix $A=\smat{2&1\\1&1}$ is positive definite, because $\det[2]$ and $\det A$ are both positive.
+
+\section{Euclidean Spaces and Hermitian Spaces}
+
+When we work in $\R^n$, we may wish to change the basis. But if our problem involves dot products -- if length or orthogonality of vectors is involved -- a change to an arbitrary new basis may be undesirable, because it will not preserve length and orthogonality. It is best to restrict oneself to orthonormal bases, so that dot products are preserved. The concept of a Euclidean space provides us with a framework in which to do this. A real vector space together with a positive definite symmetric form is called a \emph{Euclidean space}, and a complex vector space together with a positive definite Hermitian form is called a \emph{Hermitian space}.
+
+The space $\R^n$, with dot product, is the \emph{standard Euclidean space}. An orthonormal basis for any Euclidean space will refer the space back to the standard Euclidean space. Similarly, the standard Hermitian form $\ang{X,Y}=X^*Y$ makes $\C^n$ into the \emph{standard Hermitian space}, and an orthonormal basis for any Hermitian space will refer the form back to the standard Hermitian space. The only significant difference between an arbitrary Euclidean or Hermitian space and the standard Euclidean or Hermitian space is that no orthonormal basis is preferred. Nevertheless, when working in such spaces we always use orthonormal bases, though none have been picked out for us. A change of orthonormal bases will be given by a matrix that is orthogonal or unitary, according to the case.
+% Source PDF 254
+\origpage{242}%
+
+\begin{corollary}{8.5.1}
+Let $V$ be a Euclidean or a Hermitian space, with positive definite form $\form$, and let $W$ be a subspace of $V$. The form is nondegenerate on $W$, and therefore $V=W\oplus W^\bot$.
+\end{corollary}
+
+\begin{proof}
+If $w$ is a nonzero vector in $W$, then $\ang{w,w}$ is a positive real number. It is not zero, and therefore $w$ is not a null vector in $V$ or in $W$. The nullspaces are zero.
+\end{proof}
+
+What we have learned about symmetric forms allows us to interpret the length of a vector and the angle between two vectors $v$ and $w$ in a Euclidean space $V$. Let's set aside the special case that these vectors are dependent, and assume that they span a two-dimensional subspace $W$. When we restrict the form, $W$ becomes a Euclidean space of dimension 2. So $W$ has an orthonormal basis $(w_1,w_2)$, and via this basis, the vectors $v$ and $w$ will have coordinate vectors in $\R^2$. We'll denote these two-dimensional coordinate vectors by lowercase letters $x$ and $y$. They aren't the coordinate vectors that we would obtain using an orthonormal basis for the whole space $V$, but we will have $\ang{v,w}=x^\T y$, and this allows us to interpret geometric properties of the form in terms of dot product in $\R^2$.
+
+The \emph{length} $|v|$ of a vector $v$ is defined by the formula $|v|^2=\ang{v,v}$. If $x$ is the coordinate vector of $v$ in $\R^2$, then $|v|^2=x^\T x$. The \emph{law of cosines} $(x\cdot y)=|x||y|\cos\theta$ in $\R^2$ becomes
+\[\ang{v,w}=|v||w|\cos\theta,\tag{8.5.2}\]
+where $\theta$ is the angle between $x$ and $y$. Since this formula expresses $\cos\theta$ in terms of the form, it defines the unoriented \emph{angle} $\theta$ between vectors $v$ and $w$. But the ambiguity of sign in the angle that arises because $\cos\theta=\cos(-\theta)$ can't be eliminated. When one views a plane in $\R^3$ from its front and its back, the angles one sees differ by sign.
+
+\section{The Spectral Theorem}
+
+In this section, we analyze certain linear operators on a Hermitian space.
+
+Let $T:V\to V$ be a linear operator on a Hermitian space $V$, and let $A$ be the matrix of $T$ with respect to an orthonormal basis $\B$. The \emph{adjoint operator} $T^*:V\to V$ is the operator whose matrix with respect to the same basis is the adjoint matrix $A^*$.
+
+If we change to a new orthonormal basis $\B'$, the basechange matrix $P$ will be unitary, and the new matrix of $T$ will have the form $A'=P^*AP=P\inv AP$. Its adjoint will be $A'^*=P^*A^*P$. This is the matrix of $T^*$ with respect to the new basis. So the definition of $T^*$ makes sense: It is independent of the orthonormal basis.
+
+The rules (8.3.5) for computing with adjoint matrices carry over to adjoint operators:
+\[(T+U)^*=T^*+U^*,\quad(TU)^*=U^*T^*,\quad T^{**}=T.\tag{8.6.1}\]
+
+A \emph{normal} matrix is a complex matrix $A$ that commutes with its adjoint: $A^*A=AA^*$. In itself, this isn't a particularly important class of matrices, but is the natural class for which to state the Spectral Theorem that we prove in this section, and it includes two important classes: Hermitian matrices ($A^*=A$) and unitary matrices ($A^*=A\inv$).
+
+\begin{lemma}{8.6.2}
+Let $A$ be a complex $n\x n$ matrix and let $P$ be an $n\x n$ unitary matrix. If $A$ is normal, Hermitian, or unitary, so is $P^*AP$. \qed
+\end{lemma}
+
+A linear operator $T$ on a Hermitian space is called \emph{normal}, \emph{Hermitian}, or \emph{unitary} if its matrix with respect to an orthonormal basis has the same property. So $T$ is normal
+% Source PDF 255
+\origpage{243}%
+if $T^*T=TT^*$, Hermitian if $T^*=T$, and unitary if $T^*T=I$. A Hermitian operator is sometimes called a \emph{self-adjoint operator}, but we won't use that terminology.
+
+The next proposition interprets these conditions in terms of the form.
+
+\begin{proposition}{8.6.3}
+Let $T$ be a linear operator on a Hermitian space $V$, and let $T^*$ be the adjoint operator.
+\begin{parts}
+\item For all $v$ and $w$ in $V$, $\ang{Tv,w}=\ang{v,T^*w}$ and $\ang{v,Tw}=\ang{T^*v,w}$
+\item $T$ is normal if and only if, for all $v$ and $w$ in $V$, $\ang{Tv,Tw}=\ang{T^*v,T^*w}$.
+\item $T$ is Hermitian if and only if, for all $v$ and $w$ in $V$, $\ang{Tv,w}=\ang{v,Tw}$.
+\item $T$ is unitary if and only if, for all $v$ and $w$ in $V$, $\ang{Tv,Tw}=\ang{v,w}$.
+\end{parts}
+\end{proposition}
+
+\begin{proof}
+\pt a Let $A$ be the matrix of the operator $T$ with respect to an orthonormal basis $\B$. With $v=\B X$ and $w=\B Y$ as usual, $\ang{Tv,w}=(AX)^*Y=X^*A^*Y$ and $\ang{v,T^*w}=X^*A^*Y$. Therefore $\ang{Tv,w}=\ang{v,T^*w}$. The proof of the other formula of \pt a is similar.
+
+\smallskip\noindent\pt b We substitute $T^*v$ for $v$ into the first equation of \pt a: $\ang{TT^*v,w}=\ang{T^*v,T^*w}$. Similarly, substituting $Tv$ for $v$ into the second equation of \pt a: $\ang{Tv,Tw}=\ang{T^*Tv,w}$. So if $T$ is normal, then $\ang{Tv,Tw}=\ang{T^*v,T^*w}$. The converse follows by applying Proposition 8.4.3 to the two vectors $T^*Tv$ and $TT^*v$. The proofs of \pt c and \pt d are similar.
+\end{proof}
+
+Let $T$ be a linear operator on a Hermitian space $V$. As before, a subspace $W$ of $V$ is \emph{$T$-invariant} if $TW\subset W$. A linear operator $T$ will restrict to a linear operator on a $T$-invariant subspace, and if $T$ is normal, Hermitian, or unitary, the restricted operator will have the same property. This follows from Proposition 8.6.3.
+
+\begin{proposition}{8.6.4}
+Let $T$ be a linear operator on a Hermitian space $V$ and let $W$ be a subspace of $V$. If $W$ is $T$-invariant, then the orthogonal space $W^\bot$ is $T^*$-invariant. If $W$ is $T^*$-invariant then $W^\bot$ is $T$-invariant.
+\end{proposition}
+
+\begin{proof}
+Suppose that $W$ is $T$-invariant. To show that $W^\bot$ is $T^*$-invariant, we must show that if $u$ is in $W^\bot$, then $T^*u$ is also in $W^\bot$, which by definition of $W^\bot$ means that $\ang{w,T^*u}=0$ for all $w$ in $W$. By Proposition 8.6.3, $\ang{w,T^*u}=\ang{Tw,u}$. Since $W$ is $T$-invariant, $Tw$ is in $W$. Then since $u$ is in $W^\bot$, $\ang{Tw,u}=0$. So $\ang{w,T^*u}=0$, as required. Since $T^{**}=T$, one obtains the second assertion by interchanging the roles of $T$ and $T^*$.
+\end{proof}
+
+The next theorem is the main place that we use the hypothesis that the form given on $V$ be positive definite.
+
+\begin{theorem}{8.6.5}
+Let $T$ be a normal operator on a Hermitian space $V$, and let $v$ be an eigenvector of $T$ with eigenvalue $\lambda$. Then $v$ is also an eigenvector of $T^*$, with eigenvalue $\bb\lambda$.
+\end{theorem}
+
+\begin{proof}
+\emph{Case 1:} $\lambda=0$. Then $Tv=0$, and we must show that $T^*v=0$. Since the form is positive definite, it suffices to show that $\ang{T^*v,T^*v}=0$. By Proposition 8.6.3, $\ang{T^*v,T^*v}=\ang{Tv,Tv}=\ang{0,0}=0$.
+
+\smallskip\noindent\emph{Case 2:} $\lambda$ is arbitrary. Let $S$ denote the linear operator $T-\lambda I$. Then $v$ is an eigenvector for $S$ with eigenvalue zero: $Sv=0$. Moreover, $S^*=T^*-\bb\lambda I$. You can check that $S$ is a normal
+% Source PDF 256
+\origpage{244}%
+operator. By Case 1, $v$ is an eigenvector for $S^*$ with eigenvalue 0: $S^*v=T^*v-\bb\lambda v=0$. This shows that $v$ is an eigenvector of $T^*$ with eigenvalue $\bb\lambda$.
+\end{proof}
+
+\begin{theorem}{8.6.6}[Spectral Theorem for Normal Operators]
+\begin{parts}
+\item Let $T$ be a normal operator on a Hermitian space $V$. There is an orthonormal basis of $V$ consisting of eigenvectors for $T$.
+\item \emph{Matrix form:} Let $A$ be a normal matrix. There is a unitary matrix $P$ such that $P^*AP$ is diagonal.
+\end{parts}
+\end{theorem}
+
+\begin{proof}
+\pt a We choose an eigenvector $v_1$ for $T$, and normalize its length to 1. Theorem 8.6.5 tells us that $v_1$ is also an eigenvector for $T^*$. Therefore the one-dimensional subspace $W$ spanned by $v_1$ is $T^*$-invariant. By Proposition 8.6.4, $W^\bot$ is $T$-invariant. We also know that $V=W\oplus W^\bot$. The restriction of $T$ to any invariant subspace, including $W^\bot$, is a normal operator. By induction on dimension, we may assume that $W^\bot$ has an orthonormal basis of eigenvectors, say $(v_2,\dots,v_n)$. Adding $v_1$ to this set yields an orthonormal basis of $V$ of eigenvectors for $T$.
+
+\smallskip\noindent\pt b This is proved from \pt a in the usual way. We regard $A$ as the matrix of the normal operator of multiplication by $A$ on $\C^n$. By \pt a there is an orthonormal basis $\B$ consisting of eigenvectors. The matrix $P$ of change of basis from $\bv E$ to $\B$ is unitary, and the matrix of the operator with respect to the new basis, which is $P^*AP$, is diagonal.
+\end{proof}
+
+The next corollaries are obtained by applying the Spectral Theorem to the two most important types of normal matrices.
+
+\begin{corollary}{8.6.7}[Spectral Theorem for Hermitian Operators.]
+\begin{parts}
+\item Let $T$ be a Hermitian operator on a Hermitian space $V$.
+\begin{parts}[label=\textbf{(\roman*)}]
+\item There is an orthonormal basis of $V$ consisting of eigenvectors of $T$.
+\item The eigenvalues of $T$ are real numbers.
+\end{parts}
+\item \emph{Matrix form:} Let $A$ be a Hermitian matrix.
+\begin{parts}[label=\textbf{(\roman*)}]
+\item There is a unitary matrix $P$ such that $P^*AP$ is a real diagonal matrix.
+\item The eigenvalues of $A$ are real numbers.
+\end{parts}
+\end{parts}
+\end{corollary}
+
+\begin{proof}
+Part \pt b(ii) has been proved before (Theorem 8.3.11) and \pt a(i) follows from the Spectral Theorem for normal operators. The other assertions are variants.
+\end{proof}
+
+\begin{corollary}{8.6.8}[Spectral Theorem for Unitary Matrices.]
+\begin{parts}
+\item Let $A$ be a unitary matrix. There is a unitary matrix $P$ such that $P^*AP$ is diagonal.
+\item Every conjugacy class in the unitary group $U_n$ contains a diagonal matrix. \qed
+\end{parts}
+\end{corollary}
+
+To diagonalize a Hermitian matrix $M$, one can proceed by determining its eigenvectors. If the eigenvalues are distinct, the corresponding eigenvectors will be orthogonal, and one can normalize their lengths to 1. This follows from the Spectral Theorem. For
+% Source PDF 257
+\origpage{245}%
+example, $v_1{}'=\smat{1\\-i}$ and $v_2'=\smat{1\\i}$ are eigenvectors of the Hermitian matrix $M=\smat{2&i\\-i&2}$, with eigenvalues 3 and 1, respectively. We normalize their lengths to 1 by the factor $1/\sqrt2$, obtaining the unitary matrix $P=\frac1{\sqrt2}\smat{1&1\\-i&i}$. Then $P^*MP=\smat{3\\&1}$.
+
+\noindent However, the Spectral Theorem asserts that a Hermitian matrix can be diagonalized even when its eigenvalues aren't distinct. For instance, the only $2\x2$ Hermitian matrix whose characteristic polynomial has a double root $\lambda$ is $\lambda I$.
+
+\medskip
+What we have proved for Hermitian matrices has analogues for real symmetric matrices. A \emph{symmetric operator} $T$ on a Euclidean space $V$ is a linear operator whose matrix with respect to an orthonormal basis is symmetric. Similarly, an \emph{orthogonal operator} $T$ on a Euclidean space $V$ is a linear operator whose matrix with respect to an orthonormal basis is orthogonal.
+
+\begin{proposition}{8.6.9}
+Let $T$ be a linear operator on a Euclidean space $V$.
+\begin{parts}
+\item $T$ is symmetric if and only if, for all $v$ and $w$ in $V$, $\ang{Tv,w}=\ang{v,Tw}$.
+\item $T$ is orthogonal if and only if, for all $v$ and $w$ in $V$, $\ang{Tv,Tw}=\ang{v,w}$. \qed
+\end{parts}
+\end{proposition}
+
+\begin{theorem}{8.6.10}[Spectral Theorem for Symmetric Operators.]
+\begin{parts}
+\item Let $T$ be a symmetric operator on a Euclidean space $V$.
+\begin{parts}[label=\textbf{(\roman*)}]
+\item There is an orthonormal basis of $V$ consisting of eigenvectors of $T$.
+\item The eigenvalues of $T$ are real numbers.
+\end{parts}
+\item \emph{Matrix form:} Let $A$ be a real symmetric matrix.
+\begin{parts}[label=\textbf{(\roman*)}]
+\item There is an orthogonal matrix $P$ such that $P^\T AP$ is a real diagonal matrix.
+\item The eigenvalues of $A$ are real numbers.
+\end{parts}
+\end{parts}
+\end{theorem}
+
+\begin{proof}
+We have noted \pt b(ii) before (Corollary 8.3.12), and \pt a(ii) follows. Knowing this, the proof of \pt a(i) follows the pattern of the proof of Theorem 8.6.6.
+\end{proof}
+
+The Spectral Theorem is a powerful tool. When faced with a Hermitian operator or a Hermitian matrix, it should be an automatic response to apply that theorem.
+
+\section{Conics and Quadrics}
+
+Ellipses, hyperbolas, and parabolas are called \emph{conics}. They are loci in $\R^2$ defined by quadratic equations $f=0$, where
+\[f(x_1,x_2)=a_{11}x_1^2+2a_{12}x_1x_2+a_{22}x_2^2+b_1x_1+b_2x_2+c,\tag{8.7.1}\]
+and the coefficients $a_{ij}$, $b_i$, and $c$ are real numbers. (The reason that the coefficient of $x_1x_2$ is written as $2a_{12}$ will be explained presently.) If the locus $f=0$ of a quadratic equation is not a conic, we call it a \emph{degenerate conic}. A degenerate conic can be a pair of lines, a single line, a point, or empty, depending on the equation. To emphasize that a particular locus is
+% Source PDF 258
+\origpage{246}%
+not degenerate, we may sometimes refer to it as a \emph{nondegenerate conic}. The term \emph{quadric} is used to designate an analogous locus in three or more dimensions.
+
+We propose to describe the orbits of the conics under the action of the group of isometries of the plane. Two nondegenerate conics are in the same orbit if and only if they are congruent geometric figures.
+
+The quadratic part of the polynomial $f(x_1,x_2)$ is called a \emph{quadratic form}:
+\[q(x_1,x_2)=a_{11}x_1^2+2a_{12}x_1x_2+a_{22}x_2^2.\tag{8.7.2}\]
+A quadratic form in any number of variables is a polynomial, each of whose terms has degree 2 in the variables. It is convenient to express the quadratic form $q$ in matrix notation. To do this, we introduce the symmetric matrix
+\[A=\mat{a_{11}&a_{12}\\a_{12}&a_{22}}\tag{8.7.3}\]
+Then if $X=(x_1,x_2)^\T$, the quadratic form can be written as $q(x_1,x_2)=X^\T AX$. We put the coefficient 2 into Formulas 8.7.1 and 8.7.2 in order to avoid some coefficients $\frac12$ in this matrix. If we also introduce the $1\x2$ matrix $B=[b_1\,b_2]$, the equation $f=0$ can be written compactly in matrix notation as
+\[X^\T AX+BX+c=0.\tag{8.7.4}\]
+
+\begin{theorem}{8.7.5}
+Every nondegenerate conic is congruent to one of the following loci, where the coefficients $a_{11}$ and $a_{22}$ are positive:
+\[\begin{array}{l@{\quad}l@{\ \ }l@{\quad}l}
+\textit{Ellipse:}&a_{11}x_1^2+a_{22}x_2^2&-1&=0,\\[3pt]
+\textit{Hyperbola:}&a_{11}x_1^2-a_{22}x_2^2&-1&=0,\\[3pt]
+\textit{Parabola:}&a_{11}x_1^2&-x_2&=0.
+\end{array}\]
+The coefficients $a_{11}$ and $a_{22}$ are determined by the congruence class of the conic, except that they can be interchanged in the equation of an ellipse.
+\end{theorem}
+
+\begin{proof}
+We simplify the equation (8.7.4) in two steps, first applying an orthogonal transformation to diagonalize the matrix $A$ and then applying a translation to eliminate the linear terms and the constant term when possible.
+
+The Spectral Theorem for symmetric operators (8.6.10) asserts that there is a $2\x2$ orthogonal matrix $P$ such that $P^\T AP$ is diagonal. We make the change of variable $PX'=X$, and substitute into (8.7.4):
+\[X'^\T A'X'+B'X'+c=0\tag{8.7.6}\]
+where $A'=P^\T AP$ and $B'=BP$. With this orthogonal change of variable, the quadratic form becomes diagonal, that is, the coefficient of $x_1'x_2'$ is zero. We drop the primes. When the quadratic form is diagonal, $f$ has the form
+\[f(x_1,x_2)=a_{11}x_1^2+a_{22}x_2^2+b_1x_1+b_2x_2+c.\]
+% Source PDF 259
+\origpage{247}%
+To continue, we eliminate $b_i$ by ``completing squares,'' with the substitutions
+\[x_i=\left(x_i'-\frac{b_i}{2a_{ii}}\right).\tag{8.7.7}\]
+This substitution corresponds to a translation of coordinates. Dropping primes again, $f$ becomes
+\[f(x_1,x_2)=a_{11}x_1^2+a_{22}x_2^2+c=0,\tag{8.7.8}\]
+where the constant term $c$ has changed. The new constant can be computed when needed. When it is zero, the locus is degenerate. Assuming that $c\ne0$, we can multiply $f$ by a scalar to change $c$ to $-1$. If $a_{ii}$ are both negative, the locus is empty, hence degenerate. So at least one of the coefficients is positive, and we may assume that $a_{11}>0$. Then we are left with the equations of the ellipses and the hyperbolas in the statement of the theorem.
+
+The parabola arises because the substitution made to eliminate the linear coefficient $b_i$ requires $a_{ii}$ to be nonzero. Since the equation $f$ is supposed to be quadratic, these coefficients aren't both zero, and we may assume $a_{11}\ne0$. If $a_{22}=0$ but $b_2\ne0$, we eliminate $b_1$ and use the substitution
+\[x_2=x_2'-c/b_2\tag{8.7.9}\]
+to eliminate the constant term. Adjusting $f$ by a scalar factor and eliminating degenerate cases leaves us with the equation of the parabola.
+\end{proof}
+
+\begin{example}{8.7.10}
+Let $f$ be the quadratic polynomial $x_1^2+2x_1x_2-x_2^2+2x_1+2x_2-1$. Then
+\[A=\mat{1&1\\1&-1},\quad B=[2\ \ 2],\quad\text{and}\quad c=-1.\]
+The eigenvalues of $A$ are $\pm\sqrt2$. Setting $a=\sqrt2-1$ and $b=\sqrt2+1$, the vectors
+\[v_1=\mat{1\\a},\quad v_2=\mat{-1\\b}\]
+are eigenvectors with eigenvalues $\sqrt2$ and $-\sqrt2$, respectively. They are orthogonal, and when we normalize their lengths to 1, they will form an orthonormal basis $\B$ such that $[\B]\inv A[\B]$ is diagonal. Unfortunately, the square length of $v_1$ is $4-2\sqrt2$. To normalize its length to 1, we must divide by $\sqrt{4-2\sqrt2}$. It is unpleasant to continue this computation by hand.
+
+If a quadratic equation $f(x_1,x_2)=0$ is given, we can determine the type of conic that it represents most simply by allowing arbitrary changes of basis, not necessarily orthogonal ones. A nonorthogonal change will distort an ellipse but it will not change an ellipse into a hyperbola, a parabola, or a degenerate conic. If we wish only to identify the type of conic, arbitrary changes of basis are permissible.
+
+We proceed as in (8.7.6), but with a nonorthogonal change of basis:
+\[P=\mat{1&-1\\&1},\quad P^\T AP=\mat{1\\-1&1}\mat{1&1\\1&-1}\mat{1&-1\\&1}=\mat{1\\&-2},\quad BP=[2\ \ 0].\]
+% Source PDF 260
+\origpage{248}%
+Dropping primes, the new equation becomes $x_1^2-2x_2^2+2x_1-1=0$, and completing the square yields $x_1^2-2x_2^2-2=0$, a hyperbola. So the original locus is a hyperbola too.
+
+By the way, the matrix $A$ is positive or negative definite in the equation of an ellipse and indefinite in the equation of a hyperbola. The matrix $A$ shown above is indefinite. We could have seen right away that the locus we have just inspected was either a hyperbola or a degenerate conic. \qed
+\end{example}
+
+The method used to describe conics can be applied to classify quadrics in any dimension. The general quadratic equation has the form $f=0$, where
+\[f(x_1,\dots,x_n)=\sum_ia_{ii}x_i^2+\sum_{i<j}2a_{ij}x_ix_j+\sum_ib_ix_i+c.\tag{8.7.11}\]
+Let matrices $A$ and $B$ be defined by
+\[A=\mat{a_{11}&\cdots&a_{1n}\\\vdots&&\vdots\\\vdots&&\vdots\\a_{1n}&\cdots&a_{nn}},\quad B=[b_1\ \cdots\ b_n].\]
+Then
+\[f(x_1,\dots,x_n)=X^\T AX+BX+c.\tag{8.7.12}\]
+The associated quadratic form is
+\[q(x_1,\dots,x_n)=X^\T AX.\tag{8.7.13}\]
+According to the Spectral Theorem for symmetric operators, the matrix $A$ can be diagonalized by an orthogonal transformation $P$. When $A$ is diagonal, the linear terms and the constant term may be eliminated, so far as possible, as above. Here is the classification in three variables:
+
+\begin{theorem}{8.7.14}
+The congruence classes of nondegenerate quadrics in $\R^3$ are represented by the following loci, in which $a_{ii}$ are positive real numbers:
+\[\begin{array}{l@{\quad}r@{\ \ }l}
+\textit{Ellipsoids:}&a_{11}x_1^2+a_{22}x_2^2+a_{33}x_3^2-1&=0,\\[2pt]
+\textit{One-sheeted hyperboloids:}&a_{11}x_1^2+a_{22}x_2^2-a_{33}x_3^2-1&=0,\\[2pt]
+\textit{Two-sheeted hyperboloids:}&a_{11}x_1^2-a_{22}x_2^2-a_{33}x_3^2-1&=0,\\[2pt]
+\textit{Elliptic paraboloids:}&a_{11}x_1^2+a_{22}x_2^2-x_3&=0,\\[2pt]
+\textit{Hyperbolic paraboloids:}&a_{11}x_1^2-a_{22}x_2^2-x_3&=0.
+\end{array}\eqqed\]
+\end{theorem}
+
+A word is in order about the case that $B$ and $c$ are zero in the quadratic polynomial $f(x_1,x_2,x_3)$ (8.7.12), i.e, that $f$ is equal to its quadratic form $q$ (8.7.13). The locus $\{q=0\}$
+% Source PDF 261
+\origpage{249}%
+is considered degenerate, but is interesting. Let's call it $Q$. Since all of the terms $a_{ij}x_ix_j$ that appear in $q$ have degree 2,
+\[q(\lambda x_1,\lambda x_2,\lambda x_3)=\lambda^2q(x_1,x_2,x_3).\tag{8.7.15}\]
+for any real number $\lambda$. Consequently, if a point $X\ne0$ lies on $Q$, i.e., if $q(X)=0$, then $q(\lambda X)=0$ too, so $\lambda X$ lies on $Q$ for every real number $\lambda$. Therefore $Q$ is a union of lines through the origin, a double cone.
+
+For example, suppose that $q$ is the diagonal quadratic form
+\[a_{11}x_1^2+a_{22}x_2^2-x_3^2,\]
+where $a_{ii}$ are positive. When we intersect the locus $Q$ with the plane $x_3=1$, we obtain an ellipse $a_{11}x_1^2+a_{22}x_2^2=1$ in the remaining variables. In this case $Q$ is the union of lines through the origin and the points of this ellipse.
+\bookfig{8.7.16}{fig8_7_16}{Hyperboloids Near to a Cone.}
+
+\noindent Notice that $q(x)$ is positive in the exterior of the double cone, and negative in its interior. (The value of $q(x)$ changes sign only when one crosses $Q$.) So for any $r>0$, the locus $a_{11}x_1^2+a_{22}x_2^2-x_3^2-r=0$ lies in the exterior of the double cone. It is a one-sheeted hyperboloid, while the locus $a_{11}x_1^2+a_{22}x_2^2-x_3^2+r=0$ lies in the interior, and is a two-sheeted hyperboloid.
+
+Similar reasoning can be applied to any homogeneous polynomial $g(x_1,\dots,x_n)$, any polynomial in which all of the terms have the same degree $d$. If $g$ is homogeneous of degree $d$, $g(\lambda x)=\lambda^dg(x)$, and because of this, the locus $\{g=0\}$ will also be a union of lines through the origin.
+
+\section{Skew-Symmetric Forms}
+
+The description of skew-symmetric bilinear forms is the same for any field of scalars, so in this section we allow vector spaces over an arbitrary field $F$. However, as usual, it may be best to think of real vector spaces when going through this for the first time.
+% Source PDF 262
+\origpage{250}%
+
+A bilinear form $\form$ on a vector space $V$ is \emph{skew-symmetric} if it has either one of the following equivalent properties:
+\[\ang{v,v}=0\quad\text{for all $v$ in $V$,\quad or}\tag{8.8.1}\]
+\[\ang{u,v}=-\ang{v,u}\quad\text{for all $u$ and $v$ in $V$.}\tag{8.8.2}\]
+
+To be more precise, these conditions are equivalent whenever the field of scalars has characteristic different from 2. If $F$ has characteristic 2, the first condition (8.8.1) is the correct one. The fact that (8.8.1) implies (8.8.2) is proved by expanding $\ang{u+v,u+v}$:
+\[\ang{u+v,u+v}=\ang{u,u}+\ang{u,v}+\ang{v,u}+\ang{v,v},\]
+and using the fact that $\ang{u,u}=\ang{v,v}=\ang{u+v,u+v}=0$. Conversely, if the second condition holds, then setting $u=v$ gives us $\ang{v,v}=-\ang{v,v}$, hence $2\ang{v,v}=0$, and it follows that $\ang{v,v}=0$, unless $2=0$.
+
+A bilinear form $\form$ is skew-symmetric if and only if its matrix $A$ with respect to an arbitrary basis is a skew-symmetric matrix, meaning that $a_{ji}=-a_{ij}$ and $a_{ii}=0$, for all $i$ and $j$. Except in characteristic 2, the condition $a_{ii}=0$ follows from $a_{ji}=-a_{ij}$ when one sets $i=j$.
+
+The determinant form $\ang{X,Y}$ on $\R^2$, the form defined by
+\[\ang{X,Y}=\det\mat{x_1&y_1\\x_2&y_2}=x_1y_2-x_2y_1,\tag{8.8.3}\]
+is a simple example of a skew-symmetric form. Linearity and skew symmetry in the columns are familiar properties of the determinant. The matrix of the determinant form (8.8.3) with respect to the standard basis of $\R^2$ is
+\[\Sigma=\mat{&1\\-1}.\tag{8.8.4}\]
+We will see in Theorem 8.8.7 below that every nondegenerate skew-symmetric form looks very much like this one.
+
+\medskip
+Skew-symmetric forms also come up when one counts intersections of paths on a surface. To obtain a count that doesn't change when the paths are deformed, one can adopt the rule used for traffic flow: A vehicle that enters an intersection from the right has the right of way. If two paths $X$ and $Y$ on the surface intersect at a point $p$, we define the intersection number $\ang{X,Y}_p$ at $p$ as follows: If $X$ enters the intersection to the right of $Y$, then $\ang{X,Y}_p=1$, and if $X$ enters to the left of $Y$, then $\ang{X,Y}_p=-1$. Then in either case, $\ang{X,Y}_p=-\ang{Y,X}_p$. The total intersection number $\ang{X,Y}$ is obtained by adding these contributions for all intersection points. In this way the contributions arising when $X$ crosses $Y$ and then turns back to cross again cancel. This is how topologists define a product in ``homology.''
+% Source PDF 263
+\origpage{251}%
+\bookfig{8.8.5}{fig8_8_5}{Oriented Intersections $\ang{X,Y}$.}
+
+Many of the definitions given in Section 8.4 can be used also with skew-symmetric forms. In particular, two vectors $v$ and $w$ are orthogonal if $\ang{v,w}=0$. It is true once more that $v\bot w$ if and only if $w\bot v$, but there is a difference: When the form is skew-symmetric, every vector $v$ is self-orthogonal: $v\bot v$. And since all vectors are self-orthogonal, there can be no orthogonal bases.
+
+As is true for symmetric forms, a skew-symmetric form is nondegenerate if and only if its matrix with respect to an arbitrary basis is nonsingular. The proof of the next theorem is the same as for Theorem 8.4.5.
+
+\begin{theorem}{8.8.6}
+Let $\form$ be a skew-symmetric form on a vector space $V$, and let $W$ be a subspace of $V$ on which the form is nondegenerate. Then $V$ is the orthogonal sum $W\oplus W^\bot$. If the form is nondegenerate on $V$ and on $W$, it is nondegenerate on $W^\bot$ too. \qed
+\end{theorem}
+
+\begin{theorem}{8.8.7}
+\begin{parts}
+\item Let $V$ be a vector space of positive dimension $m$ over a field $F$, and let $\form$ be a nondegenerate skew-symmetric form on $V$. The dimension of $V$ is even, and $V$ has a basis $\B$ such that the matrix $S_0$ of the form with respect to that basis is made up of diagonal blocks, where all blocks are equal to the $2\x2$ matrix $S$ shown above (8.8.4):
+\[S_0=\mat{\Sigma\\&\ddots\\&&\Sigma}\]
+\item \emph{Matrix form}: Let $A$ be an invertible skew-symmetric $m\x m$ matrix. There is an invertible matrix $P$ such that $P^\T AP=S_0$ is as above.
+\end{parts}
+\end{theorem}
+
+\begin{proof}
+\pt a Since the form is nondegenerate, we may choose nonzero vectors $v_1$ and $v_2$ such that $\ang{v_1,v_2}=c$ is not zero. We adjust $v_2$ by a scalar factor to make $c=1$. Since $\ang{v_1,v_2}\ne0$ but $\ang{v_1,v_1}=0$, these vectors are independent. Let $W$ be the two-dimensional subspace with basis $(v_1,v_2)$. The matrix of the form restricted to $W$ is $\Sigma$. Since this matrix is invertible, the form is nondegenerate on $W$, so $V$ is the direct sum $W\oplus W^\bot$, and the form is nondegenerate on $W^\bot$. By induction, we may assume that there is a basis $(v_3,\dots,v_n)$ for $W^\bot$ such that the matrix of the form on this subspace has the form (8.8.7). Then $(v_1,v_2,v_3,\dots,v_n)$ is the required basis for $V$.
+\end{proof}
+% Source PDF 264
+\origpage{252}%
+
+\begin{corollary}{8.8.8}
+If $A$ is an invertible $m\x m$ skew-symmetric matrix, then $m$ is an even integer. \qed
+\end{corollary}
+
+Let $\form$ be a nondegenerate skew-symmetric form on a vector space of dimension $2n$. We rearrange the basis referred to in Theorem 8.8.7 as $(v_1,v_3,\dots,v_{2n-1};v_2,v_4,\cdots,v_{2n})$. The matrix will be changed into a block matrix made up of $n\x n$ blocks
+\[S=\mat{0&I\\-I&0}.\tag{8.8.9}\]
+
+\section{Summary}
+
+We collect some of the terms that we have used together here. They are used for a symmetric or a skew-symmetric form on a real vector space and also for a Hermitian form on a complex vector space.
+
+\smallskip\noindent\textbf{orthogonal vectors:} Two vectors $v$ and $w$ are orthogonal (written $v\bot w$) if $\ang{v,w}=0$.
+
+\smallskip\noindent\textbf{orthogonal space to a subspace:} The orthogonal space $W^\bot$ to a subspace $W$ of $V$ is the set of vectors $v$ that are orthogonal to every vector in $W$:
+\[W^\bot=\bigl\{v\in V\bigm|\ang{v,W}=0\bigr\}.\]
+
+\smallskip\noindent\textbf{null vector:} A null vector is a vector that is orthogonal to every vector in $V$.
+
+\smallskip\noindent\textbf{nullspace:} The nullspace $N$ of the given form is the set of null vectors:
+\[N=\bigl\{v\bigm|\ang{v,V}=0\bigr\}.\]
+
+\smallskip\noindent\textbf{nondegenerate form:} The form is nondegenerate if its nullspace is the zero space $\{0\}$. This means that for every nonzero vector $v$, there is a vector $v'$ such that $\ang{v,v'}\ne0$.
+
+\smallskip\noindent\textbf{nondegeneracy on a subspace:} The form is nondegenerate on a subspace $W$ if its restriction to $W$ is a nondegenerate form, or if $W\cap W^\bot=\{0\}$. If the form is nondegenerate on a subspace $W$, then $V=W\oplus W^\bot$.
+
+\smallskip\noindent\textbf{orthogonal basis:} A basis $\B=(v_1,\dots,v_n)$ of $V$ is orthogonal if the vectors are mutually orthogonal, that is, if $\ang{v_i,v_j}=0$ for all indices $i$ and $j$ with $i\ne j$. The matrix of the form with respect to an orthogonal basis is a diagonal matrix. Orthogonal bases exist for any symmetric or Hermitian form, but not for a skew-symmetric form.
+
+\smallskip\noindent\textbf{orthonormal basis:} A basis $\B=(v_1,\dots,v_n)$ is orthonormal if $\ang{v_i,v_j}=0$ for $i\ne j$ and $\ang{v_i,v_i}=1$. An orthonormal basis for a symmetric or Hermitian form exists if and only if the form is positive definite.
+
+\smallskip\noindent\textbf{orthogonal projection:} If a symmetric or Hermitian form is nondegenerate on a subspace $W$, the orthogonal projection to $W$ is the unique linear transformation $\pi:V\to W$ such that: $\pi(v)=v$ if $v$ is in $W$, and $\pi(v)=0$ if $v$ is in the orthogonal space $W^\bot$.
+% Source PDF 265
+\origpage{253}%
+
+If the form is nondegenerate on a subspace $W$ and if $(w_1,\dots,w_k)$ is an orthogonal basis for $W$, the orthogonal projection is given by the formula $\pi(v)=w_1c_1+\cdots w_kc_k$, where
+\[c_i=\frac{\ang{w_i,v}}{\ang{w_i,w_i}}.\]
+
+\noindent\textbf{Spectral Theorem:}
+
+\bul If $A$ is normal, there is a unitary matrix $P$ such that $P^*AP$ is diagonal.
+
+\bul If $A$ is Hermitian, there is a unitary matrix $P$ such that $P^*AP$ is a real diagonal matrix.
+
+\bul In the unitary group $U_n$, every matrix is conjugate to a diagonal matrix.
+
+\bul If $A$ is a real symmetric matrix, there is an orthogonal matrix $P$ such that $P^\T AP$ is diagonal.
+
+\medskip
+The table below compares various concepts used for real and for complex vector spaces.
+
+\begin{center}
+\begin{tabular}{c@{\hspace{4em}}c}
+\textbf{Real Vector Spaces}&\textbf{Complex Vector Spaces}\\[8pt]
+\multicolumn{2}{c}{\textbf{forms}}\\
+symmetric&Hermitian\\
+$\ang{v,w}=\ang{w,v}$&$\ang{v,w}=\bb{\ang{w,v}}$\\[8pt]
+\multicolumn{2}{c}{\textbf{matrices}}\\
+symmetric&Hermitian\\
+$A^\T=A$&$A^*=A$\\[3pt]
+orthogonal&unitary\\
+$A^\T A=I$&$A^*A=I$\\[3pt]
+&normal\\
+&$A^*A=AA^*$\\[8pt]
+\multicolumn{2}{c}{\textbf{operators}}\\
+symmetric&Hermitian\\
+$\ang{Tv,w}=\ang{v,Tw}$&$\ang{Tv,w}=\ang{v,Tw}$\\[3pt]
+orthogonal&unitary\\
+$\ang{v,w}=\ang{Tv,Tw}$&$\ang{v,w}=\ang{Tv,Tw}$\\[3pt]
+&normal\\
+&$\ang{Tv,Tw}=\ang{T^*v,T^*w}$\\[3pt]
+&arbitrary\\
+&$\ang{v,Tw}=\ang{T^*v,w}$
+\end{tabular}
+\end{center}
+
+\epigraph{In helping geometry, modern algebra is helping itself above all.}{Oscar Zariski}
+% Source PDF 266
+\origpage{254}%
+
+\exercises
+
+\exsec{1}{Real Bilinear Forms}
+\begin{exlist}
+\exer{1.1} Show that a bilinear form $\form$ on a real vector space $V$ is a sum of a symmetric form and a skew-symmetric form.
+\end{exlist}
+
+\exsec{2}{Symmetric Forms}
+\begin{exlist}
+\exer{2.1} Prove that the maximal entries of a positive definite, symmetric, real matrix are on the diagonal.
+\exer{2.2} Let $A$ and $A'$ be symmetric matrices related by $A'=P^\T AP$, where $P$ is invertible. Is it true that the ranks of $A$ and of $A'$ are equal?
+\end{exlist}
+
+\exsec{3}{Hermitian Forms}
+\begin{exlist}
+\exer{3.1} Is a complex $n\x n$ matrix $A$ such that $X^*AX$ is real for all $X$ Hermitian?
+\exer{3.2} Let $\form$ be a positive definite Hermitian form on a complex vector space $V$, and let $\{\,,\}$ and $[\,,]$ be its real and imaginary parts, the real-valued forms defined by
+\[\ang{v,w}=\{v,w\}+[v,w]i.\]
+Prove that when $V$ is made into a real vector space by restricting scalars to $\R$, $\{\,,\}$ is a positive definite symmetric form, and $[\,,]$ is a skew-symmetric form.
+\exer{3.3} The set of $n\x n$ Hermitian matrices forms a \emph{real} vector space. Find a basis for this space.
+\exer{3.4} Prove that if $A$ is an invertible matrix, then $A^*A$ is Hermitian and positive definite.
+\exer{3.5} Let $A$ and $B$ be positive definite Hermitian matrices. Decide which of the following matrices are necessarily positive definite Hermitian: $A^2$, $A\inv$, $AB$, $A+B$.
+\exer{3.6} Use the characteristic polynomial to prove that the eigenvalues of a $2\x2$ Hermitian matrix $A$ are real.
+\end{exlist}
+
+\exsec{4}{Orthogonality}
+\begin{exlist}
+\exer{4.1} What is the inverse of a matrix whose columns are orthogonal?
+\exer{4.2} Let $\form$ be a bilinear form on a real vector space $V$, and let $v$ be a vector such that $\ang{v,v}\ne0$. What is the formula for orthogonal projection to the space $W=v^\bot$ orthogonal to $v$?
+\exer{4.3} Let $A$ be a real $m\x n$ matrix. Prove that $B=A^\T A$ is positive semidefinite, i.e., that $X^\T BX\ge0$ for all $X$, and that $A$ and $B$ have the same rank.
+\exer{4.4} Make a sketch showing the positions of some orthogonal vectors in $\R^2$, when the form is $\ang{X,Y}=x_1y_1-x_2y_2$.
+\exer{4.5} Find an orthogonal basis for the form on $\R^n$ whose matrix is\\
+\pt a $\smat{1&1\\1&1}$,\quad\pt b $\smat{1&0&1\\0&2&1\\1&1&1}$.
+\exer{4.6} Extend the vector $X_1=\frac12(1,-1,1,1)^\T$ to an orthonormal basis for $\R^4$.
+% Source PDF 267
+\origpage{255}%
+\exer{4.7} Apply the Gram--Schmidt procedure to the basis $(1,1,0)^\T$, $(1,0,1)^\T$, $(0,1,1)^\T$ of $\R^3$.
+\exer{4.8} Let $A=\smat{2&1\\1&2}$. Find an orthonormal basis for $\R^2$ with respect to the form $X^\T AY$.
+\exer{4.9} Find an orthonormal basis for the vector space $P$ of all real polynomials of degree at most 2, with the symmetric form defined by
+\[\ang{f,g}=\int_{-1}^1f(x)g(x)dx.\]
+\exer{4.10} Let $V$ denote the vector space of real $n\x n$ matrices. Prove that $\ang{A,B}=\trace(A^\T B)$ defines a positive definite bilinear form on $V$, and find an orthonormal basis for this form.
+\exer{4.11} Let $W_1,W_2$ be subspaces of a vector space $V$ with a symmetric bilinear form. Prove\\
+\pt a $(W_1+W_2)^\bot=W_1^\bot\cap W_2^\bot$,\enspace\pt b $W\subset W^{\bot\bot}$,\enspace\pt c If $W_1\subset W_2$, then $W_1^\bot\supset W_2^\bot$.
+\exer{4.12} Let $V=\R^{2\x2}$ be the vector space of real $2\x2$ matrices.
+\begin{parts}
+\item Determine the matrix of the bilinear form $\ang{A,B}=\trace(AB)$ on $V$ with respect to the standard basis $\{e_{ij}\}$.
+\item Determine the signature of this form.
+\item Find an orthogonal basis for this form.
+\item Determine the signature of the form $\trace AB$ on the space $\R^{n\x n}$ of real $n\x n$ matrices.
+\end{parts}
+\exer[*]{4.13}
+\begin{parts}
+\item Decide whether or not the rule $\ang{A,B}=\trace(A^*B)$ defines a Hermitian form on the space $\C^{n\x n}$ of complex matrices, and if so, determine its signature.
+\item Answer the same question for the form defined by $\ang{A,B}=\trace(\bb AB)$.
+\end{parts}
+\exer{4.14} The matrix form of Theorem 8.4.10 asserts that if $A$ is a real symmetric matrix, there exists an invertible matrix $P$ such that $P^\T AP$ is diagonal. Prove this by row and column operations.
+\exer{4.15} Let $W$ be the subspace of $\R^3$ spanned by the vectors $(1,1,0)^\T$ and $(0,1,1)^\T$. Determine the orthogonal projection of the vector $(1,0,0)^\T$ to $W$.
+\exer{4.16} Let $V$ be the real vector space of $3\x3$ matrices with the bilinear form $\ang{A,B}=\trace A^\T B$, and let $W$ be the subspace of skew-symmetric matrices. Compute the orthogonal projection to $W$ with respect to this form, of the matrix
+\[\mat{1&2&0\\0&0&1\\1&3&0}.\]
+\exer{4.17} Use the method of (3.5.13) to compute the coordinate vector of the vector $(x_1,x_2,x_3)^\T$ with respect to the basis $\B$ described in Example 8.4.14, and compare your answer with the projection formula.
+\exer{4.18} Find the matrix of a projection $\pi:\R^3\to\R^2$ such that the image of the standard bases of $\R^3$ forms an equilateral triangle and $\pi(e_1)$ points in the direction of the $x$-axis.
+\exer{4.19} Let $W$ be a two-dimensional subspace of $\R^3$, and consider the orthogonal projection $\pi$ of $\R^3$ onto $W$. Let $(a_i,b_i)^\T$ be the coordinate vector of $\pi(e_i)$, with respect to a chosen orthonormal basis of $W$. Prove that $(a_1,a_2,a_3)$ and $(b_1,b_2,b_3)$ are orthogonal unit vectors.
+% Source PDF 268
+\origpage{256}%
+\exer{4.20} Prove the criterion for positive definiteness given in Theorem 8.4.19. Does the criterion carry over to Hermitian matrices?
+\exer{4.21} Prove Sylvester's Law (see 8.4.17).
+
+\emph{Hint}: Begin by showing that if $W_1$ and $W_2$ are subspaces of $V$ and if the form is positive definite on $W_1$ and negative semi-definite on $W_2$, then $W_1$ and $W_2$ are independent.
+\end{exlist}
+
+\exsec{5}{Euclidean Spaces and Hermitian Spaces}
+\begin{exlist}
+\exer{5.1} Let $V$ be a Euclidean space.
+\begin{parts}
+\item Prove the \emph{Schwarz inequality} $|\ang{v,w}|\le|v||w|$.
+\item Prove the \emph{parallelogram law} $|v+w|^2+|v-w|^2=2|v|^2+2|w|^2$.
+\item Prove that if $|v|=|w|$, then $(v+w)\bot(v-w)$.
+\end{parts}
+\exer{5.2} Let $W$ be a subspace of a Euclidean space $V$. Prove that $W=W^{\bot\bot}$.
+\exer[*]{5.3} Let $w\in\R^n$ be a vector of length 1, and let $U$ denote the orthogonal space $w^\bot$. The \emph{reflection} $r_w$ about $U$ is defined as follows: We write a vector $v$ in the form $v=cw+u$, where $u\in U$. Then $r_w(v)=-cw+u$.
+\begin{parts}
+\item Prove that the matrix $P=I-2ww^\T$ is orthogonal.
+\item Prove that multiplication by $P$ is a reflection about the orthogonal space $U$.
+\item Let $u,v$ be vectors of equal length in $\R^n$. Determine a vector $w$ such that $Pu=v$.
+\end{parts}
+\exer{5.4} Let $T$ be a linear operator on $V=\R^n$ whose matrix $A$ is a real symmetric matrix.
+\begin{parts}
+\item Prove that $V$ is the orthogonal sum $V=(\ker T)\oplus(\img T)$.
+\item Prove that $T$ is an orthogonal projection onto $\img T$ if and only if, in addition to being symmetric, $A^2=A$.
+\end{parts}
+\exer{5.5} Let $P$ be a unitary matrix, and let $X_1$ and $X_2$ be eigenvectors for $P$, with distinct eigenvalues $\lambda_1$ and $\lambda_2$. Prove that $X_1$ and $X_2$ are orthogonal with respect to the standard Hermitian form on $\C^n$.
+\exer{5.6} What complex numbers might occur as eigenvalues of a unitary matrix?
+\end{exlist}
+
+\exsec{6}{The Spectral Theorem}
+\begin{exlist}
+\exer{6.1} Prove Proposition 8.6.3\textbf{(c), (d)}.
+\exer{6.2} Let $T$ be a symmetric operator on a Euclidean space. Using Proposition 8.6.9, prove that if $v$ is a vector and if $T^2v=0$, then $Tv=0$.
+\exer{6.3} What does the Spectral Theorem tell us about a real $3\x3$ matrix that is both symmetric and orthogonal?
+\exer{6.4} What can be said about a matrix $A$ such that $A^*A$ is diagonal?
+\exer{6.5} Prove that if $A$ is a real skew-symmetric matrix, then $iA$ is a Hermitian matrix. What does the Spectral Theorem tell us about a real skew-symmetric matrix?
+\exer{6.6} Prove that an invertible matrix $A$ is normal if and only if $A^*A\inv$ is unitary.
+\exer{6.7} Let $P$ be a real matrix that is normal and has real eigenvalues. Prove that $P$ is symmetric.
+% Source PDF 269
+\origpage{257}%
+\exer{6.8} Let $V$ be the space of differentiable complex-valued functions on the unit circle in the complex plane, and for $f,g\in V$, define
+\[\ang{f,g}=\int_0^{2\pi}\bb{f(\theta)}g(\theta)d\theta.\]
+\begin{parts}
+\item Show that this form is Hermitian and positive definite.
+\item Let $W$ be the subspace of $V$ of functions $f(e^{i\theta})$, where $f$ is a polynomial of degree $\le n$. Find an orthonormal basis for $W$.
+\item Show that $T=i\frac d{d\theta}$ is a Hermitian operator on $V$, and determine its eigenvalues on $W$.
+\end{parts}
+\exer{6.9} Determine the signature of the form on $\R^2$ whose matrix is $\smat{&1\\1}$, and determine an orthogonal matrix $P$ such that $P^\T AP$ is diagonal.
+\exer{6.10} Prove that if $T$ is a Hermitian operator on a Hermitian space $V$, the rule $\{v,w\}=\ang{v,Tw}$ defines a second Hermitian form on $V$.
+\exer{6.11} Prove that eigenvectors associated to distinct eigenvalues of a Hermitian matrix $A$ are orthogonal.
+\exer{6.12} Find a unitary matrix $P$ so that $P^*AP$ is diagonal, when $A=\smat{1&i\\-i&1}$.
+\exer{6.13} 5. Find a real orthogonal matrix $P$ so that $P^\T AP$ is diagonal, when $A$ is the matrix
+\[\textbf{(a) }\mat{1&2\\2&1},\quad\textbf{(b) }\mat{1&1&1\\1&1&1\\1&1&1},\quad\textbf{(c) }\mat{1&0&1\\0&1&0\\1&0&0}.\]
+\exer{6.14} Prove that a real symmetric matrix $A$ is positive definite if and only if its eigenvalues are positive.
+\exer{6.15} Prove that for any square matrix $A$, $\ker A=(\img A^*)^\bot$, and that if $A$ is normal, $\ker A=(\img A)^\bot$.
+\exer[*]{6.16} Let $\zeta=e^{2\pi i/n}$, and let $A$ be the $n\x n$ matrix whose entries are $a_{jk}=\zeta^{jk}/\sqrt n$. Prove that $A$ is unitary.
+\exer[*]{6.17} Let $A,B$ be Hermitian matrices that commute. Prove that there is a unitary matrix $P$ such that $P^*AP$ and $P^*BP$ are both diagonal.
+\exer{6.18} Use the Spectral Theorem to prove that a positive definite real symmetric $n\x n$ matrix $A$ has the form $A=P^\T P$ for some $P$.
+\exer{6.19} Prove that the cyclic shift operator
+\[\mat{0&1\\&0&1\\&&\cdot&\cdot\\&&&\cdot&\cdot\\&&&&\cdot&1\\1&&&&&0}\]
+is unitary, and determine its diagonalization.
+% Source PDF 270
+\origpage{258}%
+\exer{6.20} Prove that the \emph{circulant}, the matrix below, is normal.
+\[\mat{c_0&c_1&\cdots&c_n\\c_n&c_0&\cdots&c_{n-1}\\\vdots&&&\vdots\\c_1&c_2&\cdots&c_0}\]
+\exer{6.21} What conditions on the eigenvalues of a normal matrix $A$ imply that $A$ is Hermitian? That $A$ is unitary?
+\exer{6.22} Prove the Spectral Theorem for symmetric operators.
+\end{exlist}
+
+\exsec{7}{Conics and Quadrics}
+\begin{exlist}
+\exer{7.1} Determine the type of the quadric $x^2+4xy+2xz+z^2+3x+z-6=0$.
+\exer{7.2} Suppose that the quadratic equation (8.7.1) represents an ellipse. Instead of diagonalizing the form and then making a translation to reduce to the standard type, we could make the translation first. How can one determine the required translation?
+\exer{7.3} Give a necessary and sufficient condition, in terms of the coefficients of its equation, for a conic to be a circle.
+\exer{7.4} Describe the degenerate quadrics geometrically.
+\end{exlist}
+
+\exsec{8}{Skew-Symmetric Forms}
+\begin{exlist}
+\exer{8.1} Let $A$ be an invertible, real, skew-symmetric matrix. Prove that $A^2$ is symmetric and negative definite.
+\exer{8.2} Let $W$ be a subspace on which a real skew-symmetric form is nondegenerate. Find a formula for the orthogonal projection $\pi:V\to W$.
+\exer{8.3} Let $S$ be a real skew-symmetric matrix. Prove that $I+S$ is invertible, and that $(I-S)(I+S)\inv$ is orthogonal.
+\exer[*]{8.4} Let $A$ be a real skew-symmetric matrix.
+\begin{parts}
+\item Prove that $\det A\ge0$.
+\item Prove that if $A$ has integer entries, then $\det A$ is the square of an integer.
+\end{parts}
+\end{exlist}
+
+\exmisc
+\begin{exlist}
+\exer{M.1} According to Sylvester's Law, every $2\x2$ real symmetric matrix is congruent to exactly one of six standard types. List them. If we consider the operation of $GL_2$ on $2\x2$ matrices by $P*A=PAP^\T$, then Sylvester's Law asserts that the symmetric matrices form six orbits. We may view the symmetric matrices as points in $\R^3$, letting $(x,y,z)$ correspond to the matrix $\smat{x&y\\y&z}$. Describe the decomposition of $\R^3$ into orbits geometrically, and make a clear drawing depicting it.
+
+\emph{Hint}: If you don't get a beautiful result, you haven't understood the configuration.
+\exer{M.2} Describe the symmetry of the matrices $AB+BA$ and $AB-BA$ in the following cases.\\
+\pt a $A,B$ symmetric,\quad\pt b $A,B$ Hermitian,\quad\pt c $A,B$ skew-symmetric,\\
+\pt d $A$ symmetric, $B$ skew-symmetric.
+% Source PDF 271
+\origpage{259}%
+\exer{M.3} With each of the following types of matrices, describe the possible determinants and eigenvalues.\\
+\pt a real orthogonal,\enspace\pt b unitary,\enspace\pt c Hermitian,\enspace\pt d real symmetric, negative definite,\enspace\pt e real skew-symmetric.
+\exer{M.4} Let $E$ be an $m\x n$ complex matrix. Prove that the matrix $\smat{I&E^*\\-E&I}$ is invertible.
+\exer{M.5} The vector cross product is $x\x y=(x_2y_3-x_3y_2,x_3y_1-x_1y_3,x_1y_2-x_2y_1)^\T$. Let $v$ be a fixed vector in $\R^3$, and let $T$ be the linear operator $T(x)=(x\x v)\x v$.
+\begin{parts}
+\item Show that this operator is symmetric. You may use general properties of the scalar triple product $\det[x|y|z]=(x\x y)\cdot z$, but not the matrix of the operator.
+\item Compute the matrix.
+\end{parts}
+\exer{M.6}
+\begin{parts}
+\item What is wrong with the following argument? Let $P$ be a real orthogonal matrix. Let $X$ be a (possibly complex) eigenvector of $P$, with eigenvalue $\lambda$. Then $X^\T P^\T X=(PX)^\T X=\lambda X^\T X$. On the other hand, $X^\T P^\T X=X^\T(P\inv X)=\lambda\inv X^\T X$. Therefore $\lambda=\lambda\inv$, and so $\lambda=\pm1$.
+\item State and prove a correct theorem based on the error in this argument.
+\end{parts}
+\exer[*]{M.7} Let $A$ be a real $m\x n$ matrix. Prove that there are orthogonal matrices $P$ in $O_m$, and $Q$ in $O_n$ such that $PAQ$ is diagonal, with non-negative diagonal entries.
+\exer{M.8}
+\begin{parts}
+\item Show that if $A$ is a nonsingular complex matrix, there is a positive definite Hermitian matrix $B$ such that $B^2=A^*A$, and that $B$ is uniquely determined by $A$.
+\item Let $A$ be a nonsingular matrix, and let $B$ be a positive definite Hermitian matrix such that $B^2=A^*A$. Show that $AB\inv$ is unitary.
+\item Prove the \emph{Polar decomposition}: Every nonsingular matrix $A$ is a product $A=UP$, where $P$ is positive definite Hermitian and $U$ is unitary.
+\item Prove that the Polar decomposition is unique.
+\item What does this say about the operation of left multiplication by the unitary group $U_n$ on the group $GL_n$?
+\end{parts}
+\exer[*]{M.9} Let $V$ be a Euclidean space of dimension $n$, and let $S=(v_1,\dots,v_k)$ be a set of vectors in $V$. A \emph{positive combination} of $S$ is a linear combination $p_1v_1+\cdots+p_kv_k$ in which all coefficients $p_i$ are positive. The subspace $U=\{v|\ang{v,w}=0\}$ of $V$ of vectors orthogonal to a vector $w$ is called a \emph{hyperplane}. A hyperplane divides the space $V$ into two \emph{half spaces} $\{v|\ang{v,w}\ge0\}$ and $\{v|\ang{v,w}\le0\}$.
+\begin{parts}
+\item Prove that the following are equivalent:
+\begin{bullets}[leftmargin=1.2em]
+\item $S$ is not contained in any half space.
+\item For every nonzero vector $w$ in $V$, $\ang{v_i,w}<0$ for some $i=1,\dots,k$.
+\end{bullets}
+\item Let $S'$ be the set obtained by deleting $v_k$ from $S$. Prove that if $S$ is not contained in a half space, then $S'$ spans $V$.
+\item Prove that the following conditions are equivalent:
+\begin{parts}[label=\textbf{(\roman*)}]
+\item $S$ is not contained in a half space.
+\item Every vector in $V$ is a positive combination of $S$.
+\item $S$ spans $V$ and 0 is a positive combination of $S$.
+\end{parts}
+\end{parts}
+% Source PDF 272
+\origpage{260}%
+\emph{Hint}: To show that (i) implies (ii) or (iii), I recommend projecting to the space $U$ orthogonal to $v_k$. That will allow you to use induction.
+\exer{M.10} The row and column indices in the $n\x n$ \emph{Fourier matrix} $A$ run from 0 to $n-1$, and the $i,j$ entry is $\zeta^{ij}$, with $\zeta=e^{2\pi i/n}$. This matrix solves the following interpolation problem: Given complex numbers $b_0,\dots,b_{n-1}$, find a complex polynomial $f(t)=c_0+c_1t+\cdots+c_{n-1}t^{n-1}$ such that $f(\zeta^\nu)=b_\nu$.
+\begin{parts}
+\item Explain how the matrix solves the problem.
+\item Prove that $A$ is symmetric and normal, and compute $A^2$.
+\item[*\textbf{(c)}] Determine the eigenvalues of $A$.
+\end{parts}
+\exer{M.11} Let $A$ be a real $n\x n$ matrix. Prove that $A$ defines an orthogonal projection to its image $W$ if and only if $A^2=A=A^\T A$.
+\exer{M.12} Let $A$ be a real $n\x n$ orthogonal matrix.
+\begin{parts}
+\item Let $X$ be a complex eigenvector of $A$ with complex eigenvalue $\lambda$. Prove that $X^\T X=0$. Write the eigenvector as $X=R+Si$ where $R$ and $S$ are real vectors. Show that the space $W$ spanned by $R$ and $S$ is $A$-invariant, and describe the restriction of the operator $A$ to $W$.
+\item Prove that there is a real orthogonal matrix $P$ such that $P^\T AP$ is a block diagonal matrix made up of $1\x1$ and $2\x2$ blocks, and describe those blocks.
+\end{parts}
+\exer{M.13} Let $V=\R^n$, and let $\ang{X,Y}=X^\T AY$, where $A$ is a symmetric matrix. Let $W$ be the subspace of $V$ spanned by the columns of an $n\x r$ matrix $M$ of rank $r$, and let $\pi:V\to W$ denote the orthogonal projection of $V$ to $W$ with respect to the form $\form$. One can compute $\pi$ in the form $\pi(X)=MY$ by setting up and solving a suitable system of linear equations for $Y$. Determine the matrix of $\pi$ explicitly in terms of $A$ and $M$. Check your result in the case that $r=1$ and $\form$ is dot product. What hypotheses on $A$ and $M$ are necessary?
+\exer{M.14} What is the maximal number of vectors $v_i$ in $\R^n$ such that $(v_i\cdot v_j)<0$ for all $i\ne j$?
+\exer{M.15} \fn{Suggested by Serge Lang}This problem is about the space $V$ of real polynomials in the variables $x$ and $y$. If $f$ is a polynomial, $\partial_f$ will denote the operator $f(\frac\partial{\partial x},\frac\partial{\partial y})$, and $\partial_f(g)$ will denote the result of applying this operator to a polynomial $g$.
+\begin{parts}
+\item The rule $\ang{f,g}=\partial_f(g)_0$ defines a bilinear form on $V$, the subscript 0 denoting evaluation of a polynomial at the origin. Prove that this form is symmetric and positive definite, and that the monomials $x^iy^j$ form an orthogonal basis of $V$ (not an orthonormal basis).
+\item We also have the operator of multiplication by $f$, which we write as $m_f$. So $m_f(g)=fg$. Prove that $\partial_f$ and $m_f$ are adjoint operators.
+\item When $f=x^2+y^2$, the operator $\partial_f$ is the Laplacian, which is often written as $\Delta$. A polynomial $h$ is harmonic if $\Delta h=0$. Let $H$ denote the space of harmonic polynomials. Identify the space $H^\bot$ orthogonal to $H$ with respect to the given form.
+\end{parts}
+\end{exlist}

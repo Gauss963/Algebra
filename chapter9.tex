@@ -1,0 +1,888 @@
+\chapter{Linear Groups}
+% Source PDF 273
+\origpage{261}%
+\epigraph{In these days the angel of topology and the devil of abstract algebra\\fight for the soul of every individual discipline of mathematics.}{Hermann Weyl\fn{This quote is taken from Morris Kline's book \emph{Mathematical Thought from Ancient to Modern Times.}}}
+
+\section{The Classical Groups}
+
+Subgroups of the general linear group $GL_n$ are called \emph{linear groups}, or \emph{matrix groups}. The most important ones are the special linear, orthogonal, unitary, and symplectic groups -- the classical groups. Some of them will be familiar, but let's review the definitions.
+
+The real \emph{special linear group} $SL_n$ is the group of real matrices with determinant 1:
+\[SL_n=\{P\in GL_n(\R)\mid\det P=1\}.\tag{9.1.1}\]
+
+The \emph{orthogonal group} $O_n$ is the group of real matrices $P$ such that $P^\T=P\inv$:
+\[O_n=\{P\in GL_n(\R)\mid P^\T P=I\}.\tag{9.1.2}\]
+A change of basis by an orthogonal matrix preserves the dot product $X^\T Y$ on $\R^n$.
+
+The \emph{unitary group} $U_n$ is the group of complex matrices $P$ such that $P^*=P\inv$:
+\[U_n=\{P\in GL_n(\C)\mid P^*P=I\}.\tag{9.1.3}\]
+A change of basis by a unitary matrix preserves the standard Hermitian product $X^*Y$ on $\C^n$.
+
+The \emph{symplectic group} is the group of real matrices that preserve the skew-symmetric form $X^\T SY$ on $\R^{2n}$, where
+\[S=\mat{0&I\\-I&0},\]
+\[SP_{2n}=\{P\in GL_{2n}(\R)\mid P^\T SP=S\}.\tag{9.1.4}\]
+% Source PDF 274
+\origpage{262}%
+
+There are analogues of the orthogonal group for indefinite forms. The \emph{Lorentz group} is the group of real matrices that preserve the Lorentz form (8.2.2)
+\[O_{3,1}=\{P\in GL_n\mid P^\T I_{3,1}P=I_{3,1}\}.\tag{9.1.5}\]
+The linear operators represented by these matrices are called \emph{Lorentz transformations.} An analogous group $O_{p,m}$ can be defined for any signature $p,m$.
+
+The word \emph{special} is added to indicate the subgroup of matrices with determinant 1:
+\begin{center}
+\emph{Special orthogonal group} $SO_n$: real orthogonal matrices with determinant 1,\\[3pt]
+\emph{Special unitary group} $SU_n$: unitary matrices with determinant 1.
+\end{center}
+Though this is not obvious from the definition, symplectic matrices have determinant 1, so the two uses of the letter $S$ do not conflict.
+
+Many of these groups have complex analogues, defined by the same relations. But except in Section 9.8, $GL_n$, $SL_n$, $O_n$, and $SP_{2n}$ stand for the real groups in this chapter. Note that the complex orthogonal group is not the same as the unitary group. The defining properties of these two groups are $P^\T P=I$ and $P^*P=I$, respectively.
+
+\medskip
+We plan to describe geometric properties of the classical groups, viewing them as subsets of the spaces of matrices. The word ``homeomorphism'' from topology will come up. A \emph{homeomorphism} $\ph:X\to Y$ is a continuous bijective map whose inverse function is also continuous [Munkres, p.~105]. Homeomorphic sets are topologically equivalent. It is important not to confuse the words ``homomorphism'' and ``homeomorphism,'' though, unfortunately, their only difference is that ``homeomorphism'' has one more letter.
+
+The geometry of a few linear groups will be familiar. The unit circle,
+\[x_0^2+x_1^2=1,\]
+for instance, has several incarnations as a group, all isomorphic. Writing $(x_0,x_1)=(\cos\theta,\sin\theta)$ identifies the circle as the additive group of angles. Or, thinking of it as the unit circle in the complex plane by $e^{i\theta}$, it becomes a multiplicative group, the group of unitary $1\x1$ matrices:
+\[U_1=\{p\in\C^\times\mid\bb pp=1\}.\tag{9.1.6}\]
+The unit circle can also be embedded into $\R^{2\x2}$ by the map
+\[(\cos\theta,\sin\theta)\squig\mat{\cos\theta&-\sin\theta\\\sin\theta&\cos\theta}.\tag{9.1.7}\]
+It is isomorphic to the special orthogonal group $SO_2$, the group of rotations of the plane. These are three descriptions of what is essentially the same group, the \emph{circle group}.
+
+The \emph{dimension} of a linear group $G$ is, roughly speaking, the number of degrees of freedom of a matrix in $G$. The circle group has dimension 1. The group $SL_2$ has dimension 3, because the equation $\det P=1$ eliminates one degree of freedom from the four matrix entries. We discuss dimension more carefully in Section 9.7, but we want to describe some of the low-dimensional groups first. The smallest dimension in which really interesting nonabelian groups appear is 3, and the most important ones are $SU_2$, $SO_3$, and $SL_2$. We examine the special unitary group $SU_2$ and the rotation group $SO_3$ in Sections 9.3 and 9.4.
+% Source PDF 275
+\origpage{263}%
+
+\section{Interlude: Spheres}
+
+By analogy with the unit sphere in $\R^3$, the locus
+\[\{x_0^2+x_1^2+\cdots+x_n^2=1\}\]
+in $\R^{n+1}$ is called the \emph{$n$-dimensional unit sphere}, or the \emph{$n$-sphere}, for short. We'll denote it by $\sph^n$. Thus the unit sphere in $\R^3$ is the 2-sphere $\sph^2$, and the unit circle in $\R^2$ is the 1-sphere $\sph^1$. A space that is homeomorphic to a sphere may sometimes be called a sphere too.
+
+We review stereographic projection from the 2-sphere to the plane, because it can be used to give topological descriptions of the sphere that have analogues in other dimensions. We think of the $x_0$-axis as the vertical axis in $(x_0,x_1,x_2)$-space $\R^3$. The \emph{north pole} on the sphere is the point $p=(1,0,0)$. We also identify the locus $\{x_0=0\}$ with a plane that we call $\V$, and we label the coordinates in $\V$ as $v_1,v_2$. The point $(v_1,v_2)$ of $\V$ corresponds to $(0,v_1,v_2)$ in $\R^3$.
+
+Stereographic projection $\pi:\sph^2\to\V$ is defined as follows: To obtain the image $\pi(x)$ of a point $x$ on the sphere, one constructs the line $\ell$ that passes through $p$ and $x$. The projection $\pi(x)$ is the intersection of $\ell$ with $\V$. The projection is bijective at all points of $\sph^2$ except the north pole, which is ``sent to infinity.''
+\bookfig{9.2.1}{fig9_2_1}{Stereographic Projection.}
+
+One way to construct the sphere topologically is as the union of the plane $\V$ and a single point, the north pole. The inverse function to $\pi$ does this. It shrinks the plane a lot near infinity, because a small circle about $p$ on the sphere corresponds to a large circle in the plane.
+
+Stereographic projection is the identity map on the equator. It maps the southern hemisphere bijectively to the unit disk $\{v_1^2+v_2^2\le1\}$ in $\V$, and the northern hemisphere to the exterior $\{v_1^2+v_2^2\ge1\}$ of the disk, except that the north pole is missing from the exterior. On the other hand, stereographic projection from the south pole would map the northern hemisphere to the disk. Both hemispheres correspond bijectively to disks. This provides a second way to build the sphere topologically, as the union of two unit disks glued together along their boundaries. The disks need to be stretched, like blowing up a balloon, to make the actual sphere.
+
+To determine the formula for stereographic projection, we write the line through $p$ and $x$ in the parametric form $q(t)=p+t(x-p)=(1+t(x_0-1),tx_1,tx_2)$. The point $q(t)$ is in the plane $\V$ when $t=\frac1{1-x_0}$. So
+\[\pi(x)=(v_1,v_2)=\left(\frac{x_1}{1-x_0},\frac{x_2}{1-x_0}\right).\tag{9.2.2}\]
+% Source PDF 276
+\origpage{264}%
+
+Stereographic projection $\pi$ from the $n$-sphere to $n$-space is defined in exactly the same way. The \emph{north pole} on the $n$-sphere is the point $p=(1,0,\dots,0)$, and we identify the locus $\{x_0=0\}$ in $\R^{n+1}$ with an $n$-space $\V$. A point $(v_1,\dots,v_n)$ of $\V$ corresponds to $(0,v_1,\dots,v_n)$ in $\R^{n+1}$. The image $\pi(x)$ of a point $x$ on the sphere is the intersection of the line $\ell$ through the north pole $p$ and $x$ with $\V$. As before, the north pole $p$ is sent to infinity, and $\pi$ is bijective at all points of $\sph^n$ except $p$. The formula for $\pi$ is
+\[\pi(x)=\left(\frac{x_1}{1-x_0},\dots,\frac{x_n}{1-x_0}\right).\tag{9.2.3}\]
+
+This projection maps the lower hemisphere $\{x_0\le0\}$ bijectively to the $n$-dimensional \emph{unit ball} in $\V$, the locus $\{v_1^2+\cdots+v_n^2\le1\}$, while projection from the south pole maps the upper hemisphere $\{x_0\ge0\}$ to the unit ball. So, as is true for the 2-sphere, the $n$-sphere can be constructed topologically in two ways: as the union of an $n$-space $\V$ and a single point $p$, or as the union of two copies of the $n$-dimensional unit ball, glued together along their boundaries, which are $(n-1)$-spheres, and stretched appropriately.
+
+\medskip
+We are particularly interested in the three-dimensional sphere $\sph^3$, and it is worth making some effort to become acquainted with this locus. Topologically, $\sph^3$ can be constructed either as the union of 3-space $\V$ and a single point $p$, or as the union of two copies of the unit ball $\{v_1^2+v_2^2+v_3^2\le1\}$ in $\R^3$, glued together along their boundaries (which are ordinary 2-spheres) and stretched. Neither construction can be made in three-dimensional space.
+
+We can think of $\V$ as the space in which we live. Then via stereographic projection, the lower hemisphere of the 3-sphere $\sph^3$ corresponds to the unit ball in space. Traditionally, it is depicted as the \emph{terrestrial sphere}, the Earth. The upper hemisphere corresponds to the exterior of the Earth, the sky.
+
+On the other hand, the upper hemisphere can be made to correspond to the unit ball via projection from the south pole. When thinking of it this way, it is depicted traditionally as the \emph{celestial sphere}. (The phrases ``terrestial ball'' and ``celestial ball'' would fit mathematical terminology better, but they wouldn't be traditional.)
+\bookfig{9.2.4}{fig9_2_4}{A Model of the Celestial Sphere.}
+% Source PDF 277
+\origpage{265}%
+
+To understand this requires some thought. When the upper hemisphere is represented as the celestial sphere, the center of the ball corresponds to the north pole of $\sph^3$, and to infinity in our space $\V$. While looking at a celestial globe from its exterior, you must imagine that you are standing on the Earth, looking out at the sky. It is a common mistake to think of the Earth as the center of the celestial sphere.
+
+\subsection*{Latitudes and Longitudes on the 3-Sphere}
+
+The curves of constant latitude on the globe, the 2-sphere $\{x_0^2+x_1^2+x_2^2=1\}$, are the horizontal circles $x_0=c$, with $-1<c<1$, and the curves of constant longitude are the vertical great circles through the poles. The longitude curves can be described as intersections of the 2-sphere with the two-dimensional subspaces of $\R^3$ that contain the pole $(1,0,0)$.
+
+When we go to the 3-sphere $\{x_0^2+x_1^2+x_2^2+x_3^2=1\}$, the dimension increases, and one has to make some decisions about what the analogues should be. We use analogues that will have algebraic significance for the group $SU_2$ that we study in the next section.
+
+As analogues of latitude curves on the 3-sphere, we take the ``horizontal'' surfaces, the surfaces on which the $x_0$-coordinate is constant. We call these loci \emph{latitudes}. They are two-dimensional spheres, embedded into $\R^4$ by
+\[x_0=c,\quad x_1^2+x_2^2+x_3^2=(1-c^2),\quad\text{with }-1<c<1.\tag{9.2.5}\]
+The particular latitude defined by $x_0=0$ is the intersection of the 3-sphere with the horizontal space $\V$. It is the unit 2-sphere $\{v_1^2+v_2^2+v_3^2=1\}$ in $\V$. We call this latitude the \emph{equator}, and we denote it by $\E$.
+
+Next, as analogues of the longitude curves, we take the great circles through the north pole $(1,0,0,0)$. They are the intersections of the 3-sphere with two-dimensional subspaces $W$ of $\R^4$ that contain the pole. The intersection $L=W\cap\sph^3$ will be the unit circle in $W$, and we call $L$ a \emph{longitude}. If we choose an orthonormal basis $(p,v)$ for the space $W$, the first vector being the north pole, the longitude will have the parametrization
+\[L:\ \ell(\theta)=\cos\theta\,p+\sin\theta\,v.\tag{9.2.6}\]
+This is elementary, but we verify it below.
+
+Thus, while the latitudes on $\sph^3$ are 2-spheres, the longitudes are 1-spheres.
+
+\begin{lemma}{9.2.7}
+Let $(p,v)$ be an orthonormal basis for a subspace $W$ of $\R^4$, the first vector being the north pole $p$, and let $L$ be the longitude of unit vectors in $W$.
+\begin{parts}
+\item $L$ meets the equator $\E$ in two points. If $v$ is one of those points, the other one is $-v$.
+\item $L$ has the parametrization (9.2.6). If $q$ is a point of $L$, then replacing $v$ by $-v$ if necessary, one can express $q$ in the form $\ell(\theta)$ with $\theta$ in the interval $0\le\theta\le\pi$, and then this representation of a point of $L$ is unique for all $\theta\ne0,\pi$.
+\item Except for the two poles, every point of the sphere $\sph^3$ lies on a unique longitude.
+\end{parts}
+\end{lemma}
+
+\begin{proof}
+We omit the proof of \pt a.
+
+\smallskip\noindent\pt b This is seen by computing the length of a vector $ap+bv$ of $W$:
+\[|ap+bv|^2=a^2(p\cdot p)+2ab(p\cdot v)+b^2(v\cdot v)=a^2+b^2.\]
+% Source PDF 278
+\origpage{266}%
+So $ap+bv$ is a unit vector if and only if the point $(a,b)$ lies on the unit circle, in which case $a=\cos\theta$ and $b=\sin\theta$ for some $\theta$.
+
+\smallskip\noindent\pt c Let $x$ be a unit vector in $\R^4$, not on the vertical axis. Then the set $(p,x)$ is independent, and therefore spans a two-dimensional subspace $W$ containing $p$. So $x$ lies in just one such subspace, and in just one longitude.
+\end{proof}
+
+\section{The Special Unitary Group \texorpdfstring{$SU_2$}{SU2}}
+
+The elements of $SU_2$ are complex $2\x2$ matrices of the form
+\[P=\mat{a&b\\-\bb b&\bb a},\quad\text{with}\quad\bb aa+\bb bb=1.\tag{9.3.1}\]
+
+\noindent Let's verify this. Let $P=\smat{a&b\\u&v}$ be an element of $SU_2$, with $a,b,u,v$ in $\C$. The equations that define $SU_2$ are $P^*=P\inv$ and $\det P=1$. When $\det P=1$, the equation $P^*=P\inv$ becomes
+\[\mat{\bb a&\bb u\\\bb b&\bb v}=P^*=P\inv=\mat{v&-b\\-u&a}.\]
+Therefore $v=\bb a$, $u=-\bb b$, and then $\det P=\bb aa+\bb bb=1$. \qed
+
+Writing $a=x_0+x_1i$ and $b=x_2+x_3i$ defines a bijective correspondence of $SU_2$ with the unit 3-sphere $\{x_0^2+x_1^2+x_2^2+x_3^2=1\}$ in $\R^4$.
+\[\begin{array}{ccc}SU_2&\longleftrightarrow&\sph^3\\[4pt]
+P=\mat{x_0+x_1i&x_2+x_3i\\-x_2+x_3i&x_0-x_1i}&\longleftrightarrow&(x_0,x_1,x_2,x_3)\end{array}\tag{9.3.2}\]
+This gives us two notations for an element of $SU_2$. We use the matrix notation as much as possible, because it is best for computation in the group, but length and orthogonality refer to dot product in $\R^4$.
+
+\rem{Note} The fact that the 3-sphere has a group structure is remarkable. There is no way to make the 2-sphere into a group. A famous theorem of topology asserts that the only spheres on which one can define continuous group laws are the 1-sphere and the 3-sphere. \qed
+
+In matrix notation, the north pole $e_0=(1,0,0,0)$ on the sphere is the identity matrix $I$. The other standard basis vectors are the matrices that define the quaternion group (2.4.5). We list them again for reference:
+\[\bv i=\mat{i&0\\0&-i},\ \bv j=\mat{0&1\\-1&0},\ \bv k=\mat{0&i\\i&0}\ \longleftrightarrow\ e_1,\ e_2,\ e_3.\tag{9.3.3}\]
+These matrices satisfy relations such as $\bv{ij}=\bv k$ that were displayed in (2.4.6). The real vector space with basis $(I,\bv i,\bv j,\bv k)$ is called the \emph{quaternion algebra}. So $SU_2$ can be thought of as the set of unit vectors in the quaternion algebra.
+% Source PDF 279
+\origpage{267}%
+
+\begin{lemma}{9.3.4}
+Except for the two special matrices $\pm I$, the eigenvalues of $P$ (9.3.2) are complex conjugate numbers of absolute value 1.
+\end{lemma}
+
+\begin{proof}
+The characteristic polynomial of $P$ is $t^2-2x_0t+1$, and its discriminant $D$ is $4x_0^2-4$. When $(x_0,x_1,x_2,x_3)$ is on the unit sphere, $x_0$ is in the interval $-1\le x_0\le1$, and $D\le0$. (In fact, the eigenvalues of any unitary matrix have absolute value 1.)
+\end{proof}
+
+We now describe the algebraic structures on $SU_2$ that correspond to the latitudes and longitudes on $\sph^3$ that were defined in the previous section.
+
+\begin{proposition}{9.3.5}
+The latitudes in $SU_2$ are conjugacy classes. For a given $c$ in the interval $-1<c<1$, the latitude $\{x_0=c\}$ consists of the matrices $P$ in $SU_2$ such that $\trace P=2c$. The remaining conjugacy classes are $\{I\}$ and $\{-I\}$. They make up the center of $SU_2$.
+\end{proposition}
+
+\noindent The proposition follows from the next lemma.
+
+\begin{lemma}{9.3.6}
+Let $P$ be an element of $SU_2$ with eigenvalues $\lambda$ and $\bb\lambda$. There is an element $Q$ in $SU_2$ such that $Q^*PQ$ is the diagonal matrix $\Lambda$ with diagonal entries $\lambda$ and $\bb\lambda$. Therefore all elements of $SU_2$ with the same eigenvalues, or with the same trace, are conjugate.
+\end{lemma}
+
+\begin{proof}
+One can base a proof of the lemma on the Spectral Theorem for unitary operators, or verify it directly as follows: Let $X=(u,v)^\T$ be an eigenvector of $P$ of length 1, with eigenvalue $\lambda$, and let $Y=(-\bb v,\bb u)^\T$. You will be able to check that $Y$ is an eigenvector of $P$ with eigenvalue $\bb\lambda$, that the matrix $Q=\smat{u&-\bb v\\v&\bb u}$ is in $SU_2$, and that $PQ=Q\Lambda$.
+\end{proof}
+
+The \emph{equator} $\E$ of $SU_2$ is the latitude defined by the equation $\trace P=0$ (or $x_0=0$). A point on the equator has the form
+\[A=\mat{x_1i&x_2+x_3i\\-x_2+x_3i&-x_1i}=x_1\bv i+x_2\bv j+x_3\bv k.\tag{9.3.7}\]
+Notice that the matrix $A$ is \emph{skew-Hermitian}: $A^*=-A$, and that its trace is zero. We haven't run across skew-Hermitian matrices before, but they are closely related to Hermitian matrices: a matrix $A$ is skew-Hermitian if and only if $iA$ is Hermitian.
+
+The $2\x2$ skew-Hermitian matrices with trace zero form a \emph{real} vector space of dimension 3 that we denote by $\V$, in agreement with the notation used in the previous section. The space $\V$ is the orthogonal space to $I$. It has the basis $(\bv i,\bv j,\bv k)$, and $\E$ is the unit 2-sphere in $\V$.
+
+\begin{proposition}{9.3.8}
+The following conditions on an element $A$ of $SU_2$ are equivalent:
+\begin{bullets}
+\item $A$ is on the equator, i.e., $\trace A=0$,
+\item the eigenvalues of $A$ are $i$ and $-i$,
+\item $A^2=-I$.
+\end{bullets}
+\end{proposition}
+
+\begin{proof}
+The equivalence of the first two statements follows by inspection of the characteristic polynomial $t^2-(\trace A)t+1$. For the third statement, we note that $-I$ is the only matrix
+% Source PDF 280
+\origpage{268}%
+in $SU_2$ with an eigenvalue $-1$. If $\lambda$ is an eigenvalue of $A$, then $\lambda^2$ is an eigenvalue of $A^2$. So $\lambda=\pm i$ if and only if $A^2$ has eigenvalues $-1$, in which case $A^2=-I$.
+\end{proof}
+
+Next, we consider the longitudes of $SU_2$, the intersections of $SU_2$ with two-dimensional subspaces of $\R^4$ that contain the pole $I$. We use matrix notation.
+
+\begin{proposition}{9.3.9}
+Let $W$ be a two-dimensional subspace of $\R^4$ that contains $I$, and let $L$ be the longitude of unit vectors in $W$.
+\begin{parts}
+\item $L$ meets the equator $\E$ in two points. If $A$ is one of them, the other one is $-A$. Moreover, $(I,A)$ is an orthonormal basis of $W$.
+\item The elements of $L$ can be written in the form $P_\theta=(\cos\theta)I+(\sin\theta)A$, with $A$ on $\E$ and $0\le\theta\le2\pi$. When $P\ne\pm I$, $A$ and $\theta$ can be chosen with $0<\theta<\pi$, and then the expression for $P$ is unique.
+\item Every element of $SU_2$ except $\pm I$ lies on a unique longitude. The elements $\pm I$ lie on every longitude.
+\item The longitudes are conjugate subgroups of $SU_2$.
+\end{parts}
+\end{proposition}
+
+\begin{proof}
+When one translates to matrix notation, the first three assertions become Lemma 9.2.7. To prove \pt d, we first verify that a longitude $L$ is a subgroup. Let $c,s$ and $c',s'$ denote the cosine and sine of the angles $\alpha$ and $\alpha'$, respectively, and let $\beta=\alpha+\alpha'$. Then because $A^2=-I$, the addition formulas for cosine and sine show that
+\[(cI+sA)(c'I+s'A)=(cc'-ss')I+(cs'+sc')A=(\cos\beta)I+(\sin\beta)A.\]
+So $L$ is closed under multiplication. It is also closed under inversion.
+
+Finally, we verify that the longitudes are conjugate. Say that $L$ is the longitude $P_\theta=cI+sA$, as above. Proposition 9.3.5 tells us that $A$ is conjugate to $\bv i$, say $\bv i=QAQ^*$. Then $QP_\theta Q^*=cQIQ^*+sQAQ^*=cI+s\bv i$. So $L$ is conjugate to the longitude $cI+s\bv i$.
+\end{proof}
+
+\begin{examples}{9.3.10}
+\begin{bullets}
+\item The longitude $cI+s\bv i$, with $c=\cos\theta$ and $s=\sin\theta$, is the group of diagonal matrices in $SU_2$. We denote this longitude by $T$. Its elements have the form
+\[c\mat{1\\&1}+s\mat{i\\&-i}=\mat{e^{i\theta}\\&e^{-i\theta}}.\]
+\item The longitude $cI+s\bv j$ is the group of real matrices in $SU_2$, the rotation group $SO_2$. The matrix $cI+s\bv i$ represents rotation of the plane through the angle $-\theta$.
+\[c\mat{1\\&1}+s\mat{&1\\-1}=\mat{c&s\\-s&c}.\]
+\end{bullets}
+We haven't run across the the longitude $cI+s\bv k$ before. \qed
+\end{examples}
+
+The figure below was made by Bill Schelter. It shows a projection of the 3-sphere $SU_2$ onto the unit disc in the plane. The elliptical disc shown is the image of the equator. Just as the orthogonal projection of a circle from $\R^3$ to $\R^2$ is an ellipse, the projection of the
+% Source PDF 281
+\origpage{269}%
+2-sphere $\E$ from $\R^4$ to $\R^3$ is an ellipsoid, and the further projection of this ellipsoid to the plane maps it onto an elliptical disc. Every point in the interior of the disc is the image of two points of $\E$.
+\bookfig{9.3.11}{fig9_3_11}{Some Latitudes and Longitudes in $SU_2$.}
+
+\section{The Rotation Group \texorpdfstring{$SO_3$}{SO3}}
+
+Since the equator $\E$ of $SU_2$ is a conjugacy class, the group operates on it by conjugation. We will show that conjugation by an element $P$ of $SU_2$, an operation that we denote by $\gamma_P$, \emph{rotates} this sphere. This will allow us to describe the three-dimensional rotation group $SO_3$ in terms of the special unitary group $SU_2$.
+
+The poles of a nontrivial rotation of $\E$ are its fixed points, the intersections of $\E$ with the axis of rotation (5.1.22). If $A$ is on $\E$, $(A,\alpha)$ will denote the spin that rotates $\E$ with angle $\alpha$ about the pole $A$. The two spins $(A,\alpha)$ and $(-A,-\alpha)$ represent the same rotation.
+
+\begin{theorem}{9.4.1}
+\begin{parts}
+\item The rule $P\squig\gamma_P$ defines a surjective homomorphism $\gamma:SU_2\to SO_3$, the \emph{spin homomorphism}. Its kernel is the center $\{\pm I\}$ of $SU_2$.
+\item Suppose that $P=\cos\theta I+\sin\theta A$, with $0<\theta<\pi$ and with $A$ on $\E$. Then $\gamma_P$ rotates $\E$ about the pole $A$, through the angle $2\theta$. So $\gamma_P$ is represented by the spin $(A,2\theta)$.
+\end{parts}
+\end{theorem}
+
+\noindent The homomorphism $\gamma$ described by this theorem is called the \emph{orthogonal representation} of $SU_2$. It sends a matrix $P$ in $SU_2$, a complex $2\x2$ matrix, to a mysterious real $3\x3$ rotation matrix, the matrix of $\gamma_P$. The theorem tells us that every element of $SU_2$ except $\pm I$ can be described as a nontrivial rotation together with a choice of spin. Because of this, $SU_2$ is often called the \emph{spin group}.
+
+\medskip
+We discuss the geometry of the map $\gamma$ before proving the theorem. If $P$ is a point of $SU_2$, the point $-P$ is its \emph{antipodal point}. Since $\gamma$ is surjective and since its kernel is the center
+% Source PDF 282
+\origpage{270}%
+$Z=\{\pm I\}$, $SO_3$ is isomorphic to the quotient group $SU_2/Z$, whose elements are pairs of antipodal points, the cosets $\{\pm P\}$ of $Z$. Because $\gamma$ is two-to-one, $SU_2$ is called a \emph{double covering} of $SO_3$.
+
+The homomorphism $\mu:SO_2\to SO_2$ of the 1-sphere to itself defined by $\rho_\theta\squig\rho_{2\theta}$ is another, closely related, example of a double covering. Every fibre of $\mu$ consists of two rotations, $\rho_\theta$ and $\rho_{\theta+\pi}$.
+
+The orthogonal representation helps to describe the topological structure of the rotation group. Since elements of $SO_3$ correspond to pairs of antipodal points of $SU_2$, we can obtain $SO_3$ topologically by identifying antipodal points on the 3-sphere. The space obtained in this way is called \emph{(real) projective 3-space}, and is denoted by $\PP^3$.
+\[\text{$SO_3$ is homeomorphic to projective 3-space $\PP^3$.}\tag{9.4.2}\]
+Points of $\PP^3$ are in bijective correspondence with one-dimensional subspaces of $\R^4$. Every one-dimensional subspace meets the unit 3-sphere in a pair of antipodal points.
+
+The projective space $\PP^3$ is much harder to visualize than the sphere $\sph^3$. However, it is easy to describe projective 1-space $\PP^1$, the set obtained by identifying antipodal points of the unit circle $\sph^1$. If we wrap $\sph^1$ around so that it becomes the lefthand figure of (9.4.3), the figure on the right will be $\PP^1$. Topologically, $\PP^1$ is a circle too.
+\bookfig{9.4.3}{fig9_4_3}{A Double Covering of the 1-Sphere.}
+
+We'll describe $\PP^1$ again, in a way that one can attempt to extend to higher dimensional projective spaces. Except for the two points on the horizontal axis, every pair of antipodal points of the unit circle contains just one point in the lower semicircle. So to obtain $\PP^1$, we simply identify a point pair with a single point in the lower semicircle. But the endpoints of the semicircle, the two points on the horizontal axis, must still be identified. So we glue the endpoints together, obtaining a circle as before.
+
+In principle, the same method can be used to describe $\PP^2$. Except for points on the equator of the 2-sphere, a pair of antipodal points contains just one point in the lower hemisphere. So we can form $\PP^2$ from the lower hemisphere by identifying opposite points of the equator. Let's imagine that we start making this identification by gluing a short segment of the equator to the opposite segment. Unfortunately, when we orient the equator to keep track, we see that the opposite segment gets the opposite orientation. So when we glue the two segments together, we have to insert a twist. This gives us, topologically, a M\"obius band, and $\PP^2$ contains this M\"obius band. It is not an orientable surface.
+
+Then to visualize $\PP^3$, we would take the lower hemisphere in $\sph^3$ and identify antipodal points of its equator $\E$. Or, we could take the terrestial ball and identify antipodal points of its boundary, the surface of the Earth. This is quite confusing. \qed
+% Source PDF 283
+\origpage{271}%
+
+We begin the proof of Theorem 9.4.1 now. We recall that the equator $\E$ is the unit 2-sphere in the three-dimensional space $\V$ of trace zero, skew-Hermitian matrices (9.3.7). Conjugation by an element $P$ of $SU_2$ preserves both the trace and the skew-Hermitian property, so this conjugation, which we are denoting by $\gamma_P$, operates on the whole space $\V$. The main point is to show that $\gamma_P$ is a rotation. This is done in Lemma 9.4.5 below.
+
+Let $\ang{U,V}$ denote the form on $\V$ that is carried over from dot product on $\R^3$. The basis of $\V$ that corresponds to the standard basis of $\R^3$ is $(\bv i,\bv j,\bv k)$ (9.3.3). We write $U=u_1\bv i+u_2\bv j+u_3\bv k$ and use analogous notation for $V$. Then
+\[\ang{U,V}=u_1v_1+u_2v_2+u_3v_3.\]
+
+\begin{lemma}{9.4.4}
+With notation as above, $\ang{U,V}=-\frac12\trace(UV)$.
+\end{lemma}
+
+\begin{proof}
+We compute the product $UV$ using the quaternion relations (2.4.6):
+\[\begin{aligned}UV&=(u_1\bv i+u_2\bv j+u_3\bv k)(v_1\bv i+v_2\bv j+v_3\bv k)\\&=-(u_1v_1+u_2v_2+u_3v_3)\,I+U\x V,\end{aligned}\]
+where $U\x V$ is the vector cross product
+\[U\x V=(u_2v_3-u_3v_2)\bv i+(u_3v_1-u_1v_3)\bv j+(u_1v_2-u_2v_1)\bv k.\]
+Then because $\trace I=2$, and because $\bv i,\bv j,\bv k$ have trace zero,
+\[\trace(UV)=-2(u_1v_1+u_2v_2+u_3v_3)=-2\ang{U,V}.\qedhere\]
+\end{proof}
+
+\begin{lemma}{9.4.5}
+The operator $\gamma_P$ is a rotation of $\E$ and of $\V$.
+\end{lemma}
+
+\begin{proof}
+For review, $\gamma_P$ is the operator defined by $\gamma_PU=PUP^*$. The safest way to prove that this operator is a rotation may be to compute its matrix. But the matrix is too complicated to give much insight. It is nicer to describe $\gamma$ indirectly. We will show that $\gamma_P$ is an orthogonal linear operator with determinant 1. Euler's Theorem 5.1.25 will tell us that it is a rotation.
+
+To show that $\gamma_P$ is a linear operator, we must show that for all $U$ and $V$ in $\V$ and all real numbers $r$, $\gamma_P(U+V)=\gamma_PU+\gamma_PV$ and $\gamma_P(rU)=r(\gamma_PU)$. We omit this routine verification. To prove that $\gamma_P$ is orthogonal, we verify the criterion (8.6.9) for orthogonality, which is
+\[\ang{\gamma_PU,\gamma_PV}=\ang{U,V}.\tag{9.4.6}\]
+This follows from the previous lemma, because trace is preserved by conjugation.
+\[\begin{aligned}\ang{\gamma_PU,\gamma_PV}&=-\tfrac12\trace((\gamma_PU)(\gamma_PV))=-\tfrac12\trace(PUP^*PVP^*)\\&=-\tfrac12\trace(PUVP^*)=-\tfrac12\trace(UV)=\ang{U,V}.\end{aligned}\]
+Finally, to show that the determinant of $\gamma_P$ is 1, we recall that the determinant of any orthogonal matrix is $\pm1$. Since $SU_2$ is a sphere, it is path connected, and since the determinant is a continuous function, only one of the two values $\pm1$ can be taken on by $\det\gamma_P$. When $P=I$, $\gamma_P$ is the identity operator, which has determinant 1. So $\det\gamma_P=1$ for every $P$.
+\end{proof}
+% Source PDF 284
+\origpage{272}%
+
+We now prove part \pt a of the theorem. Because $\gamma_P$ is a rotation, $\gamma$ maps $SU_2$ to $SO_3$. The verification that $\gamma$ is a homomorphism is simple: $\gamma_P\gamma_Q=\gamma_{PQ}$ because
+\[\gamma_P(\gamma_QU)=P(QUQ^*)P^*=(PQ)U(PQ)^*=\gamma_{PQ}U.\]
+
+We show next that the kernel of $\gamma$ is $\pm I$. If $P$ is in the kernel, conjugation by $P$ fixes every element of $\E$, which means that $P$ commutes with every such element. Any element of $SU_2$ can be written in the form $Q=cI+sB$ with $B$ in $\E$. Then $P$ commutes with $Q$ too. So $P$ is in the center $\{\pm I\}$ of $SU_2$. The fact that $\gamma$ is surjective will follow, once we identify $2\theta$ as the angle of rotation, because every angle $\alpha$ has the form $2\theta$, with $0\le\theta\le\pi$.
+
+\medskip
+Let $P$ be an element of $SU_2$, written in the form $P=\cos\theta I+\sin\theta A$ with $A$ in $\E$. It is true that $\gamma_PA=A$, so $A$ is a pole of $\gamma_P$. Let $\alpha$ denote the angle of rotation of $\gamma_P$ about the pole $A$. To identify this angle, we show first that it is enough to identify the angle for a single matrix $P$ in a conjugacy class.
+
+Say that $P'=QPQ^*(=\gamma_QP)$ is a conjugate, where $Q$ is another element of $SU_2$. Then $P'=\cos\theta I+\sin\theta A'$, where $A'=\gamma_QA=QAQ^*$. The angle $\theta$ has not changed.
+
+Next, we apply Corollary 5.1.28, which asserts that if $M$ and $N$ are elements of $SO_3$, and if $M$ is a rotation with angle $\alpha$ about the pole $X$, then the conjugate $M'=NMN\inv$ is a rotation with the same angle $\alpha$ about the pole $NX$. Since $\gamma$ is a homomorphism, $\gamma_{P'}=\gamma_Q\gamma_P\gamma_Q\inv$. Since $\gamma_P$ is a rotation with angle $\alpha$ about $A$, $\gamma_{P'}$ is a rotation with angle $\alpha$ about $A'=\gamma_QA$. The angle $\alpha$ hasn't changed either.
+
+This being so, we make the computation for the matrix $P=\cos\theta I+\sin\theta\bv i$, which is the diagonal matrix with diagonal entries $e^{i\theta}$ and $e^{-i\theta}$. We apply $\gamma_P$ to $\bv j$:
+\[\begin{aligned}\gamma_P\bv j=P\bv jP^*&=\mat{e^{i\theta}\\&e^{-i\theta}}\mat{&1\\-1}\mat{e^{-i\theta}\\&e^{i\theta}}=\mat{&e^{2i\theta}\\-e^{-2i\theta}}\\&=\cos2\theta\,\bv j+\sin2\theta\,\bv k.\end{aligned}\tag{9.4.7}\]
+The set $(\bv j,\bv k)$ is an orthonormal basis of the orthogonal space $W$ to $\bv i$, and the equation above shows that $\gamma_P$ rotates the vector $\bv j$ through the angle $2\theta$ in $W$. The angle of rotation is $2\theta$, as predicted. This completes the proof of Theorem (9.4.1). \qed
+
+\section{One-Parameter Groups}
+
+In Chapter 5, we used the matrix-valued function
+\[e^{tA}=I+\frac{tA}{1!}+\frac{t^2A^2}{2!}+\frac{t^3A^3}{3!}+\cdots\tag{9.5.1}\]
+to describe solutions of the differential equation $\frac{dX}{dt}=AX$. The same function describes the \emph{one-parameter groups} in the general linear group -- the differentiable homomorphisms from the additive group $\R^+$ of real numbers to $GL_n$.
+
+\begin{theorem}{9.5.2}
+\begin{parts}
+\item Let $A$ be an arbitrary real or complex matrix, and let $GL_n$ denote $GL_n(\R)$ or $GL_n(\C)$. The map $\ph:\R^+\to GL_n$ defined by $\ph(t)=e^{tA}$ is a group homomorphism.
+% Source PDF 285
+\origpage{273}%
+\item Conversely, let $\ph:\R^+\to GL_n$ be a differentiable map that is a homomorphism, and let $A$ denote its derivative $\ph'(0)$ at the origin. Then $\ph(t)=e^{tA}$ for all $t$.
+\end{parts}
+\end{theorem}
+
+\begin{proof}
+For any real numbers $r$ and $s$, the matrices $rA$ and $sA$ commute. So (see (5.4.4))
+\[e^{(r+s)A}=e^{rA}e^{sA}.\tag{9.5.3}\]
+This shows that $e^{tA}$ is a homomorphism. Conversely, let $\ph:\R^+\to GL_n$ be a differentiable homomorphism. Then $\ph(\Delta t+t)=\ph(\Delta t)\ph(t)$ and $\ph(t)=\ph(0)\ph(t)$, so we can factor $\ph(t)$ out of the difference quotient:
+\[\frac{\ph(\Delta t+t)-\ph(t)}{\Delta t}=\frac{\ph(\Delta t)-\ph(0)}{\Delta t}\ph(t).\tag{9.5.4}\]
+Taking the limit as $\Delta t\to0$, we see that $\ph'(t)=\ph'(0)\ph(t)=A\ph(t)$. Therefore $\ph(t)$ is a matrix-valued function that solves the differential equation
+\[\frac{d\ph}{dt}=A\ph.\tag{9.5.5}\]
+The function $e^{tA}$ is another solution, and when $t=0$, both solutions take the value $I$. Therefore $\ph(t)=e^{tA}$ (see (5.4.9)).
+\end{proof}
+
+\begin{examples}{9.5.6}
+\begin{parts}
+\item Let $A$ be the $2\x2$ matrix unit $e_{12}$. Then $A^2=0$. All but two terms of the series expansion for the exponential are zero, and $e^{tA}=I+e_{12}t$.
+
+If $A=\smat{0&1\\0&0}$, then\enspace$e^{tA}=\smat{1&t\\&1}$.
+\item The usual parametrization of $SO_2$ is a one-parameter group.
+
+If $A=\smat{0&-1\\1&0}$, then\enspace$e^{tA}=\smat{\cos t&-\sin t\\\sin t&\cos t}$.
+\item The usual parametrization of the unit circle in the complex plane is a one-parameter group in $U_1$.
+
+If $a$ is a nonzero real number and $\alpha=ai$, then\enspace$e^{t\alpha}=[\cos at+i\sin at]$. \qed
+\end{parts}
+\end{examples}
+
+\noindent If $\alpha$ is a nonreal complex number of absolute value $\ne1$, the image of $e^{t\alpha}$ in $\C^\times$ will be a logarithmic spiral. If $a$ is a nonzero real number, the image of $e^{ta}$ is the positive real axis, and if $a=0$ the image consists of the point 1 alone.
+
+If we are given a subgroup $H$ of $GL_n$, we may also ask for one-parameter groups in $H$, meaning one-parameter groups whose images are in $H$, or differentiable homomorphisms $\ph:\R^+\to H$. It turns out that linear groups of positive dimension always have one-parameter groups, and they are usually not hard to determine for a particular group.
+
+Since the one-parameter groups are in bijective correspondence with $n\x n$ matrices, we are asking for the matrices $A$ such that $e^{tA}$ is in $H$ for all $t$. We will determine the one-parameter groups in the orthogonal, unitary, and special linear groups.
+% Source PDF 286
+\origpage{274}%
+\bookfig{9.5.7}{fig9_5_7}{Images of Some One-Parameter Groups in $\C^\times=GL_1(\C)$.}
+
+\begin{proposition}{9.5.8}
+\begin{parts}
+\item If $A$ is a real skew-symmetric matrix ($A^\T=-A$), then $e^A$ is orthogonal. If $A$ is a complex skew-Hermitian matrix ($A^*=-A$), then $e^A$ is unitary.
+\item The one-parameter groups in the orthogonal group $O_n$ are the homomorphisms $t\squig e^{tA}$, where $A$ is a real skew-symmetric matrix.
+\item The one-parameter groups in the unitary group $U_n$ are the homomorphisms $t\squig e^{tA}$, where $A$ is a complex skew-Hermitian matrix.
+\end{parts}
+\end{proposition}
+
+\begin{proof}
+We discuss the complex case.
+
+The relation $(e^A)^*=e^{(A^*)}$ follows from the definition of the exponential, and we know that $(e^A)\inv=e^{-A}$ (5.4.5). So if $A$ is skew-Hermitian, i.e., $A^*=-A$, then $(e^A)^*=(e^A)\inv$, and $e^A$ is unitary. This proves \pt a for complex matrices.
+
+Next, if $A$ is skew-Hermitian, so is $tA$, and by what was shown above, $e^{tA}$ is unitary for all $t$, so it is a one-parameter group in the unitary group. Conversely, suppose that $e^{tA}$ is unitary for all $t$. We write this as $e^{tA^*}=e^{-tA}$. Then the derivatives of the two sides of this equation, evaluated at $t=0$, must be equal, so $A^*=-A$, and $A$ is skew-Hermitian.
+
+The proof for the orthogonal group is the same, when we interpret $A^*$ as $A^\T$.
+\end{proof}
+
+We consider the special linear group $SL_n$ next.
+
+\begin{lemma}{9.5.9}
+For any square matrix $A$, $e^{\trace A}=\det e^A$.
+\end{lemma}
+
+\begin{proof}
+An eigenvector $X$ of $A$ with eigenvalue $\lambda$ is also an eigenvector of $e^A$ with eigenvalue $e^\lambda$. So, if $\lambda_1,\dots,\lambda_n$ are the eigenvalues of $A$, then the eigenvalues of $e^A$ are $e^{\lambda_i}$. The trace of $A$ is the sum $\lambda_1+\cdots+\lambda_n$, and the determinant of $e^A$ is the product $e^{\lambda_1}\cdots e^{\lambda_n}$ (4.5.15). Therefore $e^{\trace A}=e^{\lambda_1+\cdots+\lambda_n}=e^{\lambda_1}\cdots e^{\lambda_n}=\det e^A$.
+\end{proof}
+% Source PDF 287
+\origpage{275}%
+
+\begin{proposition}{9.5.10}
+The one-parameter groups in the special linear group $SL_n$ are the homomorphisms $t\squig e^{tA}$, where $A$ is a real $n\x n$ matrix whose trace is zero.
+\end{proposition}
+
+\begin{proof}
+Lemma 9.5.9 shows that if $\trace A=0$, then $\det e^{tA}=e^{t\trace A}=e^0=1$ for all $t$, so $e^{tA}$ is a one-parameter group in $SL_n$. Conversely, if $\det e^{tA}=1$ for all $t$, the derivative of $e^{t\trace A}$, evaluated at $t=0$, is zero. The derivative is $\trace A$.
+\end{proof}
+
+The simplest one-parameter group in $SL_2$ is the one in Example 9.5.6\pt a. The one-parameter groups in $SU_2$ are the longitudes described in (9.3.9).
+
+\section{The Lie Algebra}
+
+The space of tangent vectors to a matrix group $G$ at the identity is called the \emph{Lie algebra} of the group. We denote it by $\Lie(G)$. It is called an algebra because it has a law of composition, the bracket operation that is defined below.
+
+For instance, when we represent the circle group as the unit circle in the complex plane, the Lie algebra is the space of real multiples of $i$.
+
+The observation from which the definition of tangent vector is derived is something we learn in calculus: If $\ph(t)=(\ph_1(t),\dots,\ph_k(t))$ is a differentiable path in $\R^k$, the velocity vector $v=\ph'(0)$ is tangent to the path at the point $x=\ph(0)$. A vector $v$ is said to be \emph{tangent} to a subset $S$ of $\R^k$ at a point $x$ if there is a differentiable path $\ph(t)$, defined for sufficiently small $t$ and lying entirely in $S$, such that $\ph(0)=x$ and $\ph'(0)=v$.
+
+The elements of a linear group $G$ are matrices, so a path $\ph(t)$ in $G$ will be a matrix-valued function. Its derivative $\ph'(0)$ at $t=0$ will be represented naturally as a matrix, and if $\ph(0)=I$, the matrix $\ph'(0)$ will be an element of $\Lie(G)$. For example, the usual parametrization (9.5.6)\pt b of the group $SO_2$ shows that the matrix $\smat{0&-1\\1&0}$ is in $\Lie(SO_2)$.
+
+We already know a few paths in the orthogonal group $O_n$: the one-parameter groups $\ph(t)=e^{At}$, where $A$ is a skew-symmetric matrix (9.5.8). Since $(e^{At})_{t=0}=I$ and $\bigl(\frac d{dt}e^{At}\bigr)_{t=0}=A$, every skew-symmetric matrix $A$ is a tangent vector to $O_n$ at the identity -- an element of its Lie algebra. We show now that the Lie algebra consists precisely of those matrices. Since one-parameter groups are very special, this isn't completely obvious. There are many other paths.
+
+\begin{proposition}{9.6.1}
+The Lie algebra of the orthogonal group $O_n$ consists of the skew-symmetric matrices.
+\end{proposition}
+
+\begin{proof}
+We denote transpose by $*$. If $\ph$ is a path in $O_n$ with $\ph(0)=I$ and $\ph'(0)=A$, then $\ph(t)^*\ph(t)=I$ identically, and so $\frac d{dt}(\ph(t)^*\ph(t))=0$. Then
+\[\frac d{dt}(\ph^*\ph)_{t=0}=\left(\frac{d\ph^*}{dt}\ph+\ph^*\frac{d\ph}{dt}\right)_{t=0}=A^*+A=0.\qedhere\]
+\end{proof}
+
+Next, we consider the special linear group $SL_n$. The one-parameter groups in $SL_n$ have the form $\ph(t)=e^{At}$, where $A$ is a trace-zero matrix (9.5.10). Since $(e^{At})_{t=0}=I$ and $\bigl(\frac d{dt}e^{At}\bigr)_{t=0}=A$, every trace-zero matrix $A$ is a tangent vector to $SL_n$ at the identity -- an element of its Lie algebra.
+% Source PDF 288
+\origpage{276}%
+
+\begin{lemma}{9.6.2}
+Let $\ph$ be a path in $GL_n$ with $\ph(0)=I$ and $\ph'(0)=A$. Then $\bigl(\frac d{dt}(\det\ph)\bigr)_{t=0}=\trace A$.
+\end{lemma}
+
+\begin{proof}
+We write the matrix entries of $\ph$ as $\ph_{ij}$, and we compute $\frac d{dt}\det\ph$ using the complete expansion (1.6.4) of the determinant:
+\[\det\ph=\sum_{p\in S_n}(\sign p)\,\ph_{1,p1}\cdots\ph_{n,pn}.\]
+By the product rule,
+\[\frac d{dt}(\ph_{1,p1}\cdots\ph_{n,pn})=\sum_{i=1}^n\ph_{1,p1}\cdots\ph'_{i,pi}\cdots\ph_{n,pn}.\tag{9.6.3}\]
+We evaluate at $t=0$. Since $\ph(0)=I$, $\ph_{ij}(0)=0$ if $i\ne j$ and $\ph_{ii}(0)=1$. So in the sum (9.6.3), the term $\ph_{1,p1}\cdots\ph'_{i,pi}\cdots\ph_{n,pn}$ evaluates to zero unless $pj=j$ for all $j\ne i$, and if $pj=j$ for all $j\ne i$, then since $p$ is a permutation, $pi=i$ too, and therefore $p$ is the identity. So (9.6.3) evaluates to zero except when $p=1$, and when $p=1$, it becomes $\sum_i\ph'_{ii}(0)=\trace A$. This is the derivative of $\det\ph$.
+\end{proof}
+
+\begin{proposition}{9.6.4}
+The Lie algebra of the special linear group $SL_n$ consists of the trace-zero matrices. \qed
+\end{proposition}
+
+\begin{proof}
+If $\ph$ is a path in the special linear group with $\ph(0)=I$ and $\ph'(0)=A$, then $\det(\ph(t))=1$ identically, and therefore $\frac d{dt}\det(\ph(t))=0$. Evaluating at $t=0$, we obtain $\trace A=0$.
+\end{proof}
+
+Similar methods are used to describe the Lie algebras of other classical groups. Note also that the Lie algebras of $O_n$ and $SL_n$ are real vector spaces, subspaces of the space of matrices. It is usually easy to verify for other groups that $\Lie(G)$ is a real vector space.
+
+\subsection*{The Lie Bracket}
+
+The Lie algebra has an additional structure, an operation called the \emph{bracket}, the law of composition defined by the rule
+\[[A,B]=AB-BA.\tag{9.6.5}\]
+The bracket is a version of the commutator: It is zero if and only if $A$ and $B$ commute. It isn't an associative law, but it satisfies an identity called the \emph{Jacobi identity}:
+\[[A,[B,C]]+[B,[C,A]]+[C,[A,B]]=0.\tag{9.6.6}\]
+
+To show that the bracket is defined on the Lie algebra, we must check that if $A$ and $B$ are in $\Lie(G)$, then $[A,B]$ is also in $\Lie(G)$. This can be done easily for any particular group. For the special linear group, the required verification is that if $A$ and $B$ have trace zero, then $AB-BA$ also has trace zero, which is true because $\trace AB=\trace BA$. The Lie
+% Source PDF 289
+\origpage{277}%
+algebra of the orthogonal group is the space of skew-symmetric matrices. For that group, we must verify that if $A$ and $B$ are skew-symmetric, then $[A,B]$ is skew-symmetric:
+\[[A,B]^\T=(AB)^\T-(BA)^\T=B^\T A^\T-A^\T B^\T=(-B)(-A)-(-A)(-B)=-[A,B].\]
+
+\noindent The definition of an abstract Lie algebra includes a bracket operation.
+
+\begin{definition}{9.6.7}
+A \emph{Lie algebra} $V$ is a real vector space together with a law of composition $V\x V\to V$ denoted by $v,w\squig[v,w]$ and called the \emph{bracket}, which satisfies these axioms for all $u,v,w$ in $V$ and all $c$ in $\R$:
+\[\begin{array}{r@{\quad}l}
+\text{bilinearity:}&[v_1+v_2,w]=[v_1,w]+[v_2,w]\quad\text{and}\quad[cv,w]=c[v,w],\\[2pt]
+&[v,w_1+w_2]=[v,w_1]+[v,w_2]\quad\text{and}\quad[v,cw]=c[v,w],\\[2pt]
+\text{skew symmetry:}&[v,w]=-[w,v],\quad\text{or}\quad[v,v]=0,\\[2pt]
+\text{Jacobi identity:}&[u,[v,w]]+[v,[w,u]]+[w,[u,v]]=0.
+\end{array}\]
+\end{definition}
+
+Lie algebras are useful because, being vector spaces, they are easier to work with than linear groups. And, though this is not easy to prove, many linear groups, including the classical groups, are nearly determined by their Lie algebras.
+
+\section{Translation in a Group}
+
+Let $P$ be an element of a matrix group $G$. Left multiplication by $P$ is a bijective map from $G$ to itself:
+\[\begin{gathered}G\xrightarrow{m_P}G\\X\squig PX.\end{gathered}\tag{9.7.1}\]
+Its inverse function is left multiplication by $P\inv$. The maps $m_P$ and $m_{P\inv}$ are continuous because matrix multiplication is continuous. Thus $m_P$ is a homeomorphism from $G$ to $G$ (not a homomorphism). It is also called \emph{left translation} by $P$, in analogy with translation in the plane, which is left translation in the additive group $\R^{2+}$.
+
+The important property of a group that is implied by the existence of these maps is \emph{homogeneity}. Multiplication by $P$ is a homeomorphism that carries the identity element $I$ to $P$. Intuitively, the group looks the same at $P$ as it does at $I$, and since $P$ is arbitrary, it looks the same at any two points. This is analogous to the fact that the plane looks the same everywhere.
+
+Left multiplication in the circle group $SO_2$ rotates the circle, and left multiplication in $SU_2$ is also a rigid motion of the 3-sphere. But homogeneity is weaker in other matrix groups. For example, let $G$ be the group of real invertible diagonal $2\x2$ matrices. If we identify the elements of $G$ with the points $(a,d)$ in the plane and not on the coordinate axes, multiplication by the matrix
+\[P=\mat{2&0\\0&1}\tag{9.7.2}\]
+distorts the group $G$, but it does this continuously.
+% Source PDF 290
+\origpage{278}%
+\bookfig{9.7.3}{fig9_7_3}{Left Multiplication in a Group.}
+
+Now the only geometrically reasonable subsets of $\R^k$ that have such a homogeneity property are manifolds. A \emph{manifold} $M$ of dimension $d$ is a set in which every point has a neighborhood that is homeomorphic to an open set in $\R^d$ (see [Munkres], p.~155). It isn't surprising that the classical groups are manifolds, though there are subgroups of $GL_n$ that aren't. The group $GL_n(\Q)$ of invertible matrices with rational coefficients is an interesting group, but it is a countable dense subset of the space of matrices.
+
+The following theorem gives a satisfactory answer to the question of which linear groups are manifolds:
+
+\begin{theorem}{9.7.4}
+A subgroup of $GL_n$ that is a closed subset of $GL_n$ is a manifold.
+\end{theorem}
+
+Proving this theorem here would take us too far afield, but we illustrate it by showing that the orthogonal groups are manifolds. Proofs for the other classical groups are similar.
+
+\begin{lemma}{9.7.5}
+The matrix exponential $A\squig e^A$ maps a small neighborhood $U$ of 0 in $\R^{n\x n}$ homeomorphically to a neighborhood $V$ of $I$ in $GL_n(\R)$.
+\end{lemma}
+
+\noindent The fact that the exponential series converges uniformly on bounded sets of matrices implies that it is a continuous function ([Rudin] Thm 7.12). To prove the lemma, one needs to show that it has a continuous inverse function for matrices sufficiently near to $I$. This can be proved using the inverse function theorem, or the series for $\log(1+x)$:
+\[\log(1+x)=x-\tfrac12x^2+\tfrac13x^3-\cdots\,.\tag{9.7.6}\]
+The series $\log(I+B)$ converges for small matrices $B$, and it inverts the exponential. \qed
+\bookfig{9.7.7}{fig9_7_7}{The Matrix Exponential.}
+% Source PDF 291
+\origpage{279}%
+
+\begin{proposition}{9.7.8}
+The orthogonal group $O_n$ is a manifold of dimension $\frac12n(n-1)$.
+\end{proposition}
+
+\begin{proof}
+We denote the group $O_n$ by $G$, and its Lie algebra, the space of skew-symmetric matrices, by $L$. If $A$ is skew-symmetric, then $e^A$ is orthogonal (9.5.8). So the exponential maps $L$ to $G$. Conversely, suppose that $A$ is near 0. Then, denoting transpose by $*$, $A^*$ and $-A$ are also near zero, and $e^{A^*}$ and $e^{-A}$ are near to $I$. If $e^A$ is orthogonal, i.e., if $e^{A^*}=e^{-A}$, Lemma (9.7.5) tells us that $A^*=-A$, so $A$ is skew-symmetric. Therefore a matrix $A$ near 0 is in $L$ if and only if $e^A$ is in $G$. This shows that the exponential defines a homeomorphism from a neighborhood $V$ of 0 in $L$ to a neighborhood $U$ of $I$ in $G$. Since $L$ is a vector space, it is a manifold. The condition for a manifold is satisfied by the orthogonal group at the identity. Homogeneity implies that it is satisfied at all points. Therefore $G$ is a manifold, and its dimension is the same as that of $L$, namely $\frac12n(n-1)$.
+\end{proof}
+
+Here is another application of the principle of homogeneity.
+
+\begin{proposition}{9.7.9}
+Let $G$ be a path-connected matrix group, and let $H$ be a subgroup of $G$ that contains a nonempty open subset $U$ of $G$. Then $H=G$.
+\end{proposition}
+
+\begin{proof}
+A subset of $\R^n$ is \emph{path connected} if any two points of $S$ can be joined by a continuous path lying entirely in $S$ (see [Munkres, p.~155] or Chapter 2, Exercise M.6).
+
+Since left multiplication by an element $g$ is a homeomorphism from $G$ to $G$, the set $gU$ is also open, and it is contained in a single coset of $H$, namely in $gH$. Since the translates of $U$ cover $G$, the ones contained in a coset $C$ cover that coset. So each coset is a union of open subsets of $G$, and therefore is open itself. Then $G$ is partitioned into open subsets, the cosets of $H$. A path-connected set is not a disjoint union of proper open subsets (see [Munkres, p.~155]). Thus there can be only one coset, and $H=G$.
+\end{proof}
+
+We use this proposition to determine the normal subgroups of $SU_2$.
+
+\begin{theorem}{9.7.10}
+\begin{parts}
+\item The only proper normal subgroup of $SU_2$ is its center $\{\pm I\}$.
+\item The rotation group $SO_3$ is a simple group.
+\end{parts}
+\end{theorem}
+
+\begin{proof}
+\pt a Let $N$ be a normal subgroup of $SU_2$ that contains an element $P\ne\pm I$. We must show that $N$ is equal to $SU_2$. Since $N$ is normal, it contains the conjugacy class $C$ of $P$, which is a latitude, a 2-sphere.
+
+We choose a continuous map $P(t)$ from the unit interval $[0,1]$ to $C$ such that $P(0)=P$ and $P(1)\ne P$, and we form the path $Q(t)=P(t)P\inv$. Then $Q(0)=I$, and $Q(1)\ne I$, so this path leads out from the identity $I$, as in the figure below. Since $N$ is a group that contains $P$ and $P(t)$, it also contains $Q(t)$ for every $t$ in the interval $[0,1]$. We don't need to know anything else about the path $Q(t)$.
+
+We note that $\trace Q\le2$ for any $Q$ in $SU_2$, and that $I$ is the only matrix with trace equal to 2. Therefore $\trace Q(0)=2$ and $\trace Q(1)=\tau<2$. By continuity, all values between $\tau$ and 2 are taken on by $\trace Q(t)$. Since $N$ is normal, it contains the conjugacy class of $Q(t)$ for every $t$. Therefore $N$ contains all elements of $SU_2$ whose traces are sufficiently near to 2,
+% Source PDF 292
+\origpage{280}%
+and this includes all matrices near to the identity. So $N$ contains an open neighborhood of the identity in $SU_2$. Since $SU_2$ is path-connected, Proposition 9.7.9 shows that $N=SU_2$.
+\plainfig{fig9_7_paths}
+
+\noindent\pt b There is a surjective map $\ph:SU_2\to SO_3$ whose kernel is $\{\pm I\}$ (9.4.1). By the Correspondence Theorem 2.10.5, the inverse image of a normal subgroup in $SO_3$ is a normal subgroup of $SU_2$ that contains $\{\pm I\}$. Part \pt a tells us that there are no proper subgroups of $SU_2$ except $\{\pm I\}$, so $SO_3$ contains no proper normal subgroup at all.
+\end{proof}
+
+One can apply translation in a group $G$ to tangent vectors too. If $A$ is a tangent vector at the identity and if $P$ is an element of $G$, the vector $PA$ is tangent to $G$ at $P$, and if $A$ isn't zero, neither is $PA$. As $P$ ranges over the group, the family of these vectors forms what is called a \emph{tangent vector field}. Now just the existence of a continuous tangent vector field that is nowhere zero puts strong restrictions on the space $G$. It is a theorem of topology, sometimes called the ``Hairy Ball Theorem,'' that any tangent vector field on the 2-sphere must vanish at some point (see [Milnor]). This is one reason that the 2-sphere has no group structure. But since the 3-sphere is a group, it has tangent vector fields that are nowhere zero.
+
+\section{Normal Subgroups of \texorpdfstring{$SL_2$}{SL2}}
+
+Let $F$ be a field. The center of the group $SL_2(F)$ is $\{\pm I\}$. (This is Exercise 8.5.) The quotient group $SL_2(F)/\{\pm I\}$ is called the \emph{projective group}, and is denoted by $PSL_2(F)$. Its elements are the cosets $\{\pm P\}$.
+
+\begin{theorem}{9.8.1}
+Let $F$ be a field of order at least four.
+\begin{parts}
+\item The only proper normal subgroup of $SL_2(F)$ is its center $Z=\{\pm I\}$.
+\item The projective group $PSL_2(F)$ is a simple group.
+\end{parts}
+\end{theorem}
+
+Part \pt b of the theorem follows from \pt a and the Correspondence Theorem 2.10.5, and it identifies an interesting class of finite simple groups: the projective groups $PSL_2(F)$ when $F$ is a finite field. The other finite, nonabelian simple groups that we have seen are the alternating groups (7.5.4).
+
+We will show in Chapter 15 that the order of a finite field is always a power of a prime, that for every prime power $q=p^e$, there is a field $\F_q$ of order $q$, and that $\F_q$ has characteristic $p$ (Theorem 15.7.3). Finite fields of order $2^e$ have characteristic 2. In those fields, $1=-1$ and $I=-I$. Then the center of $SL_2(\F_q)$ is the trivial group. Let's assume these facts for now.
+% Source PDF 293
+\origpage{281}%
+
+We omit the proof of the next lemma. (See Chapter 3, Exercise 4.4 for the case that $q$ is a prime.)
+
+\begin{lemma}{9.8.2}
+Let $q$ be a power of a prime. The order of $SL_2(\F_q)$ is $q^3-q$. If $q$ is not a power of 2, the order of $PSL_2(\F_q)$ is $\frac12(q^3-q)$. If $q$ is a power of 2, then $PSL_2(\F_q)\approx SL_2(\F_q)$, and the order of $PSL_2(\F_q)$ is $q^3-q$. \qed
+\end{lemma}
+
+The orders of $PSL_2$ for small $q$ are listed below, along with the orders of the first three simple alternating groups.
+\[\begin{array}{c@{\quad}cccccccccc}
+|F|&4&5&7&8&9&11&13&16&17&19\\\hline
+|PSL_2|&60&60&168&504&360&660&1092&4080&2448&3420
+\end{array}\]
+\[\begin{array}{c@{\quad}ccc}
+n&5&6&7\\\hline
+|A_n|&60&360&2520
+\end{array}\]
+The orders of the ten smallest nonabelian simple groups appear in this list. The next smallest would be $PSL_3(\F_3)$, which has order 5616.
+
+The projective group is not simple when $|F|=2$ or 3. $PSL_2(\F_2)$ is isomorphic to the symmetric group $S_3$ and $PSL_2(\F_3)$ is isomorphic to the alternating group $A_4$.
+
+As shown in these tables, $PSL_2(\F_4)$, $PSL_2(\F_5)$, and $A_5$ have order 60. These three groups happen to be isomorphic. (This is Exercise 8.3.) The other coincidences among orders are the groups $PSL_2(\F_9)$ and $A_6$, which have order 360. They are isomorphic too. \qed
+
+For the proof, we will leave the cases $|F|=4$ and 5 aside, so that we can use the next lemma.
+
+\begin{lemma}{9.8.3}
+A field $F$ of order greater than 5 contains an element $r$ whose square is not $0$, $1$, or $-1$.
+\end{lemma}
+
+\begin{proof}
+The only element with square 0 is 0, and the elements with square 1 are $\pm1$. There are at most two elements whose squares are $-1$: If $a^2=b^2=-1$, then $(a-b)(a+b)=0$, so $b=\pm a$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem 9.8.1]
+We assume given the field $F$, we let $SL_2$ and $PSL_2$ stand for $SL_2(F)$ and $PSL_2(F)$, respectively, and we denote the space $F^2$ by $V$. We choose a nonzero element $r$ of $F$ whose square $s$ is not $\pm1$.
+
+Let $N$ be a normal subgroup of $SL_2$ that contains an element $A\ne\pm I$. We must show that $N$ is the whole group $SL_2$. Since $A$ is arbitrary, it is hard to work with directly. The strategy is to begin by showing that $N$ contains a matrix that has eigenvalue $s$.
+
+\smallskip\noindent\emph{Step 1}: There is a matrix $P$ in $SL_2$ such that the commutator $B=APA\inv P\inv$ is in $N$, and has eigenvalues $s$ and $s\inv$.
+
+\smallskip
+This is a nice trick. We choose a vector $v_1$ in $V$ that is \emph{not} an eigenvector of $A$ and we let $v_2=Av_1$. Then $v_1$ and $v_2$ are independent, so $\B=(v_1,v_2)$ is a basis of $V$. (It is easy to check that the only matrices in $SL_2$ for which every vector is an eigenvector are $I$ and $-I$.)
+
+Let $R$ be the diagonal matrix with diagonal entries $r$ and $r\inv$. The matrix $P=[\B]R[\B]\inv$ has determinant 1, and $v_1$ and $v_2$ are eigenvectors, with eigenvalues $r$ and $r\inv$, respectively
+% Source PDF 294
+\origpage{282}%
+(4.6.10). Because $N$ is a normal subgroup, the commutator $B=APA\inv P\inv$ is an element of $N$ (see (7.5.4)). Then
+\[Bv_2=APA\inv P\inv v_2=APA\inv(rv_2)=rAPv_1=r^2Av_1=sv_2.\]
+Therefore $s$ is an eigenvalue of $B$. Because $\det B=1$, the other eigenvalue is $s\inv$.
+
+\smallskip\noindent\emph{Step 2}: The matrices having eigenvalues $s$ and $s\inv$ form a single conjugacy class $C$ in $SL_2$, and this conjugacy class is contained in $N$.
+
+\smallskip
+The elements $s$ and $s\inv$ are distinct because $s\ne\pm1$. Let $S$ be a diagonal matrix with diagonal entries $s$ and $s\inv$. Every matrix $Q$ with eigenvalues $s$ and $s\inv$ is a conjugate of $S$ in $GL_2(F)$ (4.4.8)\pt b, say $Q=LSL\inv$. Since $S$ is diagonal, it commutes with any other diagonal matrix. We can multiply $L$ on the right by a suitable diagonal matrix, to make $\det L=1$, while preserving the equation $Q=LSL\inv$. So $Q$ is a conjugate of $S$ in $SL_2$. This shows that the matrices with eigenvalues $s$ and $s\inv$ form a single conjugacy class. By Step 1, the normal subgroup $N$ contains one such matrix. So $C\subset N$.
+
+\smallskip\noindent\emph{Step 3}: The elementary matrices $E=\smat{1&x\\0&1}$ and $E^\T=\smat{1&0\\x&1}$, with $x$ in $F$, are in $N$.
+
+\smallskip
+For any element $x$ of $F$, the terms on the left side of the equation
+\[\mat{s\inv&0\\0&s}\mat{s&sx\\0&s\inv}=\mat{1&x\\0&1}=E\]
+are in $C$ and in $N$, so $E$ is in $N$. One sees similarly that $E^\T$ is in $N$.
+
+\smallskip\noindent\emph{Step 4}: The matrices $E$ and $E^\T$, with $x$ in $F$, generate $SL_2$. Therefore $N=SL_2$.
+
+\smallskip
+The proof of this is Exercise 4.8 of Chapter 2.
+\end{proof}
+
+As is shown by the alternating groups and the projective groups, simple groups arise frequently, and this is one of the reasons that they have been studied intensively. On the other hand, simplicity is a very strong restriction on a group. There couldn't be too many of them. A famous theorem of Cartan is one manifestation of this.
+
+A \emph{complex algebraic group} is a subgroup of the complex general linear group $GL_n(\C)$ which is the locus of complex solutions of a finite system of complex polynomial equations in the matrix entries. Cartan's theorem lists the simple complex algebraic groups. In the statement of the theorem, we use the symbol $Z$ to denote the center of a group.
+
+\begin{theorem}{9.8.4}
+\begin{parts}
+\item The centers of the groups $SL_n(\C)$, $SO_n(\C)$, and $SP_{2n}(\C)$ are finite cyclic groups.
+\item For $n\ge1$, the groups $SL_n(\C)/Z$, $SO_n(\C)/Z$, and $SP_{2n}(\C)/Z$ are path-connected complex algebraic groups. Except for $SO_2(\C)/Z$ and $SO_4(\C)/Z$, they are simple.
+% Source PDF 295
+\origpage{283}%
+\item In addition to the isomorphism classes of these groups, there are exactly five isomorphism classes of simple, path-connected complex algebraic groups, called the \emph{exceptional groups}.
+\end{parts}
+\end{theorem}
+
+\noindent Theorem 9.8.4 is based on a classification of the corresponding Lie algebras. It is too hard to prove here.
+
+\medskip
+A large project, the classification of the \emph{finite} simple groups, was completed in 1980. The finite simple groups we have seen are the groups of prime order, the alternating groups $A_n$ with $n\ge5$, and the groups $PSL_2(F)$ when $F$ is a finite field of order at least 4. Matrix groups play a dominant role in the classification of the finite simple groups too. Each of the forms (9.8.4) leads to a whole series of finite simple groups when finite fields are substituted for the complex field. There are also some finite simple groups analogous to the unitary groups. All of these finite linear groups are said to be of \emph{Lie type}. In addition to the groups of prime order, the alternating groups, and the groups of Lie type, there are 26 finite simple groups called the \emph{sporadic groups}. The smallest sporadic group is the \emph{Mathieu group} $M_{11}$, whose order is 7920. The largest, the \emph{Monster}, has order roughly $10^{53}$.
+
+\epigraph{It seems unfair to crow about the successes of a theory\\and to sweep all its failures under the rug.}{Richard Brauer}
+
+\exercises
+
+\exsec{1}{The Classical Linear Groups}
+\begin{exlist}
+\exer{1.1}
+\begin{parts}
+\item Is $GL_n(\C)$ isomorphic to a subgroup of $GL_{2n}(\R)$?
+\item Is $SO_2(\C)$ a bounded subset of $\C^{2\x2}$?
+\end{parts}
+\exer{1.2} A matrix $P$ is orthogonal if and only if its columns form an orthonormal basis. Describe the properties of the columns of a matrix in the Lorentz group $O_{3,1}$.
+\exer{1.3} Prove that there is no continuous isomorphism from the orthogonal group $O_4$ to the Lorentz group $O_{3,1}$.
+\exer{1.4} Describe by equations the group $O_{1,1}$ and show that it has four path-connected components.
+\exer{1.5} Prove that $SP_2=SL_2$, but that $SP_4\ne SL_4$.
+\exer{1.6} Prove that the following matrices are symplectic, if the blocks are $n\x n$:\\
+$\smat{&-I\\I}$, $\smat{A^\T\\&A\inv}$, $\smat{I&B\\&I}$, where $B=B^\T$ and $A$ is invertible.
+\exer[*]{1.7} Prove that
+\begin{parts}
+\item the symplectic group $SP_{2n}$ operates transitively on $\R^{2n}$,
+\item $SP_{2n}$ is path-connected,\quad\pt c symplectic matrices have determinant 1.
+\end{parts}
+\end{exlist}
+% Source PDF 296
+\origpage{284}%
+
+\exsec{2}{Interlude: Spheres}
+\begin{exlist}
+\exer{2.1} Compute the formula for the inverse of the stereographic projection $\pi:\sph^3\to\R^3$.
+\exer{2.2} One can parametrize proper subspaces of $\R^2$ by a circle in two ways. First, if a subspace $W$ intersects the horizontal axis with angle $\theta$, one can use the double angle $\alpha=2\theta$. The double angle eliminates the ambiguity between $\theta$ and $\theta+\pi$. Or, one can choose a nonzero vector $(y_1,y_2)$ in $W$, and use the inverse of stereographic projection to map the slope $\lambda=y_2/y_1$ to a point of $\sph^1$. Compare these two parametrizations.
+\exer{2.3} \emph{(unit vectors and subspaces in $\C^2$)} A proper subspace $W$ of the vector space $\C^2$ has dimension 1. Its slope is defined to be $\lambda=y_2/y_1$, where $(y_1,y_2)$ is a nonzero vector in $W$. The slope can be any complex number, or when $y_1=0$, $\lambda=\infty$.
+\begin{parts}
+\item Let $z=v_1+v_2i$. Write the formula for sterographic projection $\pi$ (9.2.2) and its inverse function $\sigma$ in terms of $z$.
+\item The function that sends a unit vector $(y_1,y_2)$ to $\sigma(y_2/y_1)$ defines a map form the unit sphere $\sph^3$ in $\C^2$ to the two-sphere $\sph^2$. This map can be used to parametrize subspaces by points of $\sph^2$. Compute the function $\sigma(y_2/y_1)$ on unit vectors $(y_1,y_2)$.
+\item What pairs of points of $\sph^2$ correspond to pairs of subspaces $W$ and $W'$ that are orthogonal with respect to the standard Hermitian form on $\C^2$?
+\end{parts}
+\end{exlist}
+
+\exsec{3}{The Special Unitary Group $SU_2$}
+\begin{exlist}
+\exer{3.1} Let $P$ and $Q$ be elements of $SU_2$, represented by the real vectors $(x_0,x_1,x_2,x_3)$ and $(y_0,y_1,y_2,y_3)$, respectively. Compute the real vector that corresponds to the product $PQ$.
+\exer{3.2} Prove that $U_2$ is homeomorphic to the product $\sph^3\x\sph^1$.
+\exer{3.3} Prove that every great circle in $SU_2$ (circle of radius 1) is a coset of one of the longitudes.
+\exer{3.4} Determine the centralizer of $\bv j$ in $SU_2$.
+\end{exlist}
+
+\exsec{4}{The Rotation Group $SO_3$}
+\begin{exlist}
+\exer{4.1} Let $W$ be the space of real skew-symmetric $3\x3$ matrices. Describe the orbits for the operation $P*A=PAP^\T$ of $SO_3$ on $W$.
+\exer{4.2} The rotation group $SO_3$ may be mapped to a 2-sphere by sending a rotation matrix to its first column. Describe the fibres of this map.
+\exer{4.3} Extend the orthogonal representation $\ph:SU_2\to SO_3$ to a homomorphism $\Phi:U_2\to SO_3$, and describe the kernel of $\Phi$.
+\exer{4.4}
+\begin{parts}
+\item With notation as in (9.4.1), compute the matrix of the rotation $\gamma_P$, and show that its trace is $1+2\cos2\theta$.
+\item Prove directly that the matrix is orthogonal.
+\end{parts}
+\exer{4.5} Prove that conjugation by an element of $SU_2$ rotates every latitude.
+\exer{4.6} Describe the conjugacy classes in $SO_3$ in two ways:
+\begin{parts}
+\item Its elements operate on $\R^3$ as rotations. Which rotations make up a conjugacy class?
+% Source PDF 297
+\origpage{285}%
+\item The spin homomorphism $SU_2\to SO_3$ can be used to relate the conjugacy classes in the two groups. Do this.
+\item The conjugacy classes in $SU_2$ are spheres. Describe the conjugacy classes in $SO_3$ geometrically. Be careful.
+\end{parts}
+\exer{4.7}
+\begin{parts}
+\item Calculate left multiplication by a fixed matrix $P$ in $SU_2$ explicitly, in terms of the coordinate vector $(x_0,x_1,x_2,x_3)$. Prove that it is given as multiplication by a $4\x4$ orthogonal matrix $Q$.
+\item Prove that $Q$ is orthogonal by a method similar to that used in describing the orthogonal representation: Express dot product of the vectors $(x_0,x_1,x_2,x_3)$ and $(x_0',x_1',x_2',x_3')$ that correspond to matrices $P$ and $P'$ in $SU_2$, in matrix terms.
+\end{parts}
+\exer{4.8} Let $W$ be the real vector space of Hermitian $2\x2$ matrices.
+\begin{parts}
+\item Prove that the rule $P\cdot A=PAP^*$ defines an operation of $SL_2(\C)$ on $W$.
+\item Prove that the function $\ang{A,A'}=\det(A+A')-\det A-\det A'$ is a bilinear form on $W$, and that its signature is $(3,1)$.
+\item Use \pt a and \pt b to define a homomorphism $\ph:SL_2(\C)\to O_{3,1}$, whose kernel is $\{\pm I\}$.
+\end{parts}
+\exer[*]{4.9} \pt a Let $H_i$ be the subgroup of $SO_3$ of rotations about the $x_i$-axis, $i=1,2,3$. Prove that every element of $SO_3$ can be written as a product $ABA'$, where $A$ and $A'$ are in $H_1$ and $B$ is in $H_2$. Prove that this representation is unique unless $B=I$.\\
+\pt b Describe the double cosets $H_1QH_1$ geometrically (see Chapter 2, Exercise M.9).
+\end{exlist}
+
+\exsec{5}{One-Parameter Groups}
+\begin{exlist}
+\exer{5.1} Can the image of a one-parameter group in $GL_n$ cross itself?
+\exer{5.2} Determine the one-parameter groups in $U_2$.
+\exer{5.3} Describe by equations the images of the one-parameter groups in the group of real, invertible, $2\x2$ diagonal matrices, and make a drawing showing some of them in the plane.
+\exer{5.4} Find the conditions on a matrix $A$ so that $e^{tA}$ is a one-parameter group in\\
+\pt a the special unitary group $SU_n$,\quad\pt b the Lorentz group $O_{3,1}$.
+\exer{5.5} Let $G$ be the group of real matrices of the form $\smat{x&y\\&1}$, with $x>0$.
+\begin{parts}
+\item Determine the matrices $A$ such that $e^{tA}$ is a one-parameter group in $G$.
+\item Compute $e^{tA}$ explicitly for the matrices in \pt a.
+\item Make a drawing showing some one-parameter groups in the $(x,y)$-plane.
+\end{parts}
+\exer{5.6} Let $G$ be the subgroup of $GL_2$ of matrices $\smat{x&y\\&x\inv}$ with $x>0$ and $y$ arbitrary. Determine the conjugacy classes in $G$, and the matrices $A$ such that $e^{tA}$ is a one-parameter group in $G$.
+\exer{5.7} Determine the one-parameter groups in the group of invertible $n\x n$ upper triangular matrices.
+\exer{5.8} Let $\ph(t)=e^{tA}$ be a one-parameter group in a subgroup $G$ of $GL_n$. Prove that the cosets of its image are matrix solutions of the differential equation $dX/dt=AX$.
+% Source PDF 298
+\origpage{286}%
+\exer{5.9} Let $\ph:\R^+\to GL_n$ be a one-parameter group. Prove that $\ker\ph$ is either trivial, or an infinite cyclic group, or the whole group.
+\exer{5.10} Determine the differentiable homomorphisms from the circle group $SO_2$ to $GL_n$.
+\end{exlist}
+
+\exsec{6}{The Lie Algebra}
+\begin{exlist}
+\exer{6.1} Verify the Jacobi identity for the bracket operation $[A,B]=AB-BA$.
+\exer{6.2} Let $V$ be a real vector space of dimension 2, with a law of composition $[v,w]$ that is bilinear and skew-symmetric (see (9.6.7)). Prove that the Jacobi identity holds.
+\exer{6.3} The group $SL_2$ operates by conjugation on the space of trace-zero matrices. Decompose this space into orbits.
+\exer{6.4} Let $G$ be the group of invertible real matrices of the form $\smat{a&b\\&a^2}$. Determine the Lie algebra $L$ of $G$, and compute the bracket on $L$.
+\exer{6.5} Show that the set defined by $xy=1$ is a subgroup of the group of invertible diagonal $2\x2$ matrices, and compute its Lie algebra.
+\exer{6.6}
+\begin{parts}
+\item Show that $O_2$ operates by conjugation on its Lie algebra.
+\item Show that this operation is compatible with the bilinear form $\ang{A,B}=\frac12\trace AB$.
+\item Use the operation to define a homomorphism $O_2\to O_2$, and describe this homomorphism explicitly.
+\end{parts}
+\exer{6.7} Determine the Lie algebras of the following groups.\\
+\pt a $U_n$,\enspace\pt b $SU_n$,\enspace\pt c $O_{3,1}$,\enspace\pt d $SO_n(\C)$.
+\exer{6.8} Determine the Lie algebra of $SP_{2n}$, using block form $M=\left[\begin{array}{c|c}A&B\\\hline C&D\end{array}\right]$.
+\exer{6.9}
+\begin{parts}
+\item Show that the vector cross product makes $\R^3$ into a Lie algebra $L_1$.
+\item Let $L_2=\Lie(SU_2)$, and let $L_3=\Lie(SO_3)$. Prove that the three Lie algebras $L_1$, $L_2$ and $L_3$ are isomorphic.
+\end{parts}
+\exer{6.10} Classify complex Lie algebras of dimension $\le3$.
+\exer{6.11} Let $B$ be a real $n\x n$ matrix, and let $\form$ be the bilinear form $X^\T BY$. The orthogonal group $G$ of this form is defined to be the group of matrices $P$ such that $P^\T BP=B$. Determine the one-parameter groups in $G$, and the Lie algebra of $G$.
+\end{exlist}
+
+\exsec{7}{Translation in a Group}
+\begin{exlist}
+\exer{7.1} Prove that the unitary group $U_n$ is path connected.
+\exer{7.2} Determine the dimensions of the following groups:\\
+\pt a $U_n$,\enspace\pt b $SU_n$,\enspace\pt c $SO_n(\C)$,\enspace\pt d $O_{3,1}$,\enspace\pt e $SP_{2n}$.
+\exer{7.3} Using the exponential, find all solutions near $I$ of the equation $P^2=I$.
+\exer{7.4} Find a path-connected, nonabelian subgroup of $GL_2$ of dimension 2.
+% Source PDF 299
+\origpage{287}%
+\exer[*]{7.5}
+\begin{parts}
+\item Prove that the exponential map defines a bijection between the set of all Hermitian matrices and the set of positive definite Hermitian matrices.
+\item Describe the topological structure of $GL_2(\C)$ using the Polar decomposition (Chapter 8, Exercise M.8) and \pt a.
+\end{parts}
+\exer{7.6} Sketch the tangent vector field $PA$ to the group $\C^\times$, when $A=1+i$.
+\exer{7.7} Let $H$ be a finite normal subgroup of a path connected group $G$. Prove that $H$ is contained in the center of $G$.
+\end{exlist}
+
+\exsec{8}{Normal Subgroups of $SL_2$}
+\begin{exlist}
+\exer{8.1} Prove Theorem 9.8.1 for the cases $F=\F_4$ and $\F_5$.
+\exer{8.2} Describe isomorphisms $PSL_2(\F_2)\approx S_3$ and $PSL_2(\F_3)\approx A_4$.
+\exer{8.3}
+\begin{parts}
+\item Determine the numbers of Sylow $p$-subgroups of $PSL_2(\F_5)$, for $p=2,3,5$.
+\item Prove that the three groups $A_5$, $PSL_2(\F_4)$, and $PSL_2(\F_5)$ are isomorphic.
+\end{parts}
+\exer{8.4}
+\begin{parts}
+\item Write the polynomial equations that define the symplectic group.
+\item Show that the unitary group $U_n$ can be defined by real polynomial equations in the real and imaginary parts of the matrix entries.
+\end{parts}
+\exer{8.5} Determine the centers of the groups $SL_n(\R)$ and $SL_n(\C)$.
+\exer{8.6} Determine all normal subgroups of $GL_2(\R)$ that contain its center.
+\exer{8.7} With $Z$ denoting the center of a group, is $PSL_n(\C)$ isomorphic to $GL_n(\C)/Z$? Is $PSL_n(\R)$ isomorphic to $GL_n(\R)/Z$?
+\exer{8.8}
+\begin{parts}
+\item Let $P$ be a matrix in the center of $SO_n$, and let $A$ be a skew-symmetric matrix. Prove that $PA=AP$.
+\item Prove that the center of $SO_n$ is trivial if $n$ is odd and is $\{\pm I\}$ if $n$ is even and $n\ge4$.
+\end{parts}
+\exer{8.9} Compute the orders of the groups\\
+\pt a $SO_2(\F_3)$,\enspace\pt b $SO_3(\F_3)$,\enspace\pt c $SO_2(\F_5)$,\enspace\pt d $SO_3(\F_5)$.
+\exer[*]{8.10}
+\begin{parts}
+\item Let $V$ be the space $V$ of complex $2\x2$ matrices, with the basis $(e_{11},e_{12},e_{21},e_{22})$. Write the matrix of conjugation by $A=\smat{a&b\\c&d}$ on $V$ in block form.
+\item Prove that conjugation defines a homomorphism $\ph:SL_2(\C)\to GL_4(\C)$, and that the image of $\ph$ is isomorphic to $PSL_2(\C)$.
+\item Prove that $PSL_2(\C)$ is a complex algebraic group by finding polynomial equations in the entries $y_{ij}$ of a $4\x4$ matrix whose solutions are the matrices in the image of $\ph$.
+\end{parts}
+\end{exlist}
+
+\exmisc[Exercises]
+\begin{exlist}
+\exer{M.1} Let $G=SL_2(\R)$, let $A=\smat{x&y\\z&w}$ be a matrix in $G$, and let $t$ be its trace. Substituting $t-x$ for $w$, the condition $\det A=1$ becomes $x(t-x)-yz=1$. For fixed trace $t$, the locus of solutions of this equation is a quadric in $x,y,z$-space. Describe the quadrics that arise this way, and decompose them into conjugacy classes.
+\exer[*]{M.2} Which elements of $SL_2(\R)$ lie on a one-parameter group?
+\exer{M.3} Are the conjugacy classes in a path connected group $G$ path connected?
+% Source PDF 300
+\origpage{288}%
+\exer{M.4} \emph{Quaternions} are expressions of the form $\alpha=a+b\bv i+c\bv j+d\bv k$, where $a,b,c,d$ are real numbers (see (9.3.3)).
+\begin{parts}
+\item Let $\bb\alpha=a-b\bv i-c\bv j-d\bv k$. Compute $\bb\alpha\alpha$.
+\item Prove that every $\alpha\ne0$ has a multiplicative inverse.
+\item Prove that the set of quaternions $\alpha$ such that $a^2+b^2+c^2+d^2=1$ forms a group under multiplication that is isomorphic to $SU_2$.
+\end{parts}
+\exer{M.5} The \emph{affine group} $A_n$ is the group of transformations of $\R^n$ generated by $GL_n$ and the group $T_n$ of translations: $t_a(x)=x+a$. Prove that $T_n$ is a normal subgroup of $A_n$ and that $A_n/T_n$ is isomorphic to $GL_n$.
+\exer{M.6} \emph{(Cayley transform)} Let $U$ denote the set of matrices $A$ such that $I+A$ is invertible, and define $A'=(I-A)(I+A)\inv$.
+\begin{parts}
+\item Prove that if $A$ is in $U$, then so is $A'$, and that $(A')'=A$.
+\item Let $V$ denote the vector space of real skew-symmetric $n\x n$ matrices. Prove that the rule $A\squig(I-A)(I+A)\inv$ defines a homeomorphism from a neighborhood of 0 in $V$ to a neighborhood of $I$ in $SO_n$.
+\item Is there an analogous statement for the unitary group?
+\item Let $S=\smat{0&I\\-I&0}$. Show that a matrix $A$ in $U$ is symplectic if and only if $(A')^\T S=-SA'$.
+\end{parts}
+\exer{M.7} Let $G=SL_2$. A \emph{ray} in $\R^2$ is a half line leading from the origin to infinity. The rays are in bijective correspondence with the points on the unit 1-sphere in $\R^2$.
+\begin{parts}
+\item Determine the stabilizer $H$ of the ray $\{re_1|r\ge0\}$.
+\item Prove that the map $f:H\x SO_2\to G$ defined by $f(P,B)=PB$ is a homeomorphism (not a homomorphism).
+\item Use \pt b to identify the topological structure of $SL_2$.
+\end{parts}
+\exer{M.8} Two-dimensional space-time is the space of real three-dimensional column vectors, with the Lorentz form $\ang{Y,Y'}=Y^\T I_{2,1}Y'=y_1y_1'+y_2y_2'-y_3y_3'$.\\
+The space $W$ of real trace-zero $2\x2$ matrices has a basis $\B=(w_1,w_2,w_3)$, where
+\[w_1=\mat{1\\&-1},\ w_2=\mat{&1\\1},\ w_3=\mat{&1\\-1}.\]
+\begin{parts}
+\item Show that if $A=\B Y$ and $A'=\B Y'$ are trace-zero matrices, the Lorentz form carries over to $\ang{A,A'}=y_1y_1'+y_2y_2'-y_3y_3'=\frac12\trace(AA')$.
+\item The group $SL_2$ operates by conjugation on the space $W$. Use this operation to define a homomorphism $\ph:SL_2\to O_{2,1}$ whose kernel is $\{\pm I\}$.
+\item[*\textbf{(c)}] Prove that the Lorentz group $O_{2,1}$ has four connected components and that the image of $\ph$ is the component that contains the identity.
+\end{parts}
+\exer{M.9} The icosahedral group is a subgroup of index 2 in the group $G_1$ of all symmetries of a dodecahedron, including orientation-reversing symmetries. The alternating group $A_5$ is a subgroup of index 2 of the symmetric group $G_2=S_5$. Finally, consider the spin homomorphism $\ph:SU_2\to SO_3$. Let $G_3$ be the inverse image of the icosahedral group in $SU_2$. Are any of the groups $G_i$ isomorphic?
+% Source PDF 301
+\origpage{289}%
+\exer[*]{M.10} Let $P$ be the matrix (9.3.1) in $SU_2$, and let $T$ denote the subgroup of $SU_2$ of diagonal matrices. Prove that if the entries $a,b$ of $P$ are not zero, then the double coset $TPT$ is homeomorphic to a torus, and describe the remaining double cosets (see Chapter 2, Exercise M.9).
+\exer[*]{M.11} The \emph{adjoint representation} of a linear group $G$ is the representation by conjugation on its Lie algebra: $G\x L\to L$ defined by $P,A\squig PAP\inv$. The form $\ang{A,A'}=\trace(AA')$ on $L$ is called the \emph{Killing form}. For the following groups, verify that if $P$ is in $G$ and $A$ is in $L$, then $PAP\inv$ is in $L$. Prove that the Killing form is symmetric and bilinear and that the operation is compatible with the form, i.e., that $\ang{A,A}=\ang{PAP\inv,PA'P\inv}$.\\
+\pt a $U_n$,\enspace\pt b $O_{3,1}$,\enspace\pt c $SO_n(\C)$,\enspace\pt d $SP_{2n}$.
+\exer[*]{M.12} Determine the signature of the Killing form (Exercise M.11) on the Lie algebra of\\
+\pt a $SU_n$,\enspace\pt b $SO_n$,\enspace\pt c $SL_n$.
+\exer[*]{M.13} Use the adjoint representation of $SL_2(\C)$ (Exercise M.11) to define an isomorphism $SL_2(\C)/\{\pm I\}\approx SO_3(\C)$.
+\end{exlist}

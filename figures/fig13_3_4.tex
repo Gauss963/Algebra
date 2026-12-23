@@ -1,0 +1,7 @@
+\begin{tikzpicture}[x=.55cm,y=.55cm]
+  \foreach \b in {0,...,4} \foreach \a in {0,...,10} {%
+    \pgfmathparse{int(mod(\a+\b,2))}%
+    \ifnum\pgfmathresult=1
+      \foreach \t in {90,30,-30} \draw[ForceRed,line width=.9pt] (\a,2.236*\b) +(\t:2.6pt)--+(\t+180:2.6pt);
+    \else \fill (\a,2.236*\b) circle[radius=.8pt]; \fi}
+\end{tikzpicture}

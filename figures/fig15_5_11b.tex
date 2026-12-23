@@ -1,0 +1,8 @@
+\begin{tikzpicture}[font=\small]
+  \draw[profile,thin] (188:2) arc[start angle=188,end angle=-23,radius=2];
+  \draw[profile] (-2,0)--(2,0)--(.42,1.955)--cycle;
+  \draw[profile] (.42,1.955)--node[left,black]{$\sqrt a$} (.42,0);
+  \fill (0,0) circle[radius=1.6pt] (.42,0) circle[radius=1.6pt];
+  \draw[decorate,decoration={brace,mirror,amplitude=4pt,raise=2pt}] (-2,0)--node[below=6pt]{$a$} (.42,0);
+  \draw[decorate,decoration={brace,mirror,amplitude=4pt,raise=2pt}] (.42,0)--node[below=6pt]{1} (2,0);
+\end{tikzpicture}
