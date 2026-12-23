@@ -1,0 +1,6 @@
+\begin{tikzpicture}[semithick,scale=.95,
+ man/.pic={\draw (0,.62) circle (.14) (0,.48)--(0,-.28) (-.4,0)--(0,.27)--(.4,0) (-.27,-.62)--(-.17,-.6)--(0,-.28)--(.17,-.6)--(.27,-.62);}]
+\foreach \x in {0,1.6,3.2} \pic at (\x,0) {man};
+\foreach \x in {.8,2.4} \pic[rotate=180] at (\x,0) {man};
+\foreach \x in {.4,1.2,2,2.8} \node[inner sep=0pt] at (\x,0) {$*$};
+\end{tikzpicture}

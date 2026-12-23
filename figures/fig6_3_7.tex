@@ -1,0 +1,11 @@
+\begin{tikzpicture}[scale=1.15,font=\small]
+% l bisects the sector; a is perpendicular to l
+\begin{scope}[rotate=127.5]
+\draw[construction] (0,0)--(3.6,0) node[above left=-1pt]{$\ell$};
+\draw[semithick] (0,0)--(-20:2.5) (0,0)--(20:2.5);
+\draw[load arrow] ({2.1*cos(20)},{2.1*sin(20)})--({2.1*cos(20)},{-2.1*sin(20)}) node[right]{$p$};
+\node at (2.17,.28) {$a$};
+\draw[angle arc,-{Latex[length=1.6mm]}] (-20:.68) arc[start angle=-20,end angle=20,radius=.68]; \node at (-10:.95) {$\theta$};
+\end{scope}
+\node[below right=-1pt] at (0,0) {$0$};
+\end{tikzpicture}

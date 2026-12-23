@@ -28,7 +28,8 @@
   section hatch/.style={pattern=north east lines,pattern color=Guide,draw=Guide,thin},
 }
 \usepackage{caption}
-\usepackage{array,booktabs}
+\usepackage{array,booktabs,longtable}
+\usepackage{cancel}
 \usepackage{enumitem}
 \usepackage{needspace,multicol}
 \usepackage{titlesec}
@@ -86,6 +87,8 @@
 \newcommand{\bookfig}[3]{\par\medskip{\centering\input{figures/#2}\par}\nobreak\medskip
   \noindent\makebox[\linewidth]{\makebox[0pt][l]{(#1)}\hfill\begin{minipage}[t]{.76\linewidth}\centering #3\end{minipage}\hfill}\par\medskip}
 \newcommand{\plainfig}[1]{\begin{center}\input{figures/#1}\end{center}}
+% The opening of a proof that is interrupted by a lemma, so that the end-of-proof box comes later.
+\newcommand{\noqedproof}[1]{\par\medskip\noindent\emph{#1}\enspace\ignorespaces}
 \newlist{parts}{enumerate}{2}
 \setlist[parts,1]{label=\textbf{(\alph*)},leftmargin=*,topsep=3pt,itemsep=1pt,parsep=0pt}
 \setlist[parts,2]{label=(\roman*),leftmargin=*,topsep=2pt,itemsep=1pt,parsep=0pt}
@@ -119,6 +122,10 @@
 \newcommand{\cP}{\mathcal{P}}
 \newcommand{\cG}{\mathcal{G}}
 \newcommand{\cH}{\mathcal{H}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cS}{\mathcal{S}}
 \newcommand{\bb}[1]{\overline{#1}}
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\T}{\mathrm{t}}                       % transpose: A^\T
@@ -130,6 +137,8 @@
 \newcommand{\mat}[1]{\begin{bmatrix}#1\end{bmatrix}}
 \newcommand{\amat}[2]{\left[\begin{array}{@{\,}#1@{\,}}#2\end{array}\right]}
 \newcommand{\smat}[1]{\mbox{\small\setlength{\arraycolsep}{3.5pt}$\begin{bmatrix}#1\end{bmatrix}$}} % inline
+% Todd-Coxeter tables: \tctable{columns}{heading\\ \hline rows}
+\newcommand{\tctable}[2]{{\setlength{\arraycolsep}{2.6pt}\begin{array}[t]{@{}*{#1}{c}@{}}#2\end{array}}}
 \newcommand{\ang}[1]{\langle #1\rangle}
 \newcommand{\sm}[1]{\text{\small$#1$}}
 % Cycles are printed with bold, thinly spaced indices: \cyc{341}

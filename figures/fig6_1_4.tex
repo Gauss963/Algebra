@@ -1,0 +1,9 @@
+\begin{tikzpicture}[semithick]
+\draw (0,0)--(6.6,0);
+\foreach \x in {.35,2.2,4.05,5.9}{\begin{scope}[xshift=\x cm,rotate=42]
+ \draw (0,0) .. controls (.35,.2) and (.75,.22) .. (.98,0) .. controls (.7,-.14) and (.35,-.1) .. (0,0)
+  (.15,.02)--(.85,.05) (.15,0)--(.85,-.02);\end{scope}}
+\foreach \x in {1.27,3.12,4.97}{\begin{scope}[xshift=\x cm,yscale=-1,rotate=42]
+ \draw (0,0) .. controls (.35,.2) and (.75,.22) .. (.98,0) .. controls (.7,-.14) and (.35,-.1) .. (0,0)
+  (.15,.02)--(.85,.05) (.15,0)--(.85,-.02);\end{scope}}
+\end{tikzpicture}

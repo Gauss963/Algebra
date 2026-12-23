@@ -1,0 +1,9 @@
+\begin{tikzpicture}[x=.018cm,y=-.018cm,font=\small]
+\draw[profile] (1497,984) ellipse [x radius=157,y radius=137];
+\foreach \c/\a/\l/\w in {(1424,1039)/59/80/29,(1466,1028)/90/80/29,(1501,1041)/-66/74/29,(1511,1056)/-40/76/32}
+ \draw[semithick,shift={\c},rotate=-\a] (0,0) ellipse [x radius=\l,y radius=\w];
+\foreach \p in {(1408,927),(1463,909),(1526,917),(1408,1006),(1406,1037),(1454,1000),(1474,989),(1502,997),(1512,1007),(1549,1046),(1539,1062),(1466,1087)}
+ \fill \p circle (1.5pt);
+\node at (1595,937) {$G$}; \node at (1390,994) {$K_1$}; \node at (1464,967) {$K_2$}; \node at (1524,991) {$K_3$}; \node at (1554,1026) {$K_4$};
+\node at (1464,1073) {\footnotesize$1$};
+\end{tikzpicture}

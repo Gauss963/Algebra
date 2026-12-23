@@ -1,1 +1,1117 @@
-% pending
+\chapter{More Group Theory}
+% Source PDF 207
+\origpage{195}%
+
+\epigraph{The more to do or to prove, the easier the doing or the proof.}{James Joseph Sylvester}
+
+\noindent We discuss three topics in this chapter: conjugation, the most important group operation, the Sylow Theorems, which describe subgroups of prime power order in a finite group, and generators and relations for a group.
+
+\section{Cayley's Theorem}
+
+Every group $G$ operates on itself in several ways, \emph{left multiplication} being one of them:
+\[\begin{aligned}G\x G&\to G\\g,x&\squig gx.\end{aligned}\tag{7.1.1}\]
+This is a transitive operation -- there is just one orbit. The stabilizer of any element is the trivial subgroup $\ang1$, so the operation is faithful, and the permutation representation
+\[\begin{array}{@{}l@{}}G\to\Perm(G)\\g\squig m_g\text{ -- left multiplication by $g$}\end{array}\tag{7.1.2}\]
+defined by this operation is injective (see Section 6.11).
+
+\begin{theorem}{7.1.3}[Cayley's Theorem.]
+Every finite group is isomorphic to a subgroup of a permutation group. A group of order $n$ is isomorphic to a subgroup of the symmetric group $S_n$.
+\end{theorem}
+
+\begin{proof}
+Since the operation by left multiplication is faithful, $G$ is isomorphic to its image in $\Perm(G)$. If $G$ has order $n$, $\Perm(G)$ is isomorphic to $S_n$.
+\end{proof}
+
+Cayley's Theorem is interesting, but it is difficult to use because the order of $S_n$ is usually too large in comparison with $n$.
+
+\section{The Class Equation}
+
+\emph{Conjugation}, the operation of $G$ on itself defined by
+\[(g,x)\squig gxg\inv.\tag{7.2.1}\]
+% Source PDF 208
+\origpage{196}%
+is more subtle and more important than left multiplication. Obviously, we shouldn't use multiplicative notation for this operation. We'll verify the associative law (6.7.1) for the operation, using $g{*}x$ as a temporary notation for the conjugate $gxg\inv$:
+\[(gh)*x=(gh)x(gh)\inv=ghxh\inv g\inv=g(h*x)g\inv=g*(h*x).\]
+Having checked the axiom, we return to the usual notation $gxg\inv$.
+
+\bul The stabilizer of an element $x$ of $G$ for the operation of conjugation is called the \emph{centralizer} of $x$. It is often denoted by $Z(x)$:
+\[Z(x)=\{g\in G\bigm|gxg\inv=x\}=\{g\in G\bigm|gx=xg\}.\tag{7.2.2}\]
+The centralizer of $x$ is the set of elements that commute with $x$.
+
+\bul The orbit of $x$ for conjugation is called the \emph{conjugacy class} of $x$, and is often denoted by $C(x)$. It consists of all of the conjugates $gxg\inv$:
+\[C(x)=\{x'\in G\bigm|x'=gxg\inv\text{ for some $g$ in $G$}\}.\tag{7.2.3}\]
+The counting formula (6.9.2) tells us that
+\[\begin{aligned}&|G|=|Z(x)|\cdot|C(x)|\\&|G|=|\mathit{centralizer}|\cdot|\mathit{conj.\ class}|\end{aligned}\tag{7.2.4}\]
+
+The \emph{center} $Z$ of a group $G$ was defined in Chapter 2. It is the set of elements that commute with every element of the group: $Z=\{z\in G\bigm|zy=yz\text{ for all $y$ in $G$}\}$.
+
+\begin{proposition}{7.2.5}
+\begin{parts}
+\item The centralizer $Z(x)$ of an element $x$ of $G$ contains $x$, and it contains the center $Z$.
+\item An element $x$ of $G$ is in the center if and only if its centralizer $Z(x)$ is the whole group $G$, and this happens if and only if the conjugacy class $C(x)$ consists of the element $x$ alone. \qed
+\end{parts}
+\end{proposition}
+
+Since the conjugacy classes are orbits for a group operation, they partition the group. This fact gives us the \emph{class equation} of a finite group:
+\[|G|=\sum_{\substack{\text{conjugacy}\\\text{classes }C}}|C|.\tag{7.2.6}\]
+If we number the conjugacy classes, writing them as $C_1,\dots,C_k$, the class equation reads
+\[|G|=|C_1|+\cdots+|C_k|.\tag{7.2.7}\]
+The conjugacy class of the identity element 1 consists of that element alone. It seems natural to list that class first, so that $|C_1|=1$. The other occurences of 1 on the right side of the class equation correspond to the elements of the center $Z$ of $G$. Note also that each term on the right side divides the left side, because it is the order of an orbit.
+\[\begin{gathered}\text{The numbers on the right side of the class equation divide the}\\\text{order of the group, and at least one of them is equal to 1.}\end{gathered}\tag{7.2.8}\]
+% Source PDF 209
+\origpage{197}%
+This is a strong restriction on the combinations of integers that may occur in such an equation.
+
+The symmetric group $S_3$ has order 6. With our usual notation, the element $x$ has order 3. Its centralizer $Z(x)$ contains $x$, so its order is 3 or 6. Since $yx=x^2y$, $x$ is not in the center of the group, and $|Z(x)|=3$. It follows that $Z(x)=\ang x$, and the counting formula (7.2.4) shows that the conjugacy class $C(x)$ has order 2. Similar reasoning shows that the conjugacy class $C(y)$ of the element $y$ has order 3. The class equation of the symmetric group $S_3$ is
+\[6=1+2+3.\tag{7.2.9}\]
+
+As we see, the counting formula helps to determine the class equation. One can determine the order of a conjugacy class directly, or one can compute the order of its centralizer. The centralizer, being a subgroup, has more structure, and computing its order is often the better way. We will see a case in which it is easier to determine the conjugacy classes in the next section, but let's look at another case in which one should use the centralizer.
+
+Let $G$ be the special linear group $SL_2(\F_3)$ of matrices of determinant 1 with entries in the field $\F_3$. The order of this group is 24 (see Exercise 4.4). To start computing the class equation by listing the elements of $G$ would be incredibly boring. It is better to begin by computing the centralizers of a few matrices $A$. This is done by solving the equation $PA=AP$, for the matrix $P$. It is easier to use this equation, rather than $PAP\inv=A$. For instance, let
+\[A=\mat{&-1\\1&}\quad\text{and}\quad P=\mat{a&b\\c&d}.\]
+The equation $PA=AP$ imposes the conditions $b=-c$ and $a=d$, and then the equation $\det P=1$ becomes $a^2+c^2=1$. This equation has four solutions in $\F_3$: $a=\pm1$, $c=0$ and $a=0$, $c=\pm1$. So $|Z(A)|=4$ and $|C(A)|=6$. This gives us a start for the class equation: $24=1+6+\cdots$. To finish the computation, one needs to compute centralizers of a few more matrices. Since conjugate elements have the same characteristic polynomial, one can begin by choosing elements with different characteristic polynomials.
+
+The class equation of $SL_2(\F_3)$ is
+\[24=1+1+4+4+4+4+6.\tag{7.2.10}\]
+
+\section[p-Groups]{\texorpdfstring{\boldmath$p$-}{p-}Groups}
+
+The class equation has several applications to groups whose orders are positive powers of a prime $p$. They are called \emph{$p$-groups.}
+
+\begin{proposition}{7.3.1}
+The center of a $p$-group is not the trivial group.
+\end{proposition}
+
+\begin{proof}
+Say that $|G|=p^e$ with $e\ge1$. Every term on the right side of the class equation divides $p^e$, so it is a power of $p$ too, possibly $p^0=1$. The positive powers of $p$ are divisible by $p$. If the class $C_1$ of the identity made the only contribution of 1 to the right side, the equation would read
+\[p^e=1+\sum(\textit{multiples of $p$}).\]
+This is impossible, so there must be more 1's on the right. The center is not trivial.
+\end{proof}
+% Source PDF 210
+\origpage{198}%
+
+A similar argument can be used to prove the following theorem for operations of $p$-groups. We'll leave its proof as an exercise.
+
+\begin{theorem}{7.3.2}[Fixed Point Theorem.]
+Let $G$ be a $p$-group, and let $S$ be a finite set on which $G$ operates. If the order of $S$ is not divisible by $p$, there is a fixed point for the operation of $G$ on $S$ -- an element $s$ whose stabilizer is the whole group. \qed
+\end{theorem}
+
+\begin{proposition}{7.3.3}
+Every group of order $p^2$ is abelian.
+\end{proposition}
+
+\begin{proof}
+Let $G$ be a group of order $p^2$. According to the previous proposition, its center $Z$ is not the trivial group. So the order of $Z$ must be $p$ or $p^2$. If the order of $Z$ is $p^2$, then $Z=G$, and $G$ is abelian as the proposition asserts. Suppose that the order of $Z$ is $p$, and let $x$ be an element of $G$ that is not in $Z$. The centralizer $Z(x)$ contains $x$ as well as $Z$, so it is strictly larger than $Z$. Since $|Z(x)|$ divides $|G|$, it must be equal to $p^2$, and therefore $Z(x)=G$. This means that $x$ commutes with every element of $G$, so it is in the center after all, which is a contradiction. Therefore the center cannot have order $p$.
+\end{proof}
+
+\begin{corollary}{7.3.4}
+A group of order $p^2$ is either cyclic, or the product of two cyclic groups of order $p$.
+\end{corollary}
+
+\begin{proof}
+Let $G$ be a group of order $p^2$. If $G$ contains an element of order $p^2$, it is cyclic. If not, every element of $G$ different from 1 has order $p$. We choose elements $x$ and $y$ of order $p$ such that $y$ is not in the subgroup $\ang x$. Proposition 2.11.4 shows that $G$ is isomorphic to the product $\ang x\x\ang y$.
+\end{proof}
+
+The number of isomorphism classes of groups of order $p^e$ increases rapidly with $e$. There are five isomorphism classes of groups of order eight, 14 isomorphism classes of groups of order 16, and 51 isomorphism classes of groups of order 32.
+
+\section{The Class Equation of the Icosahedral Group}
+
+In this section we use the conjugacy classes in the icosahedral group $I$ -- the group of rotational symmetries of a dodecahedron, to study this interesting group. You may want to refer to a model of a dodecahedron or to an illustration while thinking about this.
+
+Let $\theta=2\pi/3$. The icosahedral group contains the rotation by $\theta$ about a vertex $v$. This rotation has spin $(v,\theta)$, so we denote it by $\rho_{(v,\theta)}$. The 20 vertices form an $I$-orbit orbit, and if $v'$ is another vertex, then $\rho_{(v,\theta)}$ and $\rho_{(v',\theta)}$ are conjugate elements of $I$. This follows from Corollary 5.1.28\pt b. The vertices form an orbit of order 20, so all of the rotations $\rho_{(v,\theta)}$ are conjugate. They are distinct, because the only spin that defines the same rotation as $(v,\theta)$ is $(-v,-\theta)$ and $-\theta\ne\theta$. So these rotations form a conjugacy class of order 20.
+
+Next, $I$ contains rotations with angle $2\pi/5$ about the center of a face, and the 12 faces form an orbit. Reasoning as above, we find a conjugacy class of order 12. Similarly, the rotations with angle $4\pi/5$ form a conjugacy class of order 12.
+
+Finally, $I$ contains a rotation with angle $\pi$ about the center of an edge. There are 30 edges, which gives us 30 spins $(e,\pi)$. But $\pi=-\pi$. If $e$ is the center of an edge, so is $-e$, and the spins $(e,\pi)$ and $(-e,-\pi)$ represent the same rotation. This conjugacy class contains only 15 distinct rotations.
+% Source PDF 211
+\origpage{199}%
+
+The class equation of the icosahedral group is
+\[60=1+20+12+12+15.\tag{7.4.1}\]
+
+\rem{Note} Calling $(v,\theta)$ and $(e,\pi)$ spins isn't accurate, because $v$ and $e$ can't both have unit length. But this is obviously not an important point.
+
+\subsection*{Simple Groups}
+
+A group $G$ is \emph{simple} if it is not the trivial group and if it contains no proper normal subgroup -- no normal subgroup other than $\ang1$ and $G$. (This use of the word \emph{simple} does not mean ``uncomplicated.'' Its meaning here is roughly ``not compound.'') Cyclic groups of prime order contain no proper subgroup at all; they are therefore simple groups. All other groups except the trivial group contain proper subgroups, though not necessarily proper normal subgroups.
+
+The proof of the following lemma is straightforward.
+
+\begin{lemma}{7.4.2}
+Let $N$ be a normal subgroup of a group $G$.
+\begin{parts}
+\item If $N$ contains an element $x$, then it contains the conjugacy class $C(x)$ of $x$.
+\item $N$ is a union of conjugacy classes.
+\item The order of $N$ is the sum of the orders of the conjugacy classes that it contains. \qed
+\end{parts}
+\end{lemma}
+
+We now use the class equation to prove the following theorem.
+
+\begin{theorem}{7.4.3}
+The icosahedral group $I$ is a simple group.
+\end{theorem}
+
+\begin{proof}
+The order of a proper normal subgroup of the icosahedral group is a proper divisor of 60, and according to the lemma, it is also the sum of some of the terms on the right side of the class equation (7.4.1), including the term 1, which is the order of the conjugacy class of the identity element. There is no integer that satisfies both of those requirements, and this proves the theorem.
+\end{proof}
+
+The property of being simple can be useful because one may run across normal subgroups, as the next theorem illustrates.
+
+\begin{theorem}{7.4.4}
+The icosahedral group is isomorphic to the alternating group $A_5$. Therefore $A_5$ is a simple group.
+\end{theorem}
+
+\begin{proof}
+To describe this isomorphism, we need to find a set $S$ of five elements on which $I$ operates. This is rather subtle, but the five cubes that can be inscribed into a dodecahedron, one of which is shown below, form such a set.
+
+The icosahedral group operates on this set of five cubes, and this operation defines a homomorphism $\ph:I\to S_5$, the associated permutation representation. We show that $\ph$ defines an isomorphism from $I$ to the alternating group $A_5$. To do this, we use the fact that $I$ is a simple group, but the only information that we need about the operation is that it isn't trivial.
+% Source PDF 212
+\origpage{200}%
+\bookfig{7.4.5}{fig7_4_5}{One of the Cubes Inscribed in a Dodecahedron.}
+
+The kernel of $\ph$ is a normal subgroup of $I$. Since $I$ is a simple group, the kernel is either the trivial group $\ang1$ or the whole group $I$. If the kernel were the whole group, the operation of $I$ on the set of five cubes would be the trivial operation, which it is not. Therefore $\ker\ph=\ang1$. This shows that $\ph$ is injective. It defines an isomorphism from $I$ to its image in $S_5$.
+
+Next, we compose the homomorphism $\ph$ with the sign homomorphism $\sigma:S_5\to\{\pm1\}$, obtaining a homomorphism $\sigma\ph:I\to\{\pm1\}$. If this homomorphism were surjective, its kernel would be a proper normal subgroup of $I$. This is not the case because $I$ is simple. Therefore the restriction is the trivial homomorphism, which means that the image of $\ph$ is contained in the kernel of $\sigma$, the alternating group $A_5$. Both $I$ and $A_5$ both have order 60, and $\ph$ is injective. So the image of $\ph$, which is isomorphic to $I$, is $A_5$.
+\end{proof}
+
+\section{Conjugation in the Symmetric Group}
+
+The least confusing way to describe conjugation in the symmetric group is to think of relabeling the indices. If the given indices are $\ix1,\ix2,\ix3,\ix4,\ix5$, and if we relabel them as $\ix a,\ix b,\ix c,\ix d,\ix e$, respectively, the permutation $p=\cyc{134}\,\cyc{25}$ is changed to $\cyc{acd}\,\cyc{be}$.
+
+To write a formula for this procedure, we let $\ph:I\to L$ denote the relabeling map that goes from the set $I$ of indices to the set $L$ of letters: $\ph(\ix1)=\ix a$, $\ph(\ix2)=\ix b$, etc. Then the relabeled permutation is $\ph\circ p\circ\ph\inv$. This is explained as follows:
+\begin{quote}\itshape
+First map letters to indices using $\ph\inv$.\\
+Next, permute the indices by $p$.\\
+Finally, map indices back to letters using $\ph$.
+\end{quote}
+
+We can use a permutation $q$ of the indices to relabel in the same way. The result, the conjugate $p'=qpq\inv$, will be a new permutation of the same set of indices. For example, if we use $q=\cyc{1452}$ to relabel, we will get
+\[qpq\inv=\cyc{1452}\circ\cyc{134}\,\cyc{25}\circ\cyc{2541}=\cyc{435}\,\cyc{12}=p'.\]
+
+There are two things to notice. First, the relabeling will produce a permutation whose cycles have the same lengths as the original one. Second, by choosing the permutation $q$
+% Source PDF 213
+\origpage{201}%
+suitably, we can obtain any other permutation that has cycles of those same lengths. If we write one permutation above the other, ordered so that the cycles correspond, we can use the result as a table to define $q$. For example, to obtain $p'=\cyc{435}\,\cyc{12}$ as a conjugate of the permutation $p=\cyc{134}\,\cyc{25}$, as we did above, we could write
+\[\frac{\cyc{134}\,\cyc{25}}{\cyc{435}\,\cyc{12}}.\]
+The relabeling permutation $q$ is obtained by reading this table down: $\ix1\squig\ix4$, etc.
+
+Because a cycle can start from any of its indices, there will most often be several permutations $q$ that yield the same conjugate.
+
+The next proposition sums up the discussion.
+
+\begin{proposition}{7.5.1}
+Two permutations $p$ and $p'$ are conjugate elements of the symmetric group if and only if their cycle decompositions have the same orders. \qed
+\end{proposition}
+
+We use Proposition 7.5.1 to determine the class equation of the symmetric group $S_4$. The cycle decomposition of a permutation gives us a partition of the set $\{\ix1,\ix2,\ix3,\ix4\}$. The orders of the subsets making a partition of four can be
+\[1,1,1,1;\quad2,1,1;\quad2,2;\quad3,1;\quad\text{or}\quad4.\]
+The permutations with cycles of these orders are the identity, the transpositions, the products of (disjoint) transpositions, the 3-cycles, and the 4-cycles, respectively.
+
+There are six transpositions, three products of transpositions, eight 3-cycles, and six 4-cycles. The proposition tells us that each of these sets forms one conjugacy class, so the class equation of $S_4$ is
+\[24=1+3+6+6+8.\tag{7.5.2}\]
+A similar computation shows that the class equation of the symmetric group $S_5$ is
+\[120=1+10+15+20+20+30+24.\tag{7.5.3}\]
+
+We saw in the previous section (7.4.4) that the alternating group $A_5$ is a simple group because it is isomorphic to the icosahedral group $I$, which is simple. We now prove that most alternating groups are simple.
+
+\begin{theorem}{7.5.4}
+For every $n\ge5$, the alternating group $A_n$ is a simple group.
+\end{theorem}
+
+\noindent To complete the picture we note that $A_2$ is the trivial group, $A_3$ is cyclic of order three, and that $A_4$ is not simple. The group of order four that consists of the identity and the three products of transpositions $\cyc{12}\cyc{34}$, $\cyc{13}\cyc{24}$, $\cyc{14}\cyc{23}$ is a normal subgroup of $S_4$ and of $A_4$ (see (2.5.13)\pt b).
+
+\begin{lemma}{7.5.5}
+\begin{parts}
+\item For $n\ge3$, the alternating group $A_n$ is generated by 3-cycles.
+\item For $n\ge5$, the 3-cycles form a single conjugacy class in the alternating group $A_n$.
+\end{parts}
+\end{lemma}
+% Source PDF 214
+\origpage{202}%
+
+\begin{proof}
+\pt a This is analogous to the method of row reduction. Say that an even permutation $p$, not the identity, fixes $m$ of the indices. We show that if we multiply $p$ on the left by a suitable 3-cycle $q$, the product $qp$ will fix at least $m+1$ indices. Induction on $m$ will complete the proof.
+
+If $p$ is not the identity, it will contain either a $k$-cycle with $k\ge3$, or a product of two 2-cycles. It does not matter how we number the indices, so we may suppose that $p=\cyc{123{\cdot\cdot}k}\cdots$ or $p=\cyc{12}\cyc{34}\cdots$. Let $q=\cyc{321}$. The product $qp$ fixes the index $\ix1$ as well as all indices fixed by $p$.
+
+\smallskip\noindent\pt b Suppose that $n\ge5$, and let $q=\cyc{123}$. According to Proposition 7.5.1, the 3-cycles are conjugate in the symmetric group $S_n$. So if $q'$ is another 3-cycle, there is a permutation $p$ such that $pqp\inv=q'$. If $p$ is an even permutation, then $q$ and $q'$ are conjugate in $A_n$. Suppose that $p$ is odd. The transposition $\tau=\cyc{45}$ is in $S_n$ because $n\ge5$, and $\tau q\tau\inv=q$. Then $p\tau$ is even, and $(p\tau)q(p\tau)\inv=q'$.
+\end{proof}
+
+\begin{proof}
+We now proceed to the proof of the Theorem. Let $N$ be a nontrivial normal subgroup of the alternating group $A_n$ with $n\ge5$. We must show that $N$ is the whole group $A_n$. It suffices to show that $N$ contains a 3-cycle. If so, then (7.5.5)\pt b will show that $N$ contains every three-cycle, and (7.5.5)\pt a will show that $N=A_n$.
+
+We are given that $N$ is a normal subgroup and that it contains a permutation $x$ different from the identity. Three operations are allowed: We may multiply, invert, and conjugate. For example, if $g$ is any element of $A_n$, then $gxg\inv$ and $x\inv$ are in $N$ too. So is their product, the commutator $gxg\inv x\inv$. And since $g$ can be arbitrary, these commutators give us many elements that must be in $N$.
+
+Our first step is to note that a suitable power of $x$ will have prime order, say order $\ell$. We may replace $x$ by this power, so we may assume that $x$ has order $\ell$. Then the cycle decomposition of $x$ will consist of $\ell$-cycles and 1-cycles.
+
+Unfortunately, the rest of the proof requires looking separately at several cases. In each of the cases, we compute a commutator $gxg\inv x\inv$, hoping to be led to a 3-cycle. Appropriate elements can be found by experiment.
+
+\smallskip\noindent\emph{Case 1:} $x$ has order $\ell\ge5$.
+
+\smallskip\noindent How the indices are numbered is irrelevant, so we may suppose that $x$ contains the $\ell$-cycle $\cyc{12345{\cdot\cdot}{\bm\ell}}$, say $x=\cyc{12345{\cdot\cdot}{\bm\ell}}y$, where $y$ is a permutation of the remaining indices. Let $g=\cyc{432}$. Then
+\[gxg\inv x\inv=[\cyc{432}]\circ[\cyc{12345{\cdot\cdot}{\bm\ell}}y]\circ[\cyc{234}]\circ\overset{\text{first do this}}{[y\inv\cyc{{\bm\ell}{\cdot\cdot}54321}]}=\cyc{245}.\]
+The commutator is a 3-cycle.
+
+\smallskip\noindent\emph{Case 2:} $x$ has order 3.
+
+\smallskip\noindent There is nothing to prove if $x$ is a 3-cycle. If not, then $x$ contains at least two 3-cycles, say $x=\cyc{123}\cyc{456}y$. Let $g=\cyc{432}$. Then $gxg\inv x\inv=\cyc{15243}$. The commutator has order 5. We go back to Case 1.
+
+\smallskip\noindent\emph{Case 3a:} $x$ has order 2 and it contains a 1-cycle.
+% Source PDF 215
+\origpage{203}%
+
+\smallskip\noindent Since it is an even permutation, $x$ must contain at least two 2-cycles, say $x=\cyc{12}\cyc{34}\cyc{5}y$. Let $g=\cyc{531}$. Then $gxg\inv x\inv=\cyc{15243}$. The commutator has order 5, and we go back to Case 1 again.
+
+\smallskip\noindent\emph{Case 3b:} $x$ has order $\ell=2$, and contains no 1-cycles.
+
+\smallskip\noindent Since $n\ge5$, $x$ contains more than two 2-cycles. Say $x=\cyc{12}\cyc{34}\cyc{56}y$. Let $g=\cyc{531}$. Then $gxg\inv x\inv=\cyc{153}\cyc{246}$. The commutator has order 3 and we go back to Case 2.
+
+These are the possibilities for an even permutation of prime order, so the proof of the theorem is complete.
+\end{proof}
+
+\section{Normalizers}
+
+We consider the orbit of a subgroup $H$ of a group $G$ for the operation of conjugation by $G$. The orbit of $[H]$ is the set of \emph{conjugate subgroups} $[gHg\inv]$, with $g$ in $G$. The stabilizer of $[H]$ for this operation is called the \emph{normalizer} of $H$, and is denoted by $N(H)$:
+\[N(H)=\{g\in G\bigm|gHg\inv=H\}.\tag{7.6.1}\]
+The Counting Formula reads
+\[|G|=|N(H)|\cdot(\textit{number of conjugate subgroups}).\tag{7.6.2}\]
+The number of conjugate subgroups is equal to the index $[G:N(H)]$.
+
+\begin{proposition}{7.6.3}
+Let $H$ be a subgroup of a group $G$, and let $N$ be the normalizer of $H$.
+\begin{parts}
+\item $H$ is a normal subgroup of $N$.
+\item $H$ is a normal subgroup of $G$ if and only if $N=G$.
+\item $|H|$ divides $|N|$ and $|N|$ divides $|G|$. \qed
+\end{parts}
+\end{proposition}
+
+For example, let $H$ be the cyclic subgroup of order two of the symmetric group $S_5$ that is generated by the element $p=\cyc{12}\cyc{34}$. The conjugacy class $C(p)$ contains the 15 pairs of disjoint transpositions, each of which generates a conjugate subgroup of $H$. The counting formula shows that the normalizer $N(H)$ has order eight: $120=8\cdot15$.
+
+\section{The Sylow Theorems}
+
+The Sylow Theorems describe the subgroups of prime power order of an arbitrary finite group. They are named after the Norwegian mathematician Ludwig Sylow, who discovered them in the 19th century.
+
+Let $G$ be a group of order $n$, and let $p$ be a prime integer that divides $n$. Let $p^e$ denote the largest power of $p$ that divides $n$, so that
+\[n=p^em,\tag{7.7.1}\]
+where $m$ is an integer not divisible by $p$. Subgroups $H$ of $G$ of order $p^e$ are called \emph{Sylow $p$-subgroups} of $G$. A Sylow $p$-subgroup is a $p$-group whose index in the group isn't divisible by $p$.
+% Source PDF 216
+\origpage{204}%
+
+\begin{theorem}{7.7.2}[First Sylow Theorem.]
+A finite group whose order is divisible by a prime $p$ contains a Sylow $p$-subgroup.
+\end{theorem}
+
+\noindent Proofs of the Sylow Theorems are at the end of the section.
+
+\begin{corollary}{7.7.3}
+A finite group whose order is divisible by a prime $p$ contains an element of order $p$.
+\end{corollary}
+
+\begin{proof}
+Let $G$ be such a group, and let $H$ be a Sylow $p$-subgroup of $G$. Then $H$ contains an element $x$ different from 1. The order of $x$ divides the order of $H$, so it is a positive power of $p$, say $p^k$. Then $x^{p^{k-1}}$ has order $p$.
+\end{proof}
+
+\noindent This corollary isn't obvious. We already know that the order of any element divides the order of the group, but we might imagine a group of order 6, for example, made up of the identity 1 and five elements of order 2. No such group exists. A group of order 6 must contain an element of order 3 and an element of order 2.
+
+The remaining Sylow Theorems give additional information about the Sylow subgroups.
+
+\begin{theorem}{7.7.4}[Second Sylow Theorem.]
+Let $G$ be a finite group whose order is divisible by a prime $p$.
+\begin{parts}
+\item The Sylow $p$-subgroups of $G$ are conjugate subgroups.
+\item Every subgroup of $G$ that is a $p$-group is contained in a Sylow $p$-subgroup.
+\end{parts}
+\end{theorem}
+
+\noindent A conjugate subgroup of a Sylow $p$-subgroup will be a Sylow $p$-subgroup too.
+
+\begin{corollary}{7.7.5}
+A group $G$ has just one Sylow $p$-subgroup $H$ if and only if that subgroup is normal. \qed
+\end{corollary}
+
+\begin{theorem}{7.7.6}[Third Sylow Theorem.]
+Let $G$ be a finite group whose order $n$ is divisible by a prime $p$. Say that $n=p^em$, where $p$ does not divide $m$, and let $s$ denote the number of Sylow $p$-subgroups. Then $s$ divides $m$ and $s$ is congruent to 1 modulo $p$: $s=kp+1$ for some integer $k\ge0$.
+\end{theorem}
+
+Before proving the Sylow theorems, we will use them to classify groups of orders 6, 15, and 21. These examples show the power of the theorems, but the classification of groups of order $n$ is not easy when $n$ has many factors. There are just too many possibilities.
+
+\begin{proposition}{7.7.7}
+\begin{parts}
+\item Every group of order 15 is cyclic.
+\item There are two isomorphism classes of groups of order 6, the class of the cyclic group $C_6$ and the class of the symmetric group $S_3$.
+\item There are two isomorphism classes of groups of order 21: the class of the cyclic group $C_{21}$, and the class of a group $G$ generated by two elements $x$ and $y$ that satisfy the relations $x^7=1$, $y^3=1$, $yx=x^2y$.
+\end{parts}
+\end{proposition}
+% Source PDF 217
+\origpage{205}%
+
+\begin{proof}
+\pt a Let $G$ be a group of order 15. According to the Third Sylow Theorem, the number of its Sylow 3-subgroups divides 5 and is congruent 1 modulo 3. The only such integer is 1. Therefore there is one Sylow 3-subgroup, say $H$, and it is a normal subgroup. For similar reasons, there is just one Sylow 5-subgroup, say $K$, and it is normal. The subgroup $H$ is cyclic of order 3, and $K$ is cyclic of order 5. The intersection $H\cap K$ is the trivial group. Proposition 2.11.4\pt d tells us that $G$ is isomorphic to the product group $H\x K$. So all groups of order 15 are isomorphic to the product $C_3\x C_5$ of cyclic groups and to each other. The cyclic group $C_{15}$ is one such group, so all groups of order 15 are cyclic.
+
+\smallskip\noindent\pt b Let $G$ be a group of order 6. The First Sylow Theorem tells us that $G$ contains a Sylow 3-subgroup $H$, a cyclic group of order 3, and a Sylow 2-subgroup $K$, cyclic of order 2. The Third Sylow Theorem tells us that the number of Sylow 3-subgroups divides 2 and is congruent 1 modulo 3. The only such integer is 1. So there is one Sylow 3-subgroup $H$, and it is a normal subgroup. The same theorem also tells us that the number of Sylow two-subgroups divides 3 and is congruent 1 modulo 2. That number is either 1 or 3.
+
+\smallskip\noindent\emph{Case 1}: Both $H$ and $K$ are normal subgroups.
+
+As in the previous example, $G$ is isomorphic to the product group $H\x K$, which is abelian. All abelian groups of order 6 are cyclic.
+
+\smallskip\noindent\emph{Case 2}: $G$ contains 3 Sylow 2-subgroups, say $K_1,K_2,K_3$.
+
+The group $G$ operates by conjugation on the set $S=\{[K_1],[K_2],[K_3]\}$ of order three, and this gives us a homomorphism $\ph:G\to S_3$ from $G$ to the symmetric group, the associated permutation representation (6.11.2). The Second Sylow Theorem tells us that the operation on $S$ is transitive, so the stabilizer in $G$ of the element $[K_i]$, which is the normalizer $N(K_i)$, has order 2. It is equal to $K_i$. Since $K_1\cap K_2=\{1\}$, the identity is the only element of $G$ that fixes all elements of $S$. The operation is faithful, and the permutation representation $\ph$ is injective. Since $G$ and $S_3$ have the same order, $\ph$ is an isomorphism.
+
+\smallskip\noindent\pt c Let $G$ be a group of order 21. The Third Sylow Theorem shows that the Sylow 7-subgroup $K$ must be normal, and that the number of Sylow 3-subgroups is 1 or 7. Let $x$ be a generator for $K$, and let $y$ be a generator for one of the Sylow 3-subgroups $H$. Then $x^7=1$ and $y^3=1$, so $H\cap K=\{1\}$, and therefore the product map $H\x K\to G$ is injective (2.11.4)\pt a. Since $G$ has order 21, the product map is bijective. The elements of $G$ are the products $x^iy^j$ with $0\le i<7$ and $0\le j<3$.
+
+Since $K$ is a normal subgroup, $yxy\inv$ is an element of $K$, a power of $x$, say $x^i$, with $i$ in the range $1\le i<7$. So the elements $x$ and $y$ satisfy the relations
+\[x^7=1,\ y^3=1,\ yx=x^iy.\tag{7.7.8}\]
+These relations are enough to determine the multiplication table for the group. However, the relation $y^3=1$ restricts the possible exponents $i$, because it implies that $y^3xy^{-3}=x$:
+\[x=y^3xy^{-3}=y^2x^iy^{-2}=yx^{i^2}y\inv=x^{i^3}.\]
+Therefore $i^3\equiv1$ modulo 7. This tells us that $i$ must be 1, 2, or 4.
+% Source PDF 218
+\origpage{206}%
+
+The exponent $i=3$, for instance, would imply $x=x^{3^3}=x^6=x\inv$. Then $x^2=1$ and also $x^7=1$, from which it follows that $x=1$. The group defined by the relations (7.7.8) with $i=3$ is a cyclic group of order 3, generated by $y$.
+
+\smallskip\noindent\emph{Case 1}: $yxy\inv=x$. Then $x$ commutes with $y$. Both $H$ and $K$ are normal subgroups. As before, $G$ is isomorphic to a direct product of cyclic groups of orders 3 and 7, and is a cyclic group.
+
+\smallskip\noindent\emph{Case 2}: $yxy\inv=x^2$. As noted above, the multiplication table is determined. But we still have to show that this group actually exists. This comes down to showing that the relations don't cause the group to collapse, as happens when $i=3$. We'll learn a systematic method for doing this, the Todd-Coxeter Algorithm, in Section 7.11. Another way is to exhibit the group explicitly, for example as a group of matrices. Some experimentation is required to do this.
+
+Since the group we are looking for is supposed to contain an element of order 7, it is natural to try to find suitable matrices with entries modulo 7. At least we can write down a $2\x2$ matrix with entries in $\F_7$ that has order 7, namely the matrix $x$ below. Then $y$ can be found by trial and error. The matrices
+\[x=\mat{1&1\\&1},\quad\text{and}\quad y=\mat{2&\\&1}\]
+with entries in $\F_7$ satisfy the relations $x^7=1,\ y^3=1,\ yx=x^2y$, and they generate a group of order 21.
+
+\smallskip\noindent\emph{Case 3}: $yxy\inv=x^4$. Then $y^2xy^{-2}=x^2$. We note that $y^2$ is also an element of order 3. So we may replace $y$ by $y^2$, which is another generator for $H$. The result is that the exponent 4 is replaced by 2, which puts us back in the previous case.
+
+Thus there are two isomorphism classes of groups of order 21, as claimed.
+\end{proof}
+
+We use two lemmas in the proof of the first Sylow Theorem.
+
+\begin{lemma}{7.7.9}
+Let $U$ be a subset of a group $G$. The order of the stabilizer $\operatorname{Stab}([U])$ of $[U]$ for the operation of left multiplication by $G$ on the set of its subsets divides both of the orders $|U|$ and $|G|$.
+\end{lemma}
+
+\begin{proof}
+If $H$ is a subgroup of $G$, the $H$-orbit of an element $u$ of $G$ for left multiplication by $H$ is the right coset $Hu$. Let $H$ be the stabilizer of $[U]$. Then multiplication by $H$ permutes the elements of $U$, so $U$ is partitioned into $H$-orbits, which are right cosets. Each coset has order $|H|$, so $|H|$ divides $|U|$. Because $H$ is a subgroup, $|H|$ divides $|G|$.
+\end{proof}
+
+\begin{lemma}{7.7.10}
+Let $n$ be an integer of the form $p^em$, where $e>0$ and $p$ does not divide $m$. The number $N$ of subsets of order $p^e$ in a set of order $n$ is not divisible by $p$.
+\end{lemma}
+
+\begin{proof}
+The number $N$ is the binomial coefficient
+\[\binom n{p^e}=\frac{n\,(n-1)\cdots(n-k)\cdots(n-p^e+1)}{p^e(p^e-1)\cdots(p^e-k)\cdots1}.\]
+% Source PDF 219
+\origpage{207}%
+The reason that $N\not\equiv0$ modulo $p$ is that every time $p$ divides a term $(n-k)$ in the numerator of $N$, it also divides the term $(p^e-k)$ of the denominator the same number of times: If we write $k$ in the form $k=p^i\ell$, where $p$ does not divide $\ell$, then $i<e$. Therefore $(m-k)=(p^e-k)$ and $(n-k)=(p^em-k)$ are both divisible by $p^i$ but not by $p^{i+1}$.\ednote{The original prints ``$(m-k)=(p^e-k)$''. The term meant is the factor $(p^e-k)$ of the denominator; ``$(m-k)=$'' seems to be a slip.}
+\end{proof}
+
+\begin{proof}[Proof of the First Sylow Theorem]
+Let $\cS$ be the set of all subsets of $G$ of order $p^e$. One of the subsets is a Sylow subgroup, but instead of finding it directly we look at the operation of left multiplication by $G$ on $\cS$. We will show that one of the subsets $[U]$ of order $p^e$ has a stabilizer of order $p^e$. That stabilizer will be the subgroup we are looking for.
+
+We decompose $\cS$ into orbits for the operation of left multiplication, obtaining an equation of the form
+\[N=|\cS|=\sum_{\text{orbits }O}|O|.\]
+According to Lemma 7.7.10, $p$ doesn't divide $N$. So at least one orbit has an order that isn't divisible by $p$, say the orbit $O_{[U]}$ of the subset $[U]$. Let $H$ be the stabilizer of $[U]$. Lemma 7.7.9 tells us that the order of $H$ divides the order of $U$, which is $p^e$. So $|H|$ is a power of $p$. We have $|H|\cdot|O_{[U]}|=|G|=p^em$, and $|O_{[U]}|$ isn't divisible by $p$. Therefore $|O_{[U]}|=m$ and $|H|=p^e$. So $H$ is a Sylow $p$-subgroup.
+\end{proof}
+
+\begin{proof}[Proof of the Second Sylow Theorem]
+Suppose that we are given a $p$-subgroup $K$ and a Sylow $p$-subgroup $H$. We will show that some conjugate subgroup $H'$ of $H$ contains $K$, which will prove \pt b. If $K$ is also a Sylow $p$-subgroup, it will be equal to the conjugate subgroup $H'$, so \pt a will be proved as well.
+
+We choose a set $\cC$ on which the group $G$ operates, with these properties: $p$ does not divide the order $|\cC|$, the operation is transitive, and $\cC$ contains an element $c$ whose stabilizer is $H$. The set of left cosets of $H$ in $G$ has these properties, so such a set exists. (We prefer not to clutter up the notation by explicit reference to cosets.)
+
+We restrict the operation of $G$ on $\cC$ to the $p$-group $K$. Since $p$ doesn't divide $|\cC|$, there is a fixed point $c'$ for the operation of $K$. This is the Fixed Point Theorem 7.3.2. Since the operation of $G$ is transitive, $c'=gc$ for some $g$ in $G$. The stabilizer of $c'$ is the conjugate subgroup $gHg\inv$ of $H$ (6.7.7), and since $K$ fixes $c'$, the stabilizer contains $K$.
+\end{proof}
+
+\begin{proof}[Proof of the Third Sylow Theorem]
+We write $|G|=p^em$ as before. Let $s$ denote the number of Sylow $p$-subgroups. The Second Sylow Theorem tells us that the operation of $G$ on the set $S$ of Sylow $p$-subgroups is transitive. The stabilizer of a particular Sylow $p$-subgroup $[H]$ is the normalizer $N=N(H)$ of $H$. The counting formula tells us that the order of $S$, which is $s$, is equal to the index $[G:N]$. Since $N$ contains $H$ (7.6.3) and since $[G:H]$ is equal to $m$, $s$ divides $m$.
+
+Next, we decompose the set $S$ into orbits for the operation of conjugation by $H$. The $H$-orbit of $[H]$ has order 1. Since $H$ is a $p$-group, the order of any $H$-orbit is a power of $p$. To show that $s\equiv1$ modulo $p$, we show that no element of $S$ except $[H]$ is fixed by $H$.
+
+Suppose that $H'$ is a $p$-Sylow subgroup and that conjugation by $H$ fixes $[H']$. Then $H$ is contained in the normalizer $N'$ of $H'$, so both $H$ and $H'$ are Sylow $p$-subgroups of $N'$. The second Sylow theorem tells us that the $p$-Sylow subgroups of $N'$ are conjugate subgroups of $N'$. But $H'$ is a normal subgroup of $N'$ (7.6.3)\pt a. Therefore $H'=H$.
+\end{proof}
+% Source PDF 220
+\origpage{208}%
+
+\section{Groups of Order 12}
+
+We use the Sylow Theorems to classify groups of order 12. This theorem serves to illustrate the fact that classifying groups becomes complicated when the order has several factors.
+
+\begin{theorem}{7.8.1}
+There are five isomorphism classes of groups of order 12. They are represented by:
+\begin{bullets}
+\item the product of cyclic groups $C_4\x C_3$,
+\item the product of cyclic groups $C_2\x C_2\x C_3$,
+\item the alternating group $A_4$,
+\item the dihedral group $D_6$,
+\item the group generated by elements $x$ and $y$, with relations $x^4=1$, $y^3=1$, $xy=y^2x$.
+\end{bullets}
+\end{theorem}
+
+\noindent All but the last of these groups should be familiar. The product group $C_4\x C_3$ is isomorphic to $C_{12}$, and $C_2\x C_2\x C_3$ is isomorphic to $C_2\x C_6$ (see Proposition 2.11.3).
+
+\begin{proof}
+Let $G$ be a group of order 12, let $H$ be a Sylow 2-subgroup of $G$, which has order 4, and let $K$ be a Sylow 3-subgroup of order 3. It follows from the Third Sylow Theorem that the number of Sylow 2-subgroups is either 1 or 3, and that the number of Sylow 3-subgroups is 1 or 4. Also, $H$ is a group of order 4 and is therefore either a cyclic group $C_4$ or the Klein four group $C_2\x C_2$ (Proposition 2.11.5). Of course $K$ is cyclic.
+
+Though this is not necessary for the proof, begin by showing that at least one of the two subgroups, $H$ or $K$, is normal. If $K$ is not normal, there will be four Sylow 3-subgroups conjugate to $K$, say $K_1,\dots,K_4$, with $K_1=K$. These groups have prime order, so the intersection of any two of them is the trivial group $\ang1$. Then there are only three elements of $G$ that are not in any of the groups $K_i$. This fact is shown schematically below.
+\plainfig{fig7_8_sylow}
+
+\noindent A Sylow 2-subgroup $H$ has order 4, and $H\cap K_i=\ang1$. Therefore $H$ consists of the three elements not in any of the groups $K_i$, together with 1. This describes $H$ for us and shows that there is only one Sylow 2-subgroup. Thus $H$ is normal.
+
+Next, we note that $H\cap K=\ang1$, so the product map $H\x K\to G$ is a bijective map of sets (2.11.4). Every element of $G$ has a unique expression as a product $hk$, with $h$ in $H$ and $k$ in $K$.
+% Source PDF 221
+\origpage{209}%
+
+\smallskip\noindent\emph{Case 1}: $H$ and $K$ are both normal.
+
+Then $G$ is isomorphic to the product group $H\x K$ (2.11.4). Since there are two possibilities for $H$ and one for $K$, there are two possibilities for $G$:
+\[G\approx C_4\x C_3\quad\text{or}\quad G\approx C_2\x C_2\x C_3.\]
+These are the abelian groups of order 12.
+
+\smallskip\noindent\emph{Case 2}: $K$ is not normal.
+
+There are four conjugate Sylow 3-subgroups, $K_1,\dots,K_4$, and $G$ operates by conjugation on this set of four. This operation determines a permutation representation, a homomorphism $\ph:G\to S_4$ to the symmetric group. We'll show that $\ph$ maps $G$ isomorphically to the alternating group $A_4$.
+
+The normalizer $N_i$ of $K_i$ contains $K_i$, and the counting formula shows that $|N_i|=3$. Therefore $N_i=K_i$. Since the only element in common to the subgroups $K_i$ is the identity, only the identity stabilizes all of these subgroups. Thus the operation of $G$ is faithful, $\ph$ is injective, and $G$ is isomorphic to its image in $S_4$.
+
+Since $G$ has four subgroups of order 3, it contains eight elements of order 3. Their images are the 3-cycles in $S_4$, which generate $A_4$ (7.5.5). So the image of $G$ contains $A_4$. Since $G$ and $A_4$ have the same order, the image is equal to $A_4$.
+
+\smallskip\noindent\emph{Case 3}: $K$ is normal, but $H$ is not.
+
+Then $H$ operates by conjugation on $K=\{1,y,y^2\}$. Since $H$ is not normal, it contains an element $x$ that doesn't commute with $y$, and then $xyx\inv=y^2$.
+
+\smallskip\noindent\emph{Case 3a}: $K$ is normal, $H$ is not normal, and $H$ is a cyclic group.
+
+The element $x$ generates $H$, so $G$ is generated by elements $x$ and $y$, with the relations
+\[x^4=1,\ y^3=1,\ xy=y^2x.\tag{7.8.2}\]
+These relations determine the multiplication table of $G$, so there is at most one isomorphism class of such groups. But we must show that these relations don't collapse the group further, and as with groups of order 21 (see 7.7.8), it is simplest to represent the group by matrices. We'll use complex matrices here. Let $\omega$ be the complex cube root of unity $e^{2\pi i/3}$. The complex matrices
+\[x=\mat{&-1\\1&},\quad y=\mat{\omega&\\&\omega^2}\tag{7.8.3}\]
+satisfy the three relations, and they generate a group of order 12.
+
+\smallskip\noindent\emph{Case 3b}: $K$ is normal, $H$ is not normal, and $H\approx C_2\x C_2$.
+
+The stabilizer of $y$ for the operation of $H$ by conjugation on the set $\{y,y^2\}$ has order 2. So $H$ contains an element $z\ne1$ such that $zy=yz$ and also an element $x$ such that $xy=y^2x$. Since $H$ is abelian, $xz=zx$. Then $G$ is generated by three elements $x,y,z$, with relations
+\[x^2=1,\quad y^3=1,\quad z^2=1,\quad yz=zy,\quad xz=zx,\quad xy=y^2x.\]
+% Source PDF 222
+\origpage{210}%
+These relations determine the multiplication table of the group, so there is at most one isomorphism class of such groups. The dihedral group $D_6$ isn't one of the four groups described before, so it must be this one. Therefore $G$ is isomorphic to $D_6$.
+\end{proof}
+
+\section{The Free Group}
+
+We have seen that one can compute in the symmetric group $S_3$ using the usual generators $x$ and $y$, together with the relations $x^3=1$, $y^2=1$, and $yx=x^2y$. In the rest of the chapter, we study generators and relations in other groups.
+
+We first consider groups with generators that satisfy \emph{no} relations other than ones (such as the associative law) that are implied by the group axioms. A set of group elements that satisfy no relations except those implied by the axioms is called \emph{free}, and a group that has a free set of generators is called a \emph{free group.}
+
+To describe free groups, we start with an arbitrary set, say $S=\{a,b,c,\dots\}$. We call its elements ``symbols,'' and we define a \emph{word} to be a finite string of symbols, in which repetition is allowed. For instance $a$, $aa$, $ba$, and $aaba$ are words. Two words can be composed by juxtaposition, that is, placing them side by side:
+\[aa,ba\squig aaba.\]
+This is an associative law of composition on the set $W$ of words. We include the ``empty word'' in $W$ as an identity element, and we use the symbol 1 to denote it. Then the set $W$ becomes what is called the \emph{free semigroup} on the set $S$. It isn't a group because it lacks inverses, and adding inverses complicates things a little.
+
+Let $S'$ be the set that consists of symbols $a$ and $a\inv$ for every $a$ in $S$:
+\[S'=\{a,a\inv,b,b\inv,c,c\inv,\dots\},\tag{7.9.1}\]
+and let $W'$ be the semigroup of words made using the symbols in $S'$. If a word looks like
+\[\cdots xx\inv\cdots\quad\text{or}\quad\cdots x\inv x\cdots\]
+for some $x$ in $S$, we may agree to \emph{cancel} the two symbols $x$ and $x\inv$ to reduce the length of the word. A word is called \emph{reduced} if no such cancellation can be made. Starting with any word $w$ in $W'$, we can perform a finite sequence of cancellations and must eventually get a reduced word $w_0$, possibly the empty word 1. We call $w_0$ a \emph{reduced form} of $w$.
+
+There may be more than one way to proceed with cancellation. For instance, starting with $w=abb\inv c\inv cb$, we can proceed in two ways:
+\[\begin{array}{c@{\qquad}c}
+\underline a\cancel b\cancel b\inv c\inv c\underline b&\underline{ab}b\inv\cancel c\inv\cancel cb\\
+\downarrow&\downarrow\\
+\underline a\cancel c\inv\cancel c\underline b&\underline{ab}\cancel b\inv\cancel b\\
+\downarrow&\downarrow\\
+ab&ab
+\end{array}\]
+The same reduced word is obtained at the end, though the symbols come from different places in the original word. (The ones that remain at the end have been underlined.) This is always true.
+
+\begin{proposition}{7.9.2}
+There is only one reduced form of a given word $w$.
+\end{proposition}
+% Source PDF 223
+\origpage{211}%
+
+\begin{proof}
+We use induction on the length of $w$. If $w$ is reduced, there is nothing to show. If not, there must be some pair of symbols that can be cancelled, say the underlined pair
+\[w=\cdots\underline{xx}\inv\cdots.\]
+(Let's allow $x$ to denote any element of $S'$, with the understanding that if $x=a\inv$ then $x\inv=a$.) If we show that we can obtain every reduced form of $w$ by cancelling the pair $\underline{xx}\inv$ first, the proposition will follow by induction, because the word $\cdots\underline{\cancel x\cancel x}\inv\cdots$ is shorter.
+
+Let $w_0$ be a reduced form of $w$. It is obtained from $w$ by some sequence of cancellations. The first case is that our pair $\underline{xx}\inv$ is cancelled at some step in this sequence. If so, we may as well cancel $\underline{xx}\inv$ first. So this case is settled. On the other hand, since $w_0$ is reduced, the pair $\underline{xx}\inv$ cannot remain in $w_0$. At least one of the two symbols must be cancelled at some time. If the pair itself is not cancelled, the first cancellation involving the pair must look like
+\[\cdots\cancel x\inv\underline{\cancel xx}\inv\cdots\quad\text{or}\quad\cdots\underline{x\cancel x}\inv\cancel x\cdots.\]
+Notice that the word obtained by this cancellation is the same as the one obtained by cancelling the pair $\underline{xx}\inv$. So at this stage we may cancel the original pair instead. Then we are back in the first case, so the proposition is proved.
+\end{proof}
+
+We call two words $w$ and $w'$ in $W'$ \emph{equivalent}, and we write $w\sim w'$, if they have the same reduced form. This is an equivalence relation.
+
+\begin{proposition}{7.9.3}
+Products of equivalent words are equivalent: If $w\sim w'$ and $v\sim v'$, then $wv\sim w'v'$.
+\end{proposition}
+
+\begin{proof}
+To obtain the reduced word equivalent to the product $wv$, we may first cancel as much as possible in $w$ and in $v$, to reduce $w$ to $w_0$ and $v$ to $v_0$. Then $wv$ is reduced to $w_0v_0$. Now we continue, cancelling in $w_0v_0$ until the word is reduced. If $w\sim w'$ and $v\sim v'$, the same process, when applied to $w'v'$, passes through $w_0v_0$ too, so it leads to the same reduced word.
+\end{proof}
+
+\noindent It follows from this proposition that equivalence classes of words can be multiplied:
+
+\begin{proposition}{7.9.4}
+The set $\cF$ of equivalence classes of words in $W'$ is a group, with the law of composition induced from multiplication (juxtaposition) in $W'$.
+\end{proposition}
+
+\begin{proof}
+The facts that multiplication is associative and that the class of the empty word 1 is an identity follow from the corresponding facts in $W'$ (see Lemma 2.12.8). We must check that all elements of $\cF$ are invertible. But clearly, if $w$ is the product $xy\cdots z$ of elements of $S'$, then the class of $z\inv\cdots y\inv x\inv$ inverts the class of $w$.
+\end{proof}
+
+The group $\cF$ of equivalence classes of words in $S'$ is called the \emph{free group} on the set $S$. An element of $\cF$ corresponds to exactly one reduced word in $W'$. To multiply reduced words, combine and cancel: $(abc\inv)(cb)\squig abc\inv cb=abb$.
+
+Power notation may be used: $aaab\inv b\inv=a^3b^{-2}$.
+
+\rem{Note} The free group on a set $S=\{a\}$ of one element is simply an infinite cyclic group. In contrast, the free group on a set of two or more elements is quite complicated.
+% Source PDF 224
+\origpage{212}%
+
+\section{Generators and Relations}
+
+Having described free groups, we now consider the more common case, that a set of generators of a group is not free -- that there are some nontrivial relations among them.
+
+\begin{definition}{7.10.1}
+A \emph{relation} $R$ among elements $x_1,\dots,x_n$ of a group $G$ is a word $r$ in the free group on the set $\{x_1,\dots,x_n\}$ that evaluates to 1 in $G$. We will write such a relation either as $r$, or for emphasis, as $r=1$.
+\end{definition}
+
+For example, the dihedral group $D_n$ of symmetries of a regular $n$-sided polygon is generated by the rotation $x$ with angle $2\pi/n$ and a reflection $y$, and these generators satisfy relations that were listed in (6.4.3):
+\[x^n=1,\ y^2=1,\ xyxy=1.\tag{7.10.2}\]
+(The last relation is often written as $yx=x\inv y$, but it is best to write every relation in the form $r=1$ here.)
+
+One can use these relations to write the elements of $D_n$ in the form $x^iy^j$ with $0\le i<n$ and $0\le j<2$, and then one can compute the multiplication table for the group. So the relations determine the group. They are therefore called \emph{defining relations.} When the relations are more complicated, it can be difficult to determine the elements of the group and the multiplication table explicitly, but, using the free group and the next lemma, we will define the concept of a group generated by a given set of elements, with a given set of relations.
+
+\begin{lemma}{7.10.3}
+Let $R$ be a subset of a group $G$. There exists a unique smallest normal subgroup $N$ of $G$ that contains $R$, called the \emph{normal subgroup generated by $R$.} If a normal subgroup of $G$ contains $R$, it contains $N$. The elements of $N$ can be described in either of the following ways:
+\begin{parts}
+\item An element of $G$ is in $N$ if it can be obtained from the elements of $R$ using a finite sequence of the operations of multiplication, inversion, and conjugation.
+\item Let $R'$ be the set consisting of elements $r$ and $r\inv$ with $r$ in $R$. An element of $G$ is in $N$ if it can be written as a product $y_1\cdots y_r$ of some arbitrary length, where each $y_\nu$ is a conjugate of an element of $R'$.
+\end{parts}
+\end{lemma}
+
+\begin{proof}
+Let $N$ denote the set of elements obtained by a sequence of the operations mentioned in \pt a. A nonempty subset is a normal subgroup if and only if it is closed under those operations. Since $N$ is closed under those operations, it is a normal subgroup. Moreover, any normal subgroup that contains $R$ must contain $N$. So the smallest normal subgroup containing $R$ exists, and is equal to $N$. Similar reasoning identifies $N$ as the subset described in \pt b.
+\end{proof}
+
+\noindent As usual, we must take care of the empty set. We say that the empty set generates the trivial subgroup $\{1\}$.
+
+\begin{definition}{7.10.4}
+Let $\cF$ be the free group on a set $S=\{x_1,\dots,x_n\}$, and let $R=\{r_1,\dots,r_k\}$ be a set of elements of $\cF$. The group \emph{generated by $S$, with relations} $r_1=1,\dots,r_k=1$, is the quotient group $\cG=\cF/\cR$, where $\cR$ is the normal subgroup of $\cF$ generated by $R$.
+\end{definition}
+% Source PDF 225
+\origpage{213}%
+
+\noindent The group $\cG$ will often be denoted by
+\[\ang{x_1,\dots,x_n\,|\,r_1,\dots,r_k}.\tag{7.10.5}\]
+Thus the dihedral group $D_n$ is isomorphic to the group
+\[\ang{x,y\,|\,x^n,y^2,xyxy}.\tag{7.10.6}\]
+
+\begin{example}{7.10.7}
+In the tetrahedral group $T$ of rotational symmetries of a regular tetrahedron, let $x$ and $y$ denote rotations by $2\pi/3$ about the center of a face and about a vertex, and let $z$ denote rotation by $\pi$ about the center of an edge, as shown below. With vertices numbered as in the figure, $x$ acts on the vertices as the permutation $\cyc{234}$, $y$ acts as $\cyc{123}$, and $z$ acts as $\cyc{13}\cyc{24}$. Computing the product of these permutations shows that $xyz$ acts trivially on the vertices. Since the only isometry that fixes all vertices is the identity, $xyz=1$.
+\figeq{7.10.8}{fig7_10_8}
+So the following relations hold in the tetrahedral group:
+\[x^3=1,\ y^3=1,\ z^2=1,\ xyz=1.\tag{7.10.9}\]
+\qed
+\end{example}
+
+\noindent Two questions arise:
+
+\smallskip\noindent\textbf{1.} Is this a set of defining relations for $T$? In other words, is the group
+\[\ang{x,y,z\,|\,x^3,y^3,z^2,xyz}\tag{7.10.10}\]
+isomorphic to $T$?
+
+It is easy to verify that the rotations $x,y,z$ generate $T$, but it isn't particularly easy to work with the relations. It is confusing enough to list the 12 elements of the group as products of the generators without repetition. We show in the next section that the answer to our question is yes, but we don't do that by writing the elements of the group explicitly.
+
+\smallskip\noindent\textbf{2.} How can one compute in a group $\cG=\ang{x_1,\dots,x_n\,|\,r_1,\dots,r_k}$ that is presented by generators and relations?
+
+Because computation in the free group $\cF$ is easy, the only problem is to decide when an element $w$ of the free group represents the identity element of $\cG$, i.e., when $w$ is an element of the subgroup $\cR$. This is the \emph{word problem} for $\cG$. If we can solve the word problem, then
+% Source PDF 226
+\origpage{214}%
+because the relation $w_1=w_2$ is equivalent to $w_1\inv w_2=1$, we will be able to decide when two elements of the free group represent equal elements of $\cG$. This will enable us to compute.
+
+The word problem can be solved in any finite group, but not in every group. However, we won't discuss this point, because some work is required to give a precise meaning to the statement that the word problem can or cannot be solved. If you are interested, see [Stillwell].
+
+The next example shows that computation in $\cR$ can become complicated, even in a relatively simple case.
+
+\begin{example}{7.10.11}
+The element $w=yxyx$ is equal to 1 in the group $T$. Let's verify that $w$ is in the normal subgroup $\cR$ generated by the four relations (7.10.9). We use what you will recognize as a standard method: reducing $w$ to the identity by the allowed operations.
+
+The relations that we will use are $z^2$ and $xyz$, and we'll denote them by $p$ and $q$, respectively. First, let $w_1=y\inv wy=xyxy$. Because $\cR$ is a normal subgroup, $w_1$ is in $\cR$ if and only if $w$ is. Next, let $w_2=q\inv w_1=z\inv xy$. Since $q$ is in $\cR$, $w_2$ is in $\cR$ if and only if $w_1$ is. Continuing, $w_3=zw_2z\inv=xyz\inv$, $w_4=q\inv w_3=z\inv z\inv$, $pw_4=1$. Solving back, $w=yqz\inv qp\inv zy\inv$ is in $\cR$. Thus $w=1$ in the group (7.10.10). \qed
+\end{example}
+
+We return to the group $\cG$ defined by generators and relations. As with any quotient group, we have a canonical homomorphism
+\[\pi:\cF\longrightarrow\cF/\cR=\cG\]
+that sends a word $w$ to the coset $\bb w=[w\cR]$, and the kernel of $\pi$ is $\cR$ (2.12.2). To keep track of the group in which we are working, it might seem safer to denote the images in $\cG$ of elements of $\cF$ by putting bars over the letters. However, this isn't customary. When working in $\cG$, one simply remembers that elements $w_1$ and $w_2$ of the free group are \emph{equal in $\cG$} if the cosets $w_1\cR$ and $w_2\cR$ are equal, or if $w_1\inv w_2$ is in $\cR$.
+
+Since the defining relations $r_i$ are in $\cR$, $r_i=1$ is true in $\cG$. If we write $r_i$ out as words, then because $\pi$ is a homomorphism, the corresponding product in $\cG$ will be equal to 1 (see Corollary 2.12.3). For instance, $xyz=1$ is true in the group $\ang{x,y,z\,|\,x^3,y^3,z^2,xyz}$.
+
+We go back once more to the example of the tetrahedral group and to the first question. How is the group $\ang{x,y,z\,|\,x^3,y^3,z^2,xyz}$ related to $T$? A partial explanation is based on the mapping properties of free groups and of quotient groups. Both of these properties are intuitive. Their proofs are simple enough that we leave them as exercises.
+
+\begin{proposition}{7.10.12}[Mapping Property of the Free Group.]
+Let $\cF$ be the free group on a set $S=\{a,b,\dots\}$, and let $G$ be a group. Any map of sets $f:S\to G$ extends in a unique way to a group homomorphism $\ph:\cF\to G$. If we denote the image $f(x)$ of an element $x$ of $S$ by $\underline x$, then $\ph$ sends a word in $S'=\{a,a\inv,b,b\inv,\dots\}$ to the corresponding product of the elements $\{\underline a,\underline a\inv,\underline b,\underline b\inv\dots\}$ in $G$. \qed
+\end{proposition}
+
+\noindent This property reflects the fact that the elements of $S$ satisfy no relations in $\cF$ except those implied by the group axioms. It is the reason for the adjective ``free.''
+
+\begin{proposition}{7.10.13}[Mapping Property of Quotient Groups.]
+Let $\ph:G'\to G$ be a group homomorphism with kernel $K$, and let $N$ be a normal subgroup of $G'$ that is contained in $K$.
+% Source PDF 227
+\origpage{215}%
+Let $\bb G{}'=G'/N$, and let $\pi:G'\to\bb G{}'$ be the canonical map $a\squig\bb a$. The rule $\bb\ph(\bb a)=\ph(a)$ defines a homomorphism $\bb\ph:\bb G{}'\to G$, and $\bb\ph\circ\pi=\ph$.
+\plainfig{fig7_10_13}
+\qed
+\end{proposition}
+
+\noindent This mapping property generalizes the First Isomorphism Theorem. The hypothesis that $N$ be contained in the kernel $K$ is, of course, essential.
+
+The next corollary uses notation introduced previously: $S=\{x_1,\dots,x_n\}$ is a subset of a group $G$, $R=\{r_1,\dots,r_k\}$ is a set of relations among the elements of $S$ of $G$, $\cF$ is the free group on $S$, and $\cR$ is the normal subgroup of $\cF$ generated by $R$. Finally, $\cG=\ang{x_1,\dots,x_n|r_1\dots,r_k}=\cF/\cR$.
+
+\begin{corollary}{7.10.14}
+\begin{parts}[label=\textbf{(\roman*)}]
+\item There is a canonical homomorphism $\psi:\cG\to G$ that sends $x_i\squig x_i$.
+\item $\psi$ is surjective if and only if the set $S$ generates $G$.
+\item $\psi$ is injective if and only if every relation among the elements of $S$ is in $\cR$.
+\end{parts}
+\end{corollary}
+
+\begin{proof}
+We will prove \pt i, and omit the verification of \pt{ii} and \pt{iii}. The mapping property of the free group gives us a homomorphism $\ph:\cF\to G$ with $\ph(x_i)=x_i$. Since the relations $r_i$ evaluate to 1 in $G$, $R$ is contained in the kernel $K$ of $\ph$. Since the kernel is a normal subgroup, $\cR$ is also contained in $K$. Then the mapping property of quotient groups gives us a map $\bb\ph:\cG\to G$. This is the map $\psi$:
+\plainfig{fig7_10_14}
+\end{proof}
+
+If the map $\psi$ described in the corollary is bijective, one says that $R$ forms a \emph{complete set of relations} among the generators $S$. To decide whether this is true requires knowing more about $G$. Going back to the tetrahedral group, the corollary gives us a homomorphism $\psi:\cG\to T$, where $\cG=\ang{x,y,z\,|\,x^3,y^3,z^2,xyz}$. It is surjective because $x,y,z$ generate $T$. And we saw in Example 7.10.11 that the relation $yxyx$, which holds among the elements of $T$, is in the normal subgroup $\cR$ generated by the set $\{x^3,y^3,z^2,xyz\}$. Is every relation among $x,y,z$ in $\cR$? If not, we'd want to add some more relations to our list. It may seem disappointing not to have the answer to this question yet, but we will see in the next section that $\psi$ is indeed bijective.
+
+Recapitulating, when we speak of a group defined by generators $S$ and relations $R$, we mean the quotient group $\cG=\cF/\cR$, where $\cF$ is the free group on $S$ and $\cR$ is the normal subgroup of $\cF$ generated by $R$. \emph{Any} set of relations will define a group. The larger $R$ is, the larger $\cR$ becomes, and the more collapsing takes place in the homomorphism $\pi:\cF\to\cG$. The extreme case is $\cR=\cF$, in which case $\cG$ is the trivial group. All relations become true in
+% Source PDF 228
+\origpage{216}%
+the trivial group. Problems arise because computation in $\cF/\cR$ may be difficult. But because generators and relations allow efficient computation in many cases, they are a useful tool.
+
+\section{The Todd-Coxeter Algorithm}
+
+The Todd-Coxeter Algorithm, which is described in this section, is an amazing method for determining the operation of a finite group $G$ on the set of cosets of a subgroup $H$.
+
+In order to compute, both $G$ and $H$ must be given explicitly. So we consider a group
+\[G=\ang{x_1,\dots,x_m\,|\,r_1,\dots,r_k}\tag{7.11.1}\]
+presented by generators and relations, as in the previous section.
+
+We also assume that the subgroup $H$ of $G$ is given explicitly, by a set of words
+\[\{h_1,\dots,h_s\}\tag{7.11.2}\]
+in the free group $\cF$, whose images in $G$ generate $H$.
+
+The algorithm proceeds by constructing some tables that become easier to read when one works with \emph{right cosets $Hg$.} The group $G$ operates by \emph{right multiplication} on the set of right cosets, and this changes the order of composition of operations. A product $gh$ acts by right multiplication as ``first multiply by $g$, then by $h$''. Similarly, when we want permutations to operate on the right, we must read a product this way:
+\[\overset{\text{first do this}}{\cyc{234}}\circ\overset{\text{then this}}{\cyc{123}}=\cyc{12}\cyc{34}.\]
+
+The following rules suffice to determine the operation of $G$ on the right cosets:
+
+\medskip\noindent\textbf{Rules 7.11.3}
+\begin{parts}[label=\textbf{\arabic*.}]
+\item The operation of each generator is a permutation.
+\item The relations operate trivially: they fix every coset.
+\item The generators of $H$ fix the coset $[H]$.
+\item The operation is transitive.
+\end{parts}
+\medskip
+
+\noindent The first rule follows from the fact that group elements are invertible, and the second one reflects the fact that the relations represent the identity element of $G$. Rules 3 and 4 are special properties of the operation on cosets.
+
+When applying these rules, the cosets are usually denoted by indices $\ix1,\ix2,\ix3,\dots$, with $\ix1$ standing for the coset $[H]$. At the start, one doesn't know how many indices will be needed; new ones are added as necessary.
+
+We begin with a simple example, in which we replace $y^3$ by $y^2$ in the relations (7.10.9).
+
+\begin{example}{7.11.4}
+Let $G$ be the group $\ang{x,y,z\,|\,x^3,y^2,z^2,xyz}$, and let $H$ be the cyclic subgroup $\ang z$ generated by $z$. First, Rule 3 tells us that $z$ sends $\ix1$ to itself, $\ix1\xrightarrow{z}\ix1$. This exhausts the information in Rule 3, so Rules 1 and 2 take over. Rule 4 will only appear implicitly.
+
+Nothing we have done up to now tells us what $x$ does to the index $\ix1$. In such a case, the procedure is simply to assign a new index, $\ix1\xrightarrow{x}\ix2$. (Since $\ix1$ stands for the coset $[H]$, the
+% Source PDF 229
+\origpage{217}%
+index $\ix2$ stands for $[Hx]$, but it is best to ignore this.) Continuing, we don't know where $x$ sends the index $\ix2$, so we assign a third index, $\ix2\xrightarrow{x}\ix3$. Then $\ix1\xrightarrow{x^2}\ix3$.
+
+What we have so far is a \emph{partial operation}, meaning that the operations of some generators on some indices have been assigned. It is helpful to keep track of the partial operation as one goes along. The partial operation that we have so far is
+\[z=\cyc{1}\cdots\quad\text{and}\quad x=(\mathbf{1\,2\,3}\cdots.\]
+There is no closing parenthesis for the partial operation of $x$ because we haven't determined the index to which $x$ sends $\ix3$.
+
+Rule 2 now comes into play. It tells us that because $x^3$ is a relation, it fixes every index. Since $x^2$ sends $\ix1$ to $\ix3$, $x$ must send $\ix3$ back to $\ix1$. It is customary to sum this information up in a table that exhibits the operation of $x$ on the indices:
+\[\tctable{7}{&x&&x&&x&\\ \hline \ix{1}&&\ix{2}&&\ix{3}&&\ix{1}}\]
+The relation $xxx$ appears on top, and Rule 2 is reflected in the fact that the same index $\ix1$ appears at both ends. We have now determined the partial operation
+\[x=\cyc{123}\cdots,\]
+except that we don't yet know whether or not the indices $\ix1,\ix2,\ix3$ represent distinct cosets.
+
+Next, we ask for the operation of $y$ on the index $\ix1$. Again, we don't know it, so we assign a new index: $\ix1\xrightarrow{y}\ix4$. Rule 2 applies again. Since $y^2$ is a relation, $y$ must send $\ix4$ back to $\ix1$. This is exhibited in the table
+\[\tctable{5}{&y&&y&\\ \hline \ix{1}&&\ix{4}&&\ix{1}}\,,\quad\text{so}\quad y=\cyc{14}\cdots\]
+
+For review, we have now determined the entries in the table below. The four defining relations appear on top.
+\[\tctable{7}{&x&&x&&x&\\ \hline \ix{1}&&\ix{2}&&\ix{3}&&\ix{1}}\qquad \tctable{5}{&y&&y&\\ \hline \ix{1}&&\ix{4}&&\ix{1}}\qquad \tctable{5}{&z&&z&\\ \hline \ix{1}&&\ix{1}&&\ix{1}}\qquad \tctable{7}{&x&&y&&z&\\ \hline \ix{1}&&\ix{2}&&&&\ix{1}}\]
+The missing entry in the table for $xyz$ is $\ix1$. This follows from the fact that $z$ acts as a permutation that fixes the index $\ix1$. Entering $\ix1$ into the table, we see that $\ix2\xrightarrow{y}\ix1$. But we also have $\ix4\xrightarrow{y}\ix1$. Therefore $\ix4=\ix2$. We replace $\ix4$ by $\ix2$ and continue constructing a table.
+
+The entries below have been determined:
+\[\tctable{7}{&x&&x&&x&\\ \hline \ix{1}&&\ix{2}&&\ix{3}&&\ix{1}\\\ix{2}&&\ix{3}&&\ix{1}&&\ix{2}\\\ix{3}&&\ix{1}&&\ix{2}&&\ix{3}}\qquad \tctable{5}{&y&&y&\\ \hline \ix{1}&&\ix{2}&&\ix{1}\\\ix{2}&&\ix{1}&&\ix{2}\\\ix{3}&&&&\ix{3}}\qquad \tctable{5}{&z&&z&\\ \hline \ix{1}&&\ix{1}&&\ix{1}\\\ix{2}&&&&\ix{2}\\\ix{3}&&&&\ix{3}}\qquad \tctable{7}{&x&&y&&z&\\ \hline \ix{1}&&\ix{2}&&\ix{1}&&\ix{1}\\\ix{2}&&\ix{3}&&&&\ix{2}\\\ix{3}&&\ix{1}&&\ix{2}&&\ix{3}}\]
+The third row of the table for $xyz$ shows that $\ix2\xrightarrow{z}\ix3$, and this determines the rest of the table. There are three indices, and the complete operation is
+\[x=\cyc{123},\quad y=\cyc{12},\quad z=\cyc{23}.\]
+% Source PDF 230
+\origpage{218}%
+At the end of the section, we will show that this is indeed the permutation representation defined by the operation of $G$ on the cosets of $H$. \qed
+\end{example}
+
+What such a table tells us depends on the particular case. It will always tell us the number of cosets, the index $[G:H]$, which will be equal to the number of distinct indices: 3 in our example. It may also tell us something about the order of the generators. In our example, we are given the relation $z^2=1$, so the order of $z$ must be 1 or 2. But $z$ acts on indices as the transposition $\cyc{23}$, and this tells us that we can't have $z=1$. So the order of $z$ is 2, and $|H|=2$. The counting formula $|G|=|H|[G:H]$ shows that $G$ has order $2\cdot3=6$. The three permutations shown above generate the symmetric group $S_3$, so the permutation representation $G\to S_3$ defined by this operation is an isomorphism.
+
+If one takes for $H$ the trivial subgroup $\{1\}$, the cosets correspond bijectively to the group elements, and the permutation representation determines $G$ completely. The cost of doing this is that there will be many indices. In other cases, the permutation representation may not suffice to determine the order of $G$.
+
+We'll compute two more examples.
+
+\begin{example}{7.11.5}
+We show that the relations (7.10.9) form a complete set of relations for the tetrahedral group. The verification is simplified a little if one uses the relation $xyz=1$ to eliminate the generator $z$. Since $z^2=1$, that relation implies that $xy=z\inv=z$. The remaining elements $x,y$ suffice to generate $T$. So we substitute $z=xy$ into $z^2$, and replace the relation $z^2$ by $xyxy$. The relations become
+\[x^3=1,\ y^3=1,\ xyxy=1.\tag{7.11.6}\]
+These relations among $x$ and $y$ are equivalent to the relations (7.10.9) among $x$, $y$, and $z$, so they hold in $T$.
+
+Let $G$ denote the group $\ang{x,y\,|\,x^3,y^3,xyxy}$. Corollary (7.10.14) gives us a homomorphism $\psi:G\to T$. To show that (7.11.6) are defining relations for $T$, we show that $\psi$ is bijective. Since $x$ and $y$ generate $T$, $\psi$ is surjective. So it suffices to show that the order of $G$ is equal to the order of $T$, which is 12.
+
+We choose the subgroup $H=\ang x$. This subgroup has order 1 or 3 because $x^3$ is one of the relations. If we show that $H$ has order 3 and that the index of $H$ in $G$ is 4, it will follow that $G$ has order 12, and we will be done. Here is the resulting table. To fill it in, work from both ends of the relations.
+\[\tctable{7}{&x&&x&&x&\\ \hline \ix{1}&&\ix{1}&&\ix{1}&&\ix{1}\\\ix{2}&&\ix{3}&&\ix{4}&&\ix{2}\\\ix{3}&&\ix{4}&&\ix{2}&&\ix{3}\\\ix{4}&&\ix{2}&&\ix{3}&&\ix{4}}\qquad \tctable{7}{&y&&y&&y&\\ \hline \ix{1}&&\ix{2}&&\ix{3}&&\ix{1}\\\ix{2}&&\ix{3}&&\ix{1}&&\ix{2}\\\ix{3}&&\ix{1}&&\ix{2}&&\ix{3}\\\ix{4}&&\ix{4}&&\ix{4}&&\ix{4}}\qquad \tctable{9}{&x&&y&&x&&y&\\ \hline \ix{1}&&\ix{1}&&\ix{2}&&\ix{3}&&\ix{1}\\\ix{2}&&\ix{3}&&\ix{1}&&\ix{1}&&\ix{2}\\\ix{3}&&\ix{4}&&\ix{4}&&\ix{2}&&\ix{3}\\\ix{4}&&\ix{2}&&\ix{3}&&\ix{4}&&\ix{4}}\]
+The permutation representation is
+\[x=\cyc{234},\ y=\cyc{123}.\tag{7.11.7}\]
+Since there are four indices, the index of $H$ is 4. Also, $x$ does have order 3, not 1, because the permutation associated to $x$ has order 3. The order of $G$ is 12, as predicted.
+% Source PDF 231
+\origpage{219}%
+
+Incidentally, we see that $T$ is isomorphic to the alternating group $A_4$, because the permutations (7.11.7) generate that group. \qed
+\end{example}
+
+\begin{example}{7.11.8}
+We modify the relations (7.10.9) slightly, to illustrate how ``bad'' relations may collapse the group. Let $G$ be the group $\ang{x,y\,|\,x^3,y^3,yxyxy}$, and let $H$ be the subgroup $\ang y$. Here is a start for a table:
+\[\tctable{7}{&x&&x&&x&\\ \hline \ix{1}&&\ix{2}&&\ix{3}&&\ix{1}\\\ix{2}&&&&&&\ix{2}}\qquad \tctable{7}{&y&&y&&y&\\ \hline \ix{1}&&\ix{1}&&\ix{1}&&\ix{1}\\\ix{2}&&&&&&\ix{2}}\qquad \tctable{11}{&y&&x&&y&&x&&y&\\ \hline \ix{1}&&\ix{1}&&\ix{2}&&\ix{3}&&\ix{1}&&\ix{1}\\\ix{2}&&\ix{3}&&\ix{1}&&\ix{1}&&\ix{2}&&\ix{2}}\]
+In the table for $yxyxy$, the first three entries in the first row are determined by working from the left, and the last three by working from the right. That row shows that $\ix2\xrightarrow{y}\ix3$. The second row is determined by working from the left, and it shows that $\ix2\xrightarrow{y}\ix2$. So $\ix2=\ix3$. Looking at the table for $xxx$, we see that then $\ix2=\ix1$. There is just one index left, so one coset, and consequently $H=G$. The group $G$ is generated by $y$. It is a cyclic group of order 3. \qed
+\end{example}
+
+\rem{Warning} Care is essential when constructing such a table. Any mistake will cause the operation to collapse.
+
+In our examples, we took for $H$ the subgroup generated by one of the generators of $G$. If $H$ is generated by a word $h$, one can introduce a new generator $u$ and the new relation $u\inv h=1$ (i.e., $u=h$). Then $G$ (7.11.1) is isomorphic to the group
+\[\ang{x_1,\dots,x_m,u\,|\,r_1,\dots,r_k,u\inv h},\]
+and $H$ becomes the subgroup generated by $u$. If $H$ has several generators, we do this for each of them.
+
+We now address the question of why the procedure we have described determines the operation on cosets. A formal proof of this fact is not possible without first defining the algorithm formally, and we have not done this. We will discuss the question informally. (See [Todd-Coxeter] for a more complete discussion.) We describe the procedure this way: At a given stage of the computation, we will have some set $\ix I$ of indices, and a \emph{partial operation} on $\ix I$, the operation of some generators on some indices, will have been determined. A partial operation need not be consistent with Rules 1, 2, and 3, but it should be transitive; that is, all indices should be in the ``partial orbit'' of $\ix1$. This is where Rule 4 comes in. It tells us not to introduce any indices that we don't need. In the starting position, $\ix I$ is the set $\{\ix1\}$ of one element, and no operations have been assigned.
+
+At any stage there are two possible steps:
+
+\tagline{7.11.9}(i) We may equate two indices $\ix i$ and $\ix j$ if the the rules tell us that they are equal, or (ii) we may choose a generator $x$ and an index $\ix i$ such that $\ix ix$ has not been determined, and define $\ix ix=\ix j$, where $\ix j$ is a new index.
+
+\medskip\noindent We never equate indices unless their equality is implied by the rules.
+
+We stop the process when an operation has been determined that is consistent with the rules. There are two questions to ask: First, will this procedure terminate? Second, if it
+% Source PDF 232
+\origpage{220}%
+terminates, is the operation the right one? The answer to both questions is yes. It can be shown that the process does terminate, provided that the group $G$ is \emph{finite}, and that preference is given to steps of type (i). We will not prove this. More important for applications is the fact that, if the process terminates, the resulting permutation representation is the right one.
+
+\begin{theorem}{7.11.10}
+Suppose that a finite number of repetitions of steps (i) and (ii) yields a consistent table compatible with the rules (7.11.3). Then the table defines a permutation representation that, by suitable numbering, is the representation on the right cosets of $H$ in $G$.
+\end{theorem}
+
+\noqedproof{Proof.}
+Say that the group is $G=\ang{x_1,\dots,x_n|r_1,\dots,r_k}$, and let $\ix I^*$ denote the final set of indices. For each generator $x_i$, the table determines a permutation of the indices, and the relations operate trivially. Corollary 7.10.14 gives us a homomorphism from $G$ to the group of permutations of $\ix I^*$, and therefore an operation, on the right, of $G$ on $\ix I^*$ (see Proposition 6.11.2). Provided that we have followed the rules, the table will show that the operation of $G$ is transitive, and that the subgroup $H$ fixes the index $\ix1$.
+
+Let $\cC$ denote the set of right cosets of $H$. We prove the proposition by defining a bijective map $\ph^*:\ix I^*\to\cC$ from $\ix I^*$ to $\cC$ that is compatible with the operations of the group on the two sets. We define $\ph^*$ inductively, by defining at each stage a map $\ph:\ix I\to\cC$ from the set of indices determined at that stage to $\cC$, compatible with the partial operation on $\ix I$ that has been determined. To start, $\ph_0:\{\ix1\}\to\cC$ sends $\ix1\squig[H]$. Suppose that $\ph:\ix I\to\cC$ has been defined, and let $\ix I'$ be the result of applying one of the steps (7.11.9) to $\ix I$.
+
+In case of step (ii), there is no difficulty in extending $\ph$ to a map $\ph':\ix I'\to\cC$. Say that $\ph(\ix i)$ is the coset $[Hg]$, and that the operation of a generator $x$ on $\ix i$ has been defined to be a new index, say $\ix ix=\ix j$. Then we define $\ph'(\ix j)=[Hgx]$, and we define $\ph'(\ix k)=\ph(\ix k)$ for all other indices.
+
+Next, suppose that we use step (i) to equate the indices $\ix i$ and $\ix j$, so that $\ix I$ is collapsed to form the new index set $\ix I'$. The next lemma allows us to define the map $\ph':\ix I'\to\cC$.
+
+\begin{lemma}{7.11.11}
+Suppose that a map $\ph:\ix I\to\cC$ is given, compatible with a partial operation on $\ix I$. Let $\ix i$ and $\ix j$ be indices in $\ix I$, and suppose that one of the rules forces $\ix i=\ix j$. Then $\ph(\ix i)=\ph(\ix j)$.
+\end{lemma}
+
+\begin{proof}
+This is true because, as we have remarked before, the operation on cosets does satisfy the rules.
+\end{proof}
+
+The surjectivity of the map $\ph$ follows from the fact that the operation of the group on the set $\cC$ of right cosets is transitive. As we now verify, the injectivity follows from the facts that the stabilizer of the coset $[H]$ is the subgroup $H$, and that the stabilizer of the index $\ix1$ contains $H$. Let $\ix i$ and $\ix j$ be indices. Since the operation on $\ix I^*$ is transitive, $\ix i=\ix1a$ for some group element $a$, and then $\ph(\ix i)=\ph(\ix1)a=[Ha]$. Similarly, if $\ix j=\ix1b$, then $\ph(\ix j)=[Hb]$. Suppose that $\ph(\ix i)=\ph(\ix j)$, i.e., that $Ha=Hb$. Then $H=Hba\inv$, so $ba\inv$ is an element of $H$. Since $H$ stabilizes the index $\ix1$, $\ix1=\ix1ba\inv$ and $\ix i=\ix1a=\ix1b=\ix j$. \qed
+
+\epigraph{The method of postulating what we want has many advantages;\\they are the same as the advantages of theft over honest toil.}{Bertrand Russell}
+% Source PDF 233
+\origpage{221}%
+
+\exercises
+
+\exsec{1}{Cayley's Theorem}
+\begin{exlist}
+\exer{1.1} Does the rule $g*x=xg\inv$ define an operation of $G$ on $G$?
+\exer{1.2} Let $H$ be a subgroup of a group $G$. Describe the orbits for the operation of $H$ on $G$ by left multiplication.
+\end{exlist}
+
+\exsec{2}{The Class Equation}
+\begin{exlist}
+\exer{2.1} Determine the centralizer and the order of the conjugacy class of
+
+\noindent\pt a the matrix $\smat{1&1\\&1}$ in $GL_2(\F_3)$,\enspace\pt b the matrix $\smat{1&\\&2}$ in $GL_2(\F_5)$.
+\exer{2.2} A group of order 21 contains a conjugacy class $C(x)$ of order 3. What is the order of $x$ in the group?
+\exer{2.3} A group $G$ of order 12 contains a conjugacy class of order 4. Prove that the center of $G$ is trivial.
+\exer{2.4} Let $G$ be a group, and let $\ph$ be the $n$th power map: $\ph(x)=x^n$. What can be said about how $\ph$ acts on conjugacy classes?
+\exer{2.5} Let $G$ be the group of matrices of the form $\smat{x&y\\&1}$, where $x,y\in\R$ and $x>0$. Determine the conjugacy classes in $G$, and sketch them in the $(x,y)$-plane.
+\exer{2.6} Determine the conjugacy classes in the group $M$ of isometries of the plane.
+\exer{2.7} Rule out as many as you can, as class equations for a group of order 10:
+
+$1+1+1+2+5$,\quad$1+2+2+5$,\quad$1+2+3+4$,\quad$1+1+2+2+2+2$.
+\exer{2.8} Determine the possible class equations of nonabelian groups of order\enspace\pt a 8,\enspace\pt b 21.
+\exer{2.9} Determine the class equation for the following groups: \pt a the quaternion group,\enspace\pt b $D_4$,\enspace\pt c $D_5$,\enspace\pt d the subgroup of $GL_2(\F_3)$ of invertible upper triangular matrices.
+\exer{2.10}
+\begin{parts}
+\item Let $A$ be an element of $SO_3$ that represents a rotation with angle $\pi$. Describe the centralizer of $A$ geometrically.
+\item Determine the centralizer of the reflection $r$ about the $e_1$-axis in the group $M$ of isometries of the plane.
+\end{parts}
+\exer{2.11} Determine the centralizer in $GL_3(\R)$ of each matrix:
+\[\mat{1&&\\&2&\\&&3},\ \mat{1&&\\&1&\\&&2},\ \mat{1&1&\\&1&\\&&1},\ \mat{1&1&\\&1&1\\&&1},\ \mat{&1&\\&&1\\1&&}.\]
+\exer[*]{2.12} Determine all finite groups that contain at most three conjugacy classes.
+\exer{2.13} Let $N$ be a normal subgroup of a group $G$. Suppose that $|N|=5$ and that $|G|$ is an odd integer. Prove that $N$ is contained in the center of $G$.
+\exer{2.14} The class equation of a group $G$ is $1+4+5+5+5$.
+\begin{parts}
+\item Does $G$ have a subgroup of order 5? If so, is it a normal subgroup?
+\item Does $G$ have a subgroup of order 4? If so, is it a normal subgroup?
+\end{parts}
+% Source PDF 234
+\origpage{222}%
+\exer{2.15} Verify the class equation (7.2.10) of $SL_2(\F_3)$.
+\exer{2.16} Let $\ph:G\to G'$ be a surjective group homomorphism, let $C$ denote the conjugacy class of an element $x$ of $G$, and let $C'$ denote the conjugacy class in $G'$ of its image $\ph(x)$. Prove that $\ph$ maps $C$ surjectively to $C'$, and that $|C'|$ divides $|C|$.
+\exer{2.17} Use the class equation to show that a group of order $pq$, with $p$ and $q$ prime, contains an element of order $p$.
+\exer{2.18} Which pairs of matrices $\smat{0&1\\-1&d}$, $\smat{0&-1\\1&d}$ are conjugate elements of\enspace\pt a $GL_n(\R)$,\enspace\pt b $SL_n(\R)$?
+\end{exlist}
+
+\exsec{3}{$p$-Groups}
+\begin{exlist}
+\exer{3.1} Prove the Fixed Point Theorem (7.3.2).
+\exer{3.2} Let $Z$ be the center of a group $G$. Prove that if $G/Z$ is a cyclic group, then $G$ is abelian, and therefore $G=Z$.
+\exer{3.3} A nonabelian group $G$ has order $p^3$, where $p$ is prime.
+\begin{parts}
+\item What are the possible orders of the center $Z$?
+\item Let $x$ be an element of $G$ that isn't in $Z$. What is the order of its centralizer $Z(x)$?
+\item What are the possible class equations for $G$?
+\end{parts}
+\exer{3.4} Classify groups of order 8.
+\end{exlist}
+
+\exsec{4}{The Class Equation of the Icosahedral Group}
+\begin{exlist}
+\exer{4.1} The icosahedral group operates on the set of five inscribed cubes in the dodecahedron. Determine the stabilizer of one of the cubes.
+\exer{4.2} Is $A_5$ the only proper normal subgroup of $S_5$?
+\exer{4.3} What is the centralizer of an element of order 2 of the icosahedral group $I$?
+\exer{4.4}
+\begin{parts}
+\item Determine the class equation of the tetrahedral group $T$.
+\item Prove that $T$ has a normal subgroup of order 4, and no subgroup of order 6.
+\end{parts}
+\exer{4.5}
+\begin{parts}
+\item Determine the class equation of the octahedral group $O$.
+\item This group contains two proper normal subgroups. Find them, show that they are normal, and show that there are no others.
+\end{parts}
+\exer{4.6}
+\begin{parts}
+\item Prove that the tetrahedral group $T$ is isomorphic to the alternating group $A_4$, and that the octahedral group $O$ is isomorphic to the symmetric group $S_4$.
+
+\noindent\emph{Hint:} Find sets of four elements on which the groups operate.
+\item Two tetrahedra can be inscribed into a cube $C$, each one using half the vertices. Relate this to the inclusion $A_4\subset S_4$.
+\end{parts}
+\exer{4.7} Let $G$ be a group of order $n$ that operates nontrivially on a set of order $r$. Prove that if $n>r!$, then $G$ has a proper normal subgroup.
+\exer{4.8}
+\begin{parts}
+\item Suppose that the centralizer $Z(x)$ of a group element $x$ has order 4. What can be said about the center of the group?
+\item Suppose that the conjugacy class $C(y)$ of an element $y$ has order 4. What can be said about the center of the group?
+\end{parts}
+% Source PDF 235
+\origpage{223}%
+\exer{4.9} Let $x$ be an element of a group $G$, not the identity, whose centralizer $Z(x)$ has order $pq$, where $p$ and $q$ are primes. Prove that $Z(x)$ is abelian.
+\end{exlist}
+
+\exsec{5}{Conjugation in the Symmetric Group}
+\begin{exlist}
+\exer{5.1}
+\begin{parts}
+\item Prove that the transpositions $\cyc{12},\cyc{23},\dots,(\ix{n-1},\ix n)$ generate the symmetric group $S_n$.
+\item How many transpositions are needed to write the cycle $\cyc{123{\cdots}n}$?
+\item Prove that the cycles $\cyc{12{\cdots}n}$ and $\cyc{12}$ generate the symmetric group $S_n$.
+\end{parts}
+\exer{5.2} What is the centralizer of the element $\cyc{12}$ in $S_5$?
+\exer{5.3} Determine the orders of the elements of the symmetric group $S_7$.
+\exer{5.4} Describe the centralizer $Z(\sigma)$ of the permutation $\sigma=\cyc{153}\cyc{246}$ in the symmetric group $S_7$, and compute the orders of $Z(\sigma)$ and of $C(\sigma)$.
+\exer{5.5} Let $p$ and $q$ be permutations. Prove that the products $pq$ and $qp$ have cycles of equal sizes.
+\exer{5.6} Find all subgroups of $S_4$ of order 4, and decide which ones are normal.
+\exer{5.7} Prove that $A_n$ is the only subgroup of $S_n$ of index 2.
+\exer{5.8} \fn{Suggested by Ivan Borsenko.}Determine the integers $n$ such that there is a surjective homomorphism from the symmetric group $S_n$ to $S_{n-1}$.
+\exer{5.9} Let $q$ be a 3-cycle in $S_n$. How many even permutations $p$ are there such that $pqp\inv=q$?
+\exer{5.10} Verify formulas (7.5.2) and (7.5.3) for the class equations of $S_4$ and $S_5$, and determine the centralizer of a representative element in each conjugacy class.
+\exer{5.11}
+\begin{parts}
+\item Let $C$ be the conjugacy class of an even permutation $p$ in $S_n$. Show that $C$ is either a conjugacy class in $A_n$, or else the union of two conjugacy classes in $A_n$ of equal order. Explain how to decide which case occurs in terms of the centralizer of $p$.
+\item Determine the class equations of $A_4$ and $A_5$.
+\item One may also decompose the conjugacy classes of permutations of odd order into $A_n$-orbits. Describe this decomposition.
+\end{parts}
+\exer{5.12} Determine the class equations of $S_6$ and $A_6$.
+\end{exlist}
+
+\exsec{6}{Normalizers}
+\begin{exlist}
+\exer{6.1} Prove that the subgroup $B$ of invertible upper triangular matrices in $GL_n(\R)$ is conjugate to the subgroup $L$ of invertible lower triangular matrices.
+\exer{6.2} Let $B$ be the subgroup of $G=GL_n(\C)$ of invertible upper triangular matrices, and let $U\subset B$ be the set of upper triangular matrices with diagonal entries 1. Prove that $B=N(U)$ and that $B=N(B)$.
+\exer[*]{6.3} Let $P$ denote the subgroup of $GL_n(\R)$ consisting of the permutation matrices. Determine the normalizer $N(P)$.
+\exer{6.4} Let $H$ be a normal subgroup of prime order $p$ in a finite group $G$. Suppose that $p$ is the smallest prime that divides the order of $G$. Prove that $H$ is in the center $Z(G)$.
+% Source PDF 236
+\origpage{224}%
+\exer{6.5} Let $p$ be a prime integer and let $G$ be a $p$-group. Let $H$ be a proper subgroup of $G$. Prove that the normalizer $N(H)$ of $H$ is strictly larger than $H$, and that $H$ is contained in a normal subgroup of index $p$.
+\exer[*]{6.6} Let $H$ be a proper subgroup of a finite group $G$. Prove:
+\begin{parts}
+\item The group $G$ is not the union of the conjugate subgroups of $H$.
+\item There is a conjugacy class $C$ that is disjoint from $H$.
+\end{parts}
+\end{exlist}
+
+\exsec{7}{The Sylow Theorems}
+\begin{exlist}
+\exer{7.1} Let $n=p^em$, as in (4.5.1), and let $N$ be the number of subsets of order $p^e$ in a set of order $n$. Determine the congruence class of $N$ modulo $p$.\ednote{The reference (4.5.1) is as printed; the formula $n=p^em$ is (7.7.1).}
+\exer{7.2} Let $G_1\subset G_2$ be groups whose orders are divisible by $p$, and let $H_1$ be a Sylow $p$-subgroup of $G_1$. Prove that there is a Sylow $p$-subgroup $H_2$ of $G_2$ such that $H_1=H_2\cap G_1$.
+\exer{7.3} How many elements of order 5 might be contained in a group of order 20?
+\exer{7.4}
+\begin{parts}
+\item Prove that no simple group has order $pq$, where $p$ and $q$ are prime.
+\item Prove that no simple group has order $p^2q$, where $p$ and $q$ are prime.
+\end{parts}
+\exer{7.5} Find Sylow 2-subgroups of the following groups: \pt a $D_{10}$,\enspace\pt b $T$,\enspace\pt c $O$,\enspace\pt d $I$.
+\exer{7.6} Exhibit a subgroup of the symmetric group $S_7$ that is a nonabelian group of order 21.
+\exer{7.7} Let $n=pm$ be an integer that is divisible exactly once by $p$, and let $G$ be a group of order $n$. Let $H$ be a Sylow $p$-subgroup of $G$, and let $S$ be the set of all Sylow $p$-subgroups. Explain how $S$ decomposes into $H$-orbits.
+\exer[*]{7.8} Compute the order of $GL_n(\F_p)$. Find a Sylow $p$-subgroup of $GL_n(\F_p)$, and determine the number of Sylow $p$-subgroups.
+\exer{7.9} Classify groups of order \pt a 33,\enspace\pt b 18,\enspace\pt c 20,\enspace\pt d 30.
+\exer{7.10} Prove that the only simple groups of order $<60$ are the groups of prime order.
+\end{exlist}
+
+\exsec{8}{The Groups of Order 12}
+\begin{exlist}
+\exer{8.1} Which of the groups of order 12 described in Theorem 7.8.1 is isomorphic to $S_3\x C_2$?
+\exer{8.2}
+\begin{parts}
+\item Determine the smallest integer $n$ such that the symmetric group $S_n$ contains a subgroup isomorphic to the group (7.8.2).
+\item Find a subgroup of $SL_2(\F_5)$ that is isomorphic to that group.
+\end{parts}
+\exer{8.3} Determine the class equations of the groups of order 12.
+\exer{8.4} Prove that a group of order $n=2p$, where $p$ is prime, is either cyclic or dihedral.
+\exer{8.5} Let $G$ be a nonabelian group of order 28 whose sylow 2 subgroups are cyclic.
+\begin{parts}
+\item Determine the numbers of sylow 2-subgroups and of sylow 7-subgroups.
+\item Prove that there is at most one isomorphism class of such groups.
+\item Determine the numbers of elements of each order, and the class equation of $G$.
+\end{parts}
+% Source PDF 237
+\origpage{225}%
+\exer{8.6} Let $G$ be a group of order 55.
+\begin{parts}
+\item Prove that $G$ is generated by two elements $x$ and $y$, with the relations $x^{11}=1$, $y^5=1$, $yxy\inv=x^r$, for some $r$, $1\le r<11$.
+\item Decide which values of $r$ are possible.
+\item Prove that there are two isomorphism classes of groups of order 55.
+\end{parts}
+\end{exlist}
+
+\exsec{9}{The Free Group}
+\begin{exlist}
+\exer{9.1} Let $F$ be the free group on $\{x,y\}$. Prove that the three elements $u=x^2$, $v=y^2$, and $z=xy$ generate a subgroup isomorphic to the free group on $u$, $v$, and $z$.
+\exer{9.2} We may define a \emph{closed word} in $S'$ to be the oriented loop obtained by joining the ends of a word. Reading counterclockwise,
+\plainfig{fig7_ex9_2}
+
+\noindent is a closed word. Establish a bijective correspondence between reduced closed words and conjugacy classes in the free group.
+\end{exlist}
+
+\exsec{10}{Generators and Relations}
+\begin{exlist}
+\exer{10.1} Prove the mapping properties of free groups and of quotient groups.
+\exer{10.2} Let $\ph:G\to G'$ be a surjective group homomorphism. Let $S$ be a subset of $G$ whose image $\ph(S)$ generates $G'$, and let $T$ be a set of generators of $\ker\ph$. Prove that $S\cup T$ generates $G$.
+\exer{10.3} Can every finite group $G$ be presented by a finite set of generators and a finite set of relations?
+\exer{10.4} The group $G=\ang{x,y;xyx\inv y\inv}$ is called a \emph{free abelian group.} Prove a mapping property of this group: If $u$ and $v$ are elements of an abelian group $A$, there is a unique homomorphism $\ph:G\to A$ such that $\ph(x)=u$, $\ph(y)=v$.
+\exer{10.5} Prove that the group generated by $x,y,z$ with the single relation $yxyz^{-2}=1$ is actually a free group.
+\exer{10.6} A subgroup $H$ of a group $G$ is \emph{characteristic} if it is carried to itself by all automorphisms of $G$.
+\begin{parts}
+\item Prove that every characteristic subgroup is normal, and that the center $Z$ is a characteristic subgroup.
+\item Determine the normal subgroups and the characteristic subgroups of the quaternion group.
+\end{parts}
+\exer{10.7} The \emph{commutator subgroup} $C$ of a group $G$ is the smallest subgroup that contains all commutators. Prove that the commutator subgroup is a characteristic subgroup (see Exercise 10.6), and that $G/C$ is an abelian group.
+% Source PDF 238
+\origpage{226}%
+\exer{10.8} Determine the commutator subgroups (Exercise 10.7) of the following groups:
+
+\noindent\pt a $SO_2$,\enspace\pt b $O_2$,\enspace\pt c the group $M$ of isometries of the plane,\enspace\pt d $S_n$,\enspace\pt d $SO_3$.
+\exer{10.9} Let $G$ denote the group of $3\x3$ upper triangular matrices with diagonal entries equal to 1 and with entries in the field $\F_p$. For each prime $p$, determine the center, the commutator subgroup (Exercise 10.6),\ednote{As printed; the commutator subgroup is defined in Exercise 10.7.} and the orders of the elements of $G$.
+\exer{10.10} Let $\cF$ be the free group on $x,y$ and let $\cR$ be the smallest normal subgroup containing the commutator $xyx\inv y\inv$.
+\begin{parts}
+\item Show that $x^2y^2x^{-2}y^{-2}$ is in $\cR$.
+\item Prove that $\cR$ is the commutator subgroup (Exercise 10.7) of $\cF$.
+\end{parts}
+\end{exlist}
+
+\exsec{11}{The Todd-Coxeter Algorithm}
+\begin{exlist}
+\exer{11.1} Complete the proof that the group given in Example 7.11.8 is cyclic of order 3.
+\exer{11.2} Use the Todd-Coxeter algorithm to show that the group defined by the relations (7.8.2) has order 12 and that the group defined by the relations (7.7.8) has order 21.
+\exer{11.3} Use the Todd-Coxeter Algorithm to analyze the group generated by two elements $x,y$, with the following relations. Determine the order of the group and identify the group if you can:
+
+\smallskip\noindent\begin{tabular}{@{}l@{\quad}l@{}}
+\pt a $x^2=y^2=1$, $xyx=yxy$,&\pt b $x^3=y^3=1$, $xyx=yxy$,\\
+\pt c $x^4=y^2=1$, $xyx=yxy$,&\pt d $x^4=y^4=x^2y^2=1$,\\
+\pt e $x^3=1$, $y^2=1$, $yxyxy=1$,&\pt f $x^3=y^3=yxyxy=1$,\\
+\pt g $x^4=1$, $y^3=1$, $xy=y^2x$,&\pt h $x^7=1$, $y^3=1$, $yx=x^2y$,\\
+\pt i $x\inv yx=y\inv$, $y\inv xy=x\inv$,&\pt j $y^3=1$, $x^2yxy=1$.
+\end{tabular}
+\exer{11.4} How is normality of a subgroup $H$ of $G$ reflected in the table that displays the operation on cosets?
+\exer{11.5} Let $G$ be the group generated by elements $x,y$, with relations $x^4=1$, $y^3=1$, $x^2=yxy$. Prove that this group is trivial in two ways: using the Todd-Coxeter Algorithm, and working directly with the relations.
+\exer{11.6} A \emph{triangle group} $G^{pqr}$ is a group $\ang{x,y,z\,|\,x^p,y^q,z^r,xyz}$, where $p\le q\le r$ are positive integers. In each case, prove that the triangle group is isomorphic to the group listed.
+\begin{parts}
+\item the dihedral group $D_n$, when $p,q,r=2,2,n$,
+\item the octahedral group, when $p,q,r=2,3,4$,
+\item the icosahedral group, when $p,q,r=2,3,5$.
+\end{parts}
+\exer{11.7} Let $\Delta$ denote an equilateral triangle, and let $a,b,c$ denote the reflections of the plane about the three sides of $\Delta$. Let $x=ab$, $y=bc$, $z=ca$. Prove that $x,y,z$ generate a triangle group (Exercise 11.6).
+\exer{11.8}
+\begin{parts}
+\item Prove that the group $G$ generated by elements $x,y,z$ with relations $x^2=y^3=z^5=1$, $xyz=1$ has order 60.
+\item Let $H$ be the subgroup generated by $x$ and $zyz\inv$. Determine the permutation representation of $G$ on $G/H$, and identify $H$.
+\item Prove that $G$ is isomorphic to the alternating group $A_5$.
+% Source PDF 239
+\origpage{227}%
+\item Let $K$ be the subgroup of $G$ generated by $x$ and $yxz$. Determine the permutation representation of $G$ on $G/K$, and identify $K$.
+\end{parts}
+\end{exlist}
+
+\exmisc
+\begin{exlist}
+\exer{M.1} Classify groups that are generated by two elements $x$ and $y$ of order 2.
+
+\noindent\emph{Hint:} It will be convenient to make use of the element $z=xy$.
+\exer{M.2} With the presentation (6.4.3), determine the double cosets (see Exercise M.9) $HgH$ of the subgroup $H=\{1,y\}$ in the dihedral group $D_n$. Show that each double coset has either two or four elements.
+\exer[*]{M.3}
+\begin{parts}
+\item Suppose that a group $G$ operates transitively on a set $S$, and that $H$ is the stabilizer of an element $s_0$ of $S$. Consider the operation of $G$ on $S\x S$ defined by $g(s_1,s_2)=(gs_1,gs_2)$. Establish a bijective correspondence between double cosets of $H$ in $G$ and $G$-orbits in $S\x S$.
+\item Work out the correspondence explicitly for the case that $G$ is the dihedral group $D_5$ and $S$ is the set of vertices of a pentagon.
+\item Work it out for the case that $G=T$ and that $S$ is the set of edges of a tetrahedron.
+\end{parts}
+\exer[*]{M.4} Let $H$ and $K$ be subgroups of a group $G$, with $H\subset K$. Suppose that $H$ is normal in $K$, and that $K$ is normal in $G$. Is $H$ normal in $G$?
+\exer{M.5} Let $H$ and $N$ be subgroups of a group $G$, and assume that $N$ is a normal subgroup.
+\begin{parts}
+\item Determine the kernels of the restrictions of the canonical homomorphism $\pi:G\to G/N$ to the subgroups $H$ and $HN$.
+\item Applying First Isomorphism Theorem to these restrictions, prove the \emph{Second Isomorphism Theorem}: $H/(H\cap N)$ is isomorphic to $(HN)/N$.
+\end{parts}
+\exer{M.6} Let $H$ and $N$ be normal subgroups of a group $G$ such that $H\supset N$. Let $\bb H=H/N$ and $\bb G=G/N$.
+\begin{parts}
+\item Prove that $\bb H$ is a normal subgroup of $\bb G$.
+\item Use the composed homomorphism $G\to\bb G\to\bb G/\bb H$ to prove the \emph{Third Isomorphism Theorem}: $G/H$ is isomorphic to $\bb G/\bb H$.
+\end{parts}
+\exer{M.7} \fn{Suggested by Benedict Gross.}Let $p_1,p_2$ be permutations of the set $S=\{1,2,\dots,n\}$, and let $U_i$ be the subset of $S$ of indices that are \emph{not} fixed by $p_i$. Prove:
+\begin{parts}
+\item If $U_1\cap U_2=\emptyset$, the commutator $p_1p_2p_1\inv p_2\inv$ is the identity.
+\item If $U_1\cap U_2$ contains exactly one element, the commutator $p_1p_2p_1\inv p_2\inv$ is a three-cycle.
+\end{parts}
+\exer[*]{M.8} Let $H$ be a subgroup of a group $G$. Prove that the number of left cosets is equal to the number of right cosets also when $G$ is an infinite group.
+\exer{M.9} Let $x$ be an element, not the identity, of a group of odd order. Prove that the elements $x$ and $x\inv$ are not conjugate.
+% Source PDF 240
+\origpage{228}%
+\exer{M.10} Let $G$ be a finite group that operates transitively on a set $S$ of order $\ge2$. Show that $G$ contains an element $g$ that doesn't fix any element of $S$.
+\exer{M.11} Determine the conjugacy classes of elements order 2 in $GL_2(\Z)$.
+\exer[*]{M.12} \emph{(class equation of $SL_2$)} Many, though not all, conjugacy classes in $SL_2(F)$ contain matrices of the form $A=\smat{&-1\\1&a}$.
+\begin{parts}
+\item Determine the centralizers in $SL_2(\F_5)$ of the matrices $A$, for $a=0,1,2,3,4$.
+\item Determine the class equation of $SL_2(\F_5)$.
+\item How many solutions of an equation of the form $x^2+axy+y^2=1$ in $\F_p$ might there be? To analyze this, one can begin by setting $y=\lambda x+1$. For most values of $\lambda$ there will be two solutions, one of which is $x=0$, $y=1$.
+\item Determine the class equation of $SL_2(\F_p)$.
+\end{parts}
+\end{exlist}

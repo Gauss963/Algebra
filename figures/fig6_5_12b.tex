@@ -1,0 +1,8 @@
+\begin{tikzpicture}[scale=1.9,font=\small]
+\coordinate (P) at (144:1); \coordinate (Q) at ($(P)+(1,0)$);
+\draw[semithick] (P)--(Q)--(1,0);
+\draw[direction] (0,0)--(1,0) node[pos=.5,below]{$a$}; \draw[direction] (0,0)--(P) node[pos=.5,below left=-2pt]{$\rho^2(a)$};
+\draw[load arrow] (0,0)--(Q) node[pos=.6,left]{$b'$};
+\draw[angle arc,-{Latex[length=1.6mm]}] (.27,0) arc[start angle=0,end angle=72,radius=.27]; \node at (33:.46) {\scriptsize$2\pi/5$};
+\node[below] at (0,0) {$0$};
+\end{tikzpicture}
