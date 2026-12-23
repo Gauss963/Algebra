@@ -258,10 +258,10 @@ The right side converges to $|p(\alpha_1)|=0$. Therefore the left side does too,
 
 \smallskip\noindent\emph{Step 2:} We divide, writing $p_k(t)=(t-\alpha_{k,1})q_k(t)$ and $p(t)=(t-\alpha_1)q(t)$. Then $q_k$ and $q$ are monic polynomials, and their roots are $\alpha_{k,2},\dots,\alpha_{k,n}$ and $\alpha_2,\dots,\alpha_n$, respectively. If we show that $q_k\to q$, then by induction on the degree $n$, we will be able to arrange the roots of $q_k$ so that they converge to the roots of $q$, and we will be done.
 
-To show that $q_k\to q$, we carry the division out explicitly. To simplify notation, we drop the subscript 1 from $\alpha_1$. Say that $p(t)=t^n+a_{n-1}t^{n-1}+\cdots+a_1t+a_0$, that $q(t)=t^{n-1}+b_{n-2}t^{n-2}+\cdots+b_1t+b_0$, and that the notation for $p_k$ and $q_k$ is analogous. The equation $p(t)=(t-\alpha)q(t)$ implies that
+To show that $q_k\to q$, we carry the division out explicitly. To simplify notation, we drop the subscript 1 from $\alpha_1$. Say that $p(t)=t^n+a_{n-1}t^{n-1}+\cdots+a_1t+a_0$, that $q(t)=t^{n-1}+b_{n-2}t^{n-2}+\cdots+b_1t+b_0$, and that the notation for $p_k$ and $q_k$ is analogous. The equation $p(t)=(t-\alpha)q(t)$ implies that\ednote{The second line below is as printed. Comparing coefficients gives $b_{n-3}=\alpha^2+\alpha a_{n-1}+a_{n-2}$.}
 \begin{align*}
 b_{n-2}&=\alpha+a_{n-1},\\
-b_{n-3}&=\alpha^2+\alpha+a_{n-2},\text{\ednote{As printed. Comparing coefficients gives $b_{n-3}=\alpha^2+\alpha a_{n-1}+a_{n-2}$.}}\\
+b_{n-3}&=\alpha^2+\alpha+a_{n-2},\\
 &\ \,\vdots\\
 b_0&=\alpha^{n-1}+\alpha^{n-2}a_{n-1}+\cdots+\alpha a_2+a_1.
 \end{align*}
