@@ -1,0 +1,339 @@
+\bookappendix
+\chapter{Background Material}
+% Source PDF 525
+\origpage{513}%
+\epigraph{Historically speaking, it is of course quite untrue\\ that mathematics is free from contradiction;\\ non-contradiction appears as a goal to be achieved,\\ not as a God-given quality that has been granted us once for all.}{Nicolas Bourbaki}
+
+\section{About Proofs}
+
+What mathematicians consider an appropriate way to present a proof is not easy to make clear. One cannot give proofs that are complete in the sense that every step consists in applying a rule of logic to the previous step. Writing such a proof would take too long, and the main points wouldn't be emphasized. On the other hand, all difficult steps of the proof are supposed to be included. Someone reading the proof should be able to fill in as many details as needed to understand it. How to write a proof is a skill that can be learned only by experience.
+
+\medskip
+Three general methods used to construct a proof are \emph{dichotomy}, \emph{induction}, and \emph{contradiction}.
+
+The word \emph{dichotomy} means division into two parts. It is used to subdivide a problem into smaller, more easily managed pieces. Other names for this procedure are \emph{case analysis} and \emph{divide and conquer}.
+
+Here is an example of dichotomy: By definition, the \emph{binomial coefficient} $\binom nk$ (read $n$ choose $k$) is the number of subsets of order $k$ in the set of indices $\{\ix1,\ix2,\dots,\ix n\}$. For example, $\binom42=6$. The set $\{\ix1,\ix2,\ix3,\ix4\}$ has six subsets of order 2.
+
+\begin{proposition}{A.1.1}
+For every integer $n$ and every $k\le n$, \ $\displaystyle\binom rk=\binom{r-1}k+\binom{r-1}{k-1}$.
+\end{proposition}
+
+\begin{proof}
+Let $S$ be a subset of $\{\ix1,\ix2,\dots,\ix n\}$ of order $k$. Then either $\ix n$ is in $S$ or $\ix n$ is not in $S$. This is our dichotomy.
+
+\smallskip\noindent
+\emph{Case 1:} $\ix n$ is not in $S$. In this case, $S$ is actually a subset of $\{\ix1,\ix2,\dots,\ix n-\ix1\}$. By definition, there are $\binom{n-1}k$ of these subsets.
+% Source PDF 526
+\origpage{514}%
+
+\smallskip\noindent
+\emph{Case 2:} $\ix n$ is in $S$. Let $S'=S-\{\ix n\}$ be the set obtained by deleting the index $\ix n$ from the set $S$. Then $S'$ is a subset of $\{\ix1,\ix2,\dots,\ix n-\ix1\}$, of order $n-1$. There are $\binom{n-1}{k-1}$ such sets $S'$. Hence there are $\binom{n-1}{k-1}$ subsets of order $k$ that contain $n$.
+
+\smallskip
+This gives us $\binom{n-1}k+\binom{n-1}{k-1}$ subsets of order $k$ altogether.
+\end{proof}
+
+The remarkable power of the method of dichotomy is shown here: In each of the two cases, $\ix n\in S$ and $\ix n\notin S$, we have an additional fact about our set $S$. This additional fact can be used in the proof.
+
+Often a proof will require sorting through several possibilities, examining each in turn. This is dichotomy, or case analysis. It is analogous to the way Gray's \emph{Manual of Botany} is used to determine the species of a plant. The procedure in Gray's Manual leads through a sequence of dichotomies. A typical one is ``leaves opposite,'' or ``leaves alternate.'' Classification of mathematical structures will also proceed through a sequence of dichotomies. They need not be spelled out formally in simple cases, but when one is dealing with a complicated range of possibilities, careful sorting is needed.
+
+\medskip
+\emph{Induction} is the main method for proving a sequence of statements $P_n$, indexed by positive integers $n$. To prove $P_n$ for all $n$, the principle of induction requires us to do two things:
+\tagline{A.1.2}
+\begin{parts}[label=\textbf{(\roman*)}]
+\item prove that $P_1$ is true, and
+\item prove that if, for some integer $k>1$, $P_k$ is true, then $P_{k+1}$ is also true.
+\end{parts}
+Sometimes it is more convenient to prove that if, for some integer $k\ge0$, $P_{k-1}$ is true, then $P_k$ is true. This is just a change of the index.
+
+\medskip
+Here are some examples of induction. If $n$ is a positive integer, then $n!$ (``$n$ factorial'') is the product $1\cdot2\cdots n$ of the integers from 1 to $n$. Also, $0!$ is defined to be 1.
+
+\begin{proposition}{A.1.3}
+$\displaystyle\binom nk=\frac{n!}{k!(n-k)!}$.
+\end{proposition}
+
+\begin{proof}
+Let $P_r$ be the statement that $\binom r\ell=\frac{r!}{\ell!(r-\ell)!}$ for all $\ell=1,\dots,r$. You will be able to check that $P_1$ is true. Assume that $P_{r-1}$ is true. Then the formula is true when we substitute $n=r-1$ and $\ell=k$ and is also true when we substitute $n=r-1$ and $\ell=k-1$:
+\[\binom{r-1}k=\frac{(r-1)!}{k!(r-1-k)!}\quad\text{and}\quad\binom{r-1}{k-1}=\frac{(r-1)!}{(k-1)!(r-k)!}.\]
+According to Proposition (A.1.1),
+\begin{align*}
+\binom rk&=\binom{r-1}k+\binom{r-1}{k-1}=\frac{(r-1)!}{k!(r-k-1)!}+\frac{(r-1)!}{(k-1)!(r-k)!}\\
+&=\frac{(r-k)(r-1)!}{k!(r-k)!}+\frac{k(r-1)!}{k!(r-k)!}=\frac{r!}{k!(r-k)!}
+\end{align*}
+This shows that $P_r$ is true.
+\end{proof}
+% Source PDF 527
+\origpage{515}%
+
+As another example, let us prove the ``pigeonhole principle.'' Here $|S|$ denotes the order, the number of elements, of a set $S$.
+
+\begin{proposition}{A.1.4}
+If $\ph:S\to T$ is an injective map between finite sets, then $T$ contains at least as many elements as are in $S$: $|S|\le|T|$.
+\end{proposition}
+
+\begin{proof}
+We use induction on $n=|S|$. The assertion is true if $n=0$, that is, if $S$ is empty. We suppose that the theorem has been proved for $n=k-1$, and we proceed to check it for $n=k$, where $k>0$. We suppose that $|S|=k$, and we choose an element $s$ of $S$. Let $t=\ph(s)$ be the image of $s$ in $T$. Since $\ph$ is injective, $s$ is the only element whose image is $t$. Therefore $\ph$ maps the set $S'=S-\{s\}$ obtained by removing $s$ injectively to the set $T'=T-\{t\}$. Obviously, $|S'|=|S|-1=k-1$ and $|T'|=|T|-1$. By the induction assumption, $|S'|\le|T'|$, and so $|S|\le|T|$.
+\end{proof}
+
+There is a variant of the principle of induction, called \emph{complete induction}. Here again, we wish to prove a statement $P_n$ for each positive integer $n$. The principle of complete induction asserts that it is enough to prove the following statement:
+\begin{center}\itshape
+If \/$\mathrm n$ is a positive integer, and if \/$\mathrm P_{\mathrm k}$ is true for every\\ positive integer \/$\mathrm k<\mathrm n$, then \/$\mathrm P_{\mathrm n}$ is true.
+\end{center}
+When $n=1$, there are no positive integers $k<n$. The hypothesis in the statement is automatically satisfied when $n=1$. So a proof using complete induction must include a proof of $P_1$.
+
+The principle of complete induction is used when there is a procedure to reduce $P_n$ to $P_k$ for some smaller integers $k$, but not necessarily to $P_{n-1}$. Here is an example:
+
+\begin{theorem}{A.1.5}
+Every integer $n$ greater than 1 is a product of prime integers.
+\end{theorem}
+
+\begin{proof}
+Let $P_n$ be the statement that $n$ is a product of primes. We assume that $P_k$ is true for all $k<n$, and we must prove that $P_n$ is true, i.e., that $n$ is a product of primes. If $n$ is prime itself, then it is the product of one prime. Otherwise, $n$ can be written as a product $n=ab$ of positive integers neither of which is equal to 1. Then $a$ and $b$ are less than $n$, so the induction hypothesis tells us that $P_a$ and $P_b$ are both true, that is, $a$ and $b$ are products of primes. Putting these products side by side gives us the required factorization of $n$.
+\end{proof}
+
+\emph{Proofs by contradiction} proceed by assuming that the desired conclusion is false and deriving a contradiction from this assumption. The conclusion must therefore be true. Such proofs are often fakes, in the sense that the argument by contradiction is easily turned into a direct proof. Here is an example:
+
+\begin{proposition}{A.1.6}
+Let $\ph:S\to T$ be an injective map between finite sets. If $\ph$ is bijective, then $|S|=|T|$.
+\end{proposition}
+
+\begin{proof}
+Since we are given that $\ph$ is injective, $\ph$ will be bijective if and only if it is surjective. We assume that $|S|=|T|$, but that $\ph$ is not surjective. Then there is an element $t$ in $T$, which
+% Source PDF 528
+\origpage{516}%
+is not in the image of $S$. This being so, $\ph$ actually maps $S$ injectively to the set $T'=T-\{t\}$. Then Proposition A.1.4 tells us that $|S|\le|T'|=|T|-1$ and this contradicts $|S|=|T|$.
+\end{proof}
+
+Try not to arrange proofs this way. The assumption made in the proof that $|S|=|T|$ is irrelevant. Put positively, the argument shows that if an injective map $\ph$ isn't bijective, then $|S|<|T|$.
+
+If $X$ stands for some statement, we let \emph{not}\,$X$ stand for the statement that $X$ is false. The assertion ``if \emph{not}\,$B$, then \emph{not}\,$A$'' is the \emph{contrapositive} of the assertion ``if $A$, then $B$,'' and is logically equivalent with it. The argument presented above proves the contrapositive of the assertion of the proposition.
+
+It isn't easy to find very simple examples of good proofs by contradiction, but there are some in the text.
+
+\section{The Integers}
+
+We learn elementary properties of addition and multiplication of integers in elementary school, but let us look again, to see what would be required in order to prove some of the properties, such as the associative and distributive laws. Complete proofs require a fair amount of writing, and we will only make a start here. It is customary to begin by defining addition and multiplication for positive integers. Negative numbers are introduced later. This means that several cases have to be treated as one goes along, which is boring, or else a clever notation has to be found to avoid such a case analysis. We will content ourselves with a description of the operations on positive integers. Positive integers are also called \emph{natural numbers}.
+
+The set $\N$ of natural numbers is characterized by these properties:
+
+\subsection*{Peano's Axioms}
+
+\begin{bullets}
+\item The set $\N$ contains a particular element 1.
+\item \emph{Successor function}: There is a map $\sigma:\N\to\N$ that sends an integer to another integer, called the \emph{successor} or \emph{next integer}. This map is injective, and for every $n$ in $\N$, $\sigma(n)\ne1$.
+\item \emph{Induction axiom}: Suppose that a subset $S$ of $\N$ has these properties:
+\begin{parts}[label=\textbf{(\roman*)}]
+\item 1 is an element of $S$, and
+\item if $n$ is in $S$, then $\sigma(n)$ is in $S$.
+\end{parts}
+Then $S$ contains every natural number: $S=\N$.
+\end{bullets}
+The successor $\sigma(n)$ will turn into $n+1$ when addition is defined. At this stage the notation $n+1$ could be confusing. It is better to use a neutral notation, and we will denote the successor by $n'$ for now. The successor function allows us to use the natural numbers for counting, which is the basis of arithmetic.
+
+The induction property can be described intuitively by saying that the natural numbers are obtained from 1 by repeatedly taking the next integer:
+\[\N=\{1,1',1'',\dots\}\quad(=\{1,2,3,\dots\}).\]
+% Source PDF 529
+\origpage{517}%
+In other words, counting runs through all natural numbers. This property is the basis of induction proofs.
+
+Peano's axioms can also be used to make recursive definitions. The phrases \emph{recursive definition}, or \emph{inductive definition}, refer to the definition of a sequence of objects $C_n$ indexed by the natural numbers, in which each object is defined in terms of the preceding one. For instance, a recursive definition of the function $x^n$ is
+\[x^1=x\quad\text{and}\quad x^{n'}=x^nx.\]
+The important points are:
+\[\text{$C_1$ is defined, and a rule is given for determining $C_{n'}(=C_{n+1})$ from $C_n$.}\tag{A.2.1}\]
+It is intuitively clear that these properties determine the sequence $C_n$ uniquely, though to give a quick proof of this fact from Peano's axioms isn't easy. We won't carry the proof out.
+
+Given the set of positive integers and the ability to make recursive definitions, we can define addition and multiplication of positive integers as follows:
+\[\begin{array}{@{}l@{\quad}l@{\qquad}l@{\quad}l@{}}
+\text{\emph{Addition:}}&m+1=m'&\text{and}&m+n'=(m+n)'.\\
+\text{\emph{Multiplication:}}&m\cdot1=m&\text{and}&m\cdot n'=m\cdot n+m.
+\end{array}\tag{A.2.2}\]
+In these definitions, we take an arbitrary integer $m$ and define addition and multiplication for that integer $m$ and for every $n$ recursively. In this way, $m+n$ and $m\cdot n$ are defined for all $m$ and $n$.
+
+The proofs of the associative, commutative, and distributive laws for the integers are exercises in induction that might be called ``Peano playing.'' We will carry out one of the verifications here as a sample.
+
+\begin{proof}[Proof of the associative law for addition]
+We are to prove that for all $a$, $b$, and $n$ in $\N$, $(a+b)+n=a+(b+n)$. We first check the case $n=1$ for all $a$ and $b$. Three applications of the definition give
+\[(a+b)+1=(a+b)'=a+b'=a+(b+1).\]
+Next, assume the associative law true for a particular value of $n$ and for all $a,b$. Then we verify it for $n'$ as follows:
+\begin{align*}
+(a+b)+n'&=(a+b)+(n+1)&&\text{(definition)}\\
+&=((a+b)+n)+1&&\text{(case $n=1$)}\\
+&=(a+(b+n))+1&&\text{(induction hypothesis)}\\
+&=a+((b+n)+1)&&\text{(case $n=1$)}\\
+&=a+(b+(n+1))&&\text{(case $n=1$)}\\
+&=a+(b+n')&&\text{(definition).}\qedhere
+\end{align*}
+\end{proof}
+
+\noindent The proofs of other properties of addition and multiplication follow similar lines.
+% Source PDF 530
+\origpage{518}%
+
+\section{Zorn's Lemma}
+
+At a few places in the text, we refer to Zorn's Lemma, a tool for handling infinite sets. We now describe it.
+
+\bul A \emph{partial ordering} of a set $S$ is a relation $s\le s'$, which may hold between certain elements and which satisfies the following axioms for all $s,s',s''$ in $S$:
+\tagline{A.3.1}
+\begin{parts}[label=\textbf{(\roman*)}]
+\item $s\le s$;
+\item if $s\le s'$ and $s'\le s''$, then $s\le s''$;
+\item if $s\le s'$ and $s'\le s$, then $s=s'$.
+\end{parts}
+A partial ordering is called a \emph{total ordering} if, in addition,
+\begin{parts}[label=\textbf{(\roman*)},start=4]
+\item for all $s,s'$ in $S$, either $s\le s'$ or $s'\le s$.
+\end{parts}
+
+\medskip
+For example, let $\cS$ be a set whose elements are sets. If $A,B$ are in $\cS$, we may define $A\le B$ if $A$ is a subset of $B$: $A\subset B$. This is a partial ordering on $\cS$, called the \emph{ordering by inclusion}. Whether or not it is a total ordering depends on the particular case.
+
+\medskip
+An element $m$ of a partially ordered set $S$ is a \emph{maximal element} if there is no element $s$ in $S$ with $m\le s$, except for $m$ itself. A partially ordered set $S$ may contain many different maximal elements. For example, a subset $V$ of a set $U$ is a \emph{proper} subset if $V$ is neither the empty set, nor the whole set $U$. The set of all proper subsets of the set $\{\ix1,\dots,\ix n\}$, ordered by inclusion, contains $n$ maximal elements, one of which is $\{\ix2,\ix3,\ix4,\dots,\ix n\}$.
+
+A nonempty finite partially ordered set $S$ contains at least one maximal element, but an infinite partially ordered set, such as the set of integers, may contain no maximal element at all. A totally ordered set contains at most one maximal element.
+
+\bul If $A$ is a subset of a partially ordered set $S$, then an \emph{upper bound} for $A$ is an element $b$ in $S$ such that for all $a$ in $A$, $a\le b$. A partially ordered set $S$ is \emph{inductive} if every totally ordered subset $T$ of $S$ has an upper bound.
+
+\medskip
+A finite totally ordered set contains a unique maximal element, and is inductive.
+
+\begin{lemma}{A.3.2}[Zorn's Lemma.]
+An inductive partially ordered set $S$ has at least one maximal element.
+\end{lemma}
+
+Zorn's Lemma is equivalent with the \emph{axiom of choice}, which is known to be independent of the basic axioms of set theory. We won't enter into a further discussion of this equivalence, but we will show how Zorn's Lemma can be used to show that every vector space has a~basis.
+
+\begin{proposition}{A.3.3}
+Every vector space $V$ over a field $F$ has a basis.
+\end{proposition}
+
+\begin{proof}
+Let $\cS$ be the set whose elements are the linearly independent subsets of $V$, partially ordered by inclusion. We show that $\cS$ is inductive: Let $\mathcal T$ be a totally ordered subset of $\cS$.
+% Source PDF 531
+\origpage{519}%
+Then we claim that the union of the sets making up $\mathcal T$ is also linearly independent. This will show that it is in $\cS$. To verify this, let
+\[B=\bigcup_{A\in\mathcal T}A\]
+be the union. By definition, a relation of linear dependence on $B$ is finite, so it can be written in the form
+\[c_1v_1+\cdots+c_nv_n=0,\tag{A.3.4}\]
+with $v_i$ in $B$. Since $B$ is a union of the sets in $\mathcal T$, each $v_i$ is contained in one of these subsets, call it $A_i$. The collection $\{A_1,\dots,A_n\}$ of these subsets is a finite, totally ordered subset of $\mathcal T$. It has a unique maximal element $A$. Then $v_i$ is in $A$ for every $i=1,\dots,n$. But since $A$ is in $\cS$, it is a linearly independent set. Therefore (A.3.4) is the trivial relation. This shows that $B$ is linearly independent, hence that it is an element of $\cS$.
+
+\medskip
+We have verified the hypothesis of Zorn's Lemma. So $\cS$ contains a maximal element $M$, and we claim that $M$ is a basis. By definition of $\cS$, $M$ is linearly independent. Let $W=\Span(M)$. If $W<V$, then we choose an element $v$ in $V$, which is not in $W$. The set $M\cup\{v\}$ will be linearly independent. This contradicts the maximality of $M$ and shows that $W=V$, hence that $M$ is a basis.
+\end{proof}
+
+A similar argument proves Theorem (11.9.2) of Chapter 11:
+
+\begin{proposition}{A.3.5}
+Let $R$ be a ring. Every ideal $I\ne R$ is contained in a maximal ideal. \qed
+\end{proposition}
+
+\section{The Implicit Function Theorem}
+
+The Implicit Function Theorem for complex polynomial functions is used a few times in this book, and for lack of a reference, we derive it here from the theorem for real valued functions that we state below. The theorem for real valued functions can be found in [Rudin], Theorem 9.27.
+
+\begin{theorem}{A.4.1}[Implicit Function Theorem.]
+Let $f_1(x,y),\dots,f_r(x,y)$ be functions of $n+r$ real variables $x_1,\dots,x_m,y_1\dots,y_r$, which have continuous partial derivatives in an open set of $\R^{n+r}$ containing the point $(a,b)$. Assume that the Jacobian determinant
+\[\det\begin{bmatrix}
+\dfrac{\partial f_1}{\partial y_1}&\cdots&\dfrac{\partial f_1}{\partial y_r}\\
+\vdots&&\vdots\\
+\dfrac{\partial f_r}{\partial y_1}&\cdots&\dfrac{\partial f_r}{\partial y_r}
+\end{bmatrix}\]
+is not zero at the point $(a,b)$. There is a neighborhood $U$ of the point $a$ in $\R^n$ such that there are unique continuously differentiable functions $Y_1(x),\dots,Y_r(x)$ on $U$ satisfying
+\[f_i(x,Y(x))=0\quad\text{for}\quad i=1,\cdots,r,\quad\text{and}\quad Y(a)=b.\eqqed\]
+\end{theorem}
+% Source PDF 532
+\origpage{520}%
+
+The partial derivatives of a complex polynomial $f(x,y)$ are defined using the rules of calculus. But we can also write everything in terms of the real and imaginary parts, say $x=x_0+x_1i$, $y=y_0+y_1i$, where $x_0,x_1,y_0,y_1$ are real variables, and $f=f_0+f_1i$, where $f_i=f_i(x_0,x_1,y_0,y_1)$ is a real-valued function of the four real variables. Since $f$ is a polynomial in $x$ and $y$, the real functions $f_i$ are polynomials in the real variables $x_i$ and $y_i$. So they have continuous partial derivatives.
+
+\begin{lemma}{A.4.2}
+Let $f(x,y)$ be a polynomial in two variables with complex coefficients. Then with notation as above,
+\begin{parts}
+\item $\dfrac{\partial f}{\partial y}=\dfrac{\partial f_0}{\partial y_0}+\dfrac{\partial f_1}{\partial y_0}i$, and
+\item (\emph{Cauchy-Riemann equations}) \ $\dfrac{\partial f_0}{\partial y_0}=\dfrac{\partial f_1}{\partial y_1}$, \ and \ $-\dfrac{\partial f_0}{\partial y_1}=\dfrac{\partial f_1}{\partial y_0}$.
+\end{parts}
+\end{lemma}
+
+\begin{proof}
+One can use the product rule to verify these formulas. Suppose that $f=gh$. Then $f_0=g_0h_0-g_1h_1$ and $f_1=g_0h_1+g_1h_0$. If the formulas are true for $g$ and $h$, they follow for $f$. So it is enough to verify the lemma for the functions $f=y$ and $f=x$, for which they are obvious.
+\end{proof}
+
+\begin{theorem}{A.4.3}[Implicit Function Theorem for Complex Polynomials.]
+Let $f(x,y)$ be a complex polynomial. Suppose that for some $(a,b)$ in $\C^2$, $f(a,b)=0$ and $\frac{\partial f}{\partial y}(a,b)\ne0$. There is a neighborhood $U$ of $x$ in $\C$ on which a unique continuous function $Y(x)$ exists having the properties
+\[f(x,Y(x))=0\quad\text{and}\quad Y(a)=b.\]
+\end{theorem}
+
+\begin{proof}
+We reduce the theorem to the real Implicit Function Theorem A.4.1. The same argument will apply when there are more variables.
+
+\smallskip
+With notation as above, we are to solve the pair of equations $f_0=f_1=0$ for $y_0$ and $y_1$ as functions of $x_0$ and $x_1$. To do this, we show that the Jacobian determinant
+\[\det\begin{bmatrix}
+\dfrac{\partial f_0}{\partial y_0}&\dfrac{\partial f_0}{\partial y_1}\\[2.5ex]
+\dfrac{\partial f_1}{\partial y_0}&\dfrac{\partial f_1}{\partial y_1}
+\end{bmatrix}\]
+is not zero at $(a,b)$. By hypothesis, $f_i(a_0,a_1,b_0,b_1)=0$. Also, since $\frac{\partial f}{\partial y}(a,b)\ne0$, Lemma A.4.2\pt{a} tells us that $\frac{\partial f_0}{\partial y_0}=d_0$ and $\frac{\partial f_1}{\partial y_0}=d_1$, are not both zero. Part \pt{b} of the lemma shows that the Jacobian determinant is
+\[\det\mat{d_0&-d_1\\d_1&d_0}=d_0{}^2+d_1{}^2>0.\]
+This shows that the hypotheses of the Implicit Function Theorem (A.4.1) are satisfied.
+\end{proof}
+% Source PDF 533
+\origpage{521}%
+
+\exercises
+
+\exsec{A.1}{About Proofs}
+\begin{exlist}
+\exer{A.1} Use induction to find a closed form for each of the following expressions.
+\begin{parts}
+\item $1+3+5+\cdots+(2n+1)$
+\item $1^2+2^2+3^2+\cdots+n^2$
+\end{parts}
+\exer{A.2} Prove that $1^3+2^3+\cdots+n^3=(n(n+1))^2/4$.
+\exer{A.3} Prove that $1/(1\cdot2)+1/(2\cdot3)+\cdots+1/(n(n+1))=n/(n+1)$.
+\exer{A.4} Let $\ph:S\to T$ be a surjective map between finite sets. Prove by induction that $|S|\ge|T|$ and that if $|S|=|T|$, then $\ph$ is bijective.
+\exer{A.5} Let $n$ be a positive integer. Show that if $2^n-1$ is a prime number, then $n$ is prime.
+\exer{A.6} Let $a_n=2^{2^n}+1$. Prove that $a_n=a_0a_1\dots a_{n-1}+2$.
+\exer{A.7} A nonconstant polynomial with rational coefficients is called irreducible if it is not a product of two nonconstant polynomials with rational coefficients. Prove that every polynomial with rational coefficients can be written as a product of irreducible polynomials.
+\end{exlist}
+
+\exsec{A.2}{The Integers}
+\begin{exlist}
+\exer{A.8} Prove that every natural number $n$ except 1 has the form $m'$ for some natural number $m$.
+\exer{A.9} Prove the following laws for the natural numbers.
+\begin{parts}
+\item the commutative law for addition,
+\item the associative law for multiplication,
+\item the distributive law,
+\item the cancellation law for addition: if $a+b=a+c$, then $b=c$.
+\end{parts}
+\exer{A.10} The relation $<$ on $\N$ can be defined by the rule $a<b$ if $b=a+n$ for some $n$. Assume that properties of addition have been proved.
+\begin{parts}
+\item Prove that if $a<b$, then $a+n<b+n$ for all $n$.
+\item Prove that the relation $<$ is transitive.
+\item Prove that if $a$ and $b$ are natural numbers, then $a<b$, or $a=b$, or $b<a$.
+\end{parts}
+\exer{A.11} Assume that basic properties of the relation $<$ on $\N$ are known (see Exercise A.10). Prove the principle of \emph{complete induction}: A subset $S$ of $\N$ is equal to $\N$ if it has the following property: If $n$ is an element of $\N$ such that $m$ is in $S$ for every $m<n$, then $n$ is in $S$.
+\end{exlist}
+% Source PDF 534
+\origpage{522}%
+
+\exsec{A.3}{Zorn's Lemma}
+\begin{exlist}
+\exer{A.12} Let $S$ be a partially ordered set.
+\begin{parts}
+\item Prove that if $S$ contains an upper bound $b$, then $b$ is unique, and also $b$ is a maximal element.
+\item Prove that if $S$ is totally ordered, then a maximal element $m$ is an upper bound for $S$.
+\end{parts}
+\exer{A.13} Use Zorn's Lemma to prove that every ideal $I$ of a ring $R$ that is not $R$ itself is contained in a maximal ideal.
+\end{exlist}
+
+\exsec{A.4}{The Implicit Function Theorem}
+\begin{exlist}
+\exer{A.14} Prove Lemma (A.4.2).
+\exer{A.15} Let $f(x,y)$ be a complex polynomial. Assume that the equations
+\[f=0,\quad\frac{\partial f}{\partial x}=0,\quad\frac{\partial f}{\partial y}=0,\]
+have no common solution in $\C^2$. Prove that the locus $f=0$ is a manifold of dimension 2.
+\end{exlist}

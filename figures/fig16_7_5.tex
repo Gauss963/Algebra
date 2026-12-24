@@ -1,0 +1,11 @@
+\begin{tikzpicture}[font=\small\itshape]
+  \node (K) at (0,2.8) {$K$};
+  \node (L) at (0,1.4) {$L$};
+  \node (F) at (0,0) {$F$};
+  \draw[decorate,decoration={brace,amplitude=5pt}] (-.35,-.15)--(-.35,2.95);
+  \draw[decorate,decoration={brace,mirror,amplitude=5pt}] (.35,1.5)--(.35,2.95);
+  \draw[decorate,decoration={brace,mirror,amplitude=5pt}] (.35,-.15)--(.35,1.3);
+  \node[left,align=left] at (-.6,1.4) {$G=G(K/F)$\\operates on $K$\\fixing $F$};
+  \node[right,align=left] at (.6,2.225) {$H=G(K/L)$\\operates on $K$\\fixing $L$};
+  \node[right,align=left] at (.6,.575) {If $H$ is normal,\\then $G/H=G(L/F)$\\operates here};
+\end{tikzpicture}

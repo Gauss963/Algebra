@@ -3,7 +3,7 @@
 \origpage{412}%
 \epigraph{Be wise! Generalize!}{Picayune Sentinel}
 
-Solving linear equations is a basic problem of linear algebra. We consider systems $AX=B$ when the entries of $A$ and $B$ are in a ring $R$ here, and we ask for solutions $X=(x_1,\dots,x_n)^t$ with $x_i$ in $R$. This becomes difficult when the ring $R$ is complicated, but we will see how it can be solved when $R$ is the ring of integers or a polynomial ring over a field.
+Solving linear equations is a basic problem of linear algebra. We consider systems $AX=B$ when the entries of $A$ and $B$ are in a ring $R$ here, and we ask for solutions $X=(x_1,\dots,x_n)^\T$ with $x_i$ in $R$. This becomes difficult when the ring $R$ is complicated, but we will see how it can be solved when $R$ is the ring of integers or a polynomial ring over a field.
 
 \section{Modules}
 
@@ -336,7 +336,7 @@ The final point is more serious: We needed a finite set of generators of $U$ to 
 Suppose that a lattice $L$ in $\R^2$ with basis $\B=(v_1,v_2)$ is a sublattice of the lattice $M$ with the basis $\bv C=(u_1,u_2)$, and let $A$ be the integer matrix such that $\B=\bv CA$. If we change bases in $L$ and $M$, the matrix $A$ will be changed to a matrix $A'=Q\inv AP$, where $P$ and $Q$ are invertible integer matrices. According to Theorem 14.4.6, bases can be chosen so that $A$ is diagonal, with positive diagonal entries $d_1$ and $d_2$. Suppose that this has been done. Then if $\B=(v_1,v_2)$ and $\bv C=(u_1,u_2)$, the equation $\B=\bv CA$ reads $v_1=d_1u_1$ and $v_2=d_2u_2$.
 
 \begin{example}{14.4.13}
-Let $Q=\smat{1&\\3&1}$, $A=\smat{2&-1\\1&2}$, $P=\smat{1&1\\1&2}$, $A'=Q\inv AP=\smat{1&\\&5}$. Let $M$ be the integer lattice with its standard basis $\bv C=(e_1,e_2)$, and let $L$ be the lattice with basis $\B=(v_1,v_2)=\big((2,1)^t,(-1,2)^t\big)$. Its coordinate vectors are the columns of $A$. We
+Let $Q=\smat{1&\\3&1}$, $A=\smat{2&-1\\1&2}$, $P=\smat{1&1\\1&2}$, $A'=Q\inv AP=\smat{1&\\&5}$. Let $M$ be the integer lattice with its standard basis $\bv C=(e_1,e_2)$, and let $L$ be the lattice with basis $\B=(v_1,v_2)=\big((2,1)^\T,(-1,2)^\T\big)$. Its coordinate vectors are the columns of $A$. We
 % Source PDF 435
 \origpage{423}%
 interpret $P$ as the matrix of a change of basis in $L$, and $Q$ as the matrix of change of basis in $M$. In coordinate vector form, the new bases are $\bv C'=(e_1,e_2)Q=\big((1,3)^\T,(0,1)^\T\big)$ and $\B'=(v_1,v_2)P=\big((1,3)^\T,(0,5)^\T\big)$.

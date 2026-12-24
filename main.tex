@@ -1,5 +1,5 @@
 % Michael Artin, ALGEBRA (Second Edition)
-% LaTeX transcription of Chapters 1--7. Compile with: tectonic main.tex
+% LaTeX transcription. Compile with: tectonic main.tex
 \documentclass[11pt,a4paper,twoside,openany]{book}
 
 \usepackage[T1]{fontenc}
@@ -56,6 +56,11 @@
   {1.5ex}
   {\LARGE\bfseries\MakeUppercase}
 \titlespacing*{\chapter}{0pt}{30pt}{30pt}
+% The book has a single appendix; its sections are A.1, A.2, ...
+\newcommand{\bookappendix}{\appendix
+  \titleformat{\chapter}[display]
+    {\normalfont\centering}{\large\scshape Appendix}{1.5ex}{\LARGE\bfseries\MakeUppercase}%
+  \renewcommand{\chaptermark}[1]{\markboth{\MakeUppercase{Appendix.\ ##1}}{}}}
 
 % Sections are numbered within the chapter: 1.1, 1.2, ...
 \titleformat{\section}
@@ -82,7 +87,7 @@
 \declarestatement{examples}{Examples}
 \declarestatement{note}{Note}
 \declarestatement{construction}{Construction}
-\newcommand{\tagline}[1]{\par\addvspace{\medskipamount}\noindent(#1)\enspace\ignorespaces}
+\newcommand{\tagline}[1]{\par\Needspace{4\baselineskip}\addvspace{\medskipamount}\noindent(#1)\enspace\ignorespaces}
 % \figeq{1.4.3}{file}: a numbered drawing.  \bookfig{6.1.1}{file}{caption}: the same with a caption.
 \newcommand{\figeq}[2]{\begin{equation*}\vcenter{\hbox{\input{figures/#2}}}\tag{#1}\end{equation*}}
 \newcommand{\bookfig}[3]{\par\medskip{\centering\input{figures/#2}\par}\nobreak\medskip
@@ -211,7 +216,7 @@
   {\Large Michael Artin\par}
   \vfill
   {\small This \LaTeX{} transcription was prepared for readability; the text follows the second edition.\\
-   It covers the Preface and Chapters 1--7.\par}
+   It covers the complete book, with the original numbering and exercises.\par}
 \end{titlepage}
 
 \setcounter{page}{5}
@@ -244,7 +249,11 @@
 \input{chapter13}
 \input{chapter14}
 \input{chapter15}
+\input{chapter16}
+\input{appendix}
+\addtocontents{toc}{\protect\enlargethispage{3\baselineskip}}% keeps the contents on four pages
 \backmatter
+\input{bibliography}
 \input{index}
 
 \end{document}
